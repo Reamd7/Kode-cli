@@ -188,3 +188,7 @@ pnpm-lock.yaml
 cli.mjs
 cli.mjs.map
 source-maps/
+
+
+.claude
+.specify
