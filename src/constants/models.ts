@@ -1,3 +1,33 @@
+/**
+ * AI 模型配置常量
+ *
+ * 本文件定义了所有支持的 AI 模型的配置信息,包括:
+ * - 模型名称和标识符
+ * - Token 限制 (最大输入/输出 token 数)
+ * - 成本信息 (每 token 价格)
+ * - 支持的提供商
+ * - 模型能力 (视觉、推理、工具调用等)
+ *
+ * ## 支持的提供商
+ *
+ * - OpenAI: GPT-4, GPT-4 Turbo, GPT-3.5 Turbo
+ * - Anthropic: Claude 3 Opus, Sonnet, Haiku
+ * - Google: Gemini Pro
+ * - Azure: OpenAI 部署
+ * - AWS Bedrock: Claude 和其他模型
+ * - GCP Vertex: Claude 和其他模型
+ *
+ * ## 使用说明
+ *
+ * 本文件导出默认配置对象,可通过 `import models from '@constants/models'` 导入。
+ *
+ * ## 文件规模
+ *
+ * 本文件包含 961 行代码,是模型能力查询的核心参考数据。
+ *
+ * @module models
+ */
+
 export default {
   openai: [
     {

@@ -1,3 +1,38 @@
+/**
+ * 调试日志记录模块
+ *
+ * 本模块提供统一的调试日志记录功能,支持结构化日志、性能分析、
+ * API 交互追踪等功能。所有日志都会持久化到文件系统以便后续分析。
+ *
+ * ## 核心功能
+ *
+ * - **结构化日志**: 支持带标记和阶段的日志记录
+ * - **性能分析**: 记录各阶段的执行时间
+ * - **API 追踪**: 记录所有 LLM API 交互
+ * - **错误诊断**: 详细的错误上下文和诊断信息
+ * - **文件持久化**: 所有日志自动保存到 ~/.kode/logs/
+ *
+ * ## 日志级别
+ *
+ * - `debug()`: 调试信息
+ * - `info()`: 一般信息
+ * - `warn()`: 警告信息
+ * - `error()`: 错误信息
+ *
+ * ## 主要函数
+ *
+ * - `debug()`: 记录调试日志
+ * - `markPhase()`: 标记执行阶段
+ * - `logLLMInteraction()`: 记录 LLM API 交互
+ * - `logSystemPromptConstruction()`: 记录系统提示词构建过程
+ *
+ * ## 文件规模
+ *
+ * 本文件包含 1246 行代码,采用三层注释结构。
+ *
+ * @module debugLogger
+ */
+
 import { existsSync, mkdirSync, appendFileSync } from 'fs'
 import { join } from 'path'
 import { homedir } from 'os'

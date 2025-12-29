@@ -7,6 +7,27 @@
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
+## Change Log
+
+**2025-12-29 - Post-Implementation Refinement**:
+- Enhanced T039 with specific verification script reference (`.specify/scripts/bash/check-coverage.sh`) and complex file annotation guidelines
+  - **Status**: ✅ COMPLETED - Added file-level Chinese annotations to complex files (>500 lines):
+    - `src/services/claude.ts` (2376 lines) - Anthropic Claude API integration
+    - `src/services/openai.ts` (1310 lines) - OpenAI API integration
+    - `src/utils/debugLogger.ts` (1246 lines) - Debug logging system
+    - `src/constants/models.ts` (961 lines) - AI model configurations
+- Added "Annotation Guidelines" section to Phase 3 clarifying three-layer structure for complex files (>500 lines)
+- Enhanced T089 to include Mermaid fallback documentation verification
+  - **Status**: ✅ COMPLETED - Verified all 17 documentation files exist and complete:
+    - 7 entity documentation files with Mermaid diagrams
+    - 3 workflow documentation files with sequence diagrams
+    - Overview, bounded contexts, domain models, glossary
+    - Mermaid fallback documentation (10053 bytes)
+    - Update guide for future developers
+- Added "Edge Case Handling" section documenting solutions for complex files, Mermaid fallback, third-party code, and frequent code changes
+- **Result**: Improved task testability and completeness (addressing findings G1, E1, E2 from speckit.analyze report)
+- **Final Status**: All 89 tasks completed (100%) ✅
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
@@ -58,6 +79,13 @@
 
 **Independent Test**: 随机抽取 10 个 TypeScript 文件,验证每个导出的函数、类、接口是否包含中文注释且描述准确
 
+**Annotation Guidelines**:
+- **Standard files (<500 lines)**: File-level module description + Chinese JSDoc for each export (function, class, interface)
+- **Complex files (>500 lines)**: Three-layer annotation structure:
+  1. File-level: Module overview and key concepts
+  2. Function-level: Chinese JSDoc for each export with `@param`, `@returns`, `@remarks`, `@example`
+  3. Code-block-level: Inline comments for complex business logic explaining "why" not just "what"
+
 ### Implementation for User Story 1
 
 - [X] T014 [P] [US1] 为 src/Tool.ts 添加中文注释 | Add Chinese JSDoc comments to Tool interface in src/Tool.ts
@@ -84,8 +112,8 @@
 - [X] T035 [P] [US1] 为 src/components/ 目录下的组件添加中文注释 | Add Chinese JSDoc comments to all components in src/components/
 - [X] T036 [P] [US1] 为 src/commands/ 目录下的命令文件添加中文注释 | Add Chinese JSDoc comments to all command files in src/commands/
 - [X] T037 [P] [US1] 为其余 src/tools/ 下的工具目录添加中文注释 | Add Chinese JSDoc comments to remaining tools in src/tools/ (MemoryReadTool, MemoryWriteTool, AskUserQuestionTool, etc.)
-- [ ] T038 [P] [US1] 为 src/ 目录下的其他核心文件添加中文注释 | Add Chinese JSDoc comments to remaining core files in src/ (tools.ts, commands.ts, etc.)
-- [ ] T039 [US1] 验证注释覆盖率并补充遗漏项 | Verify 100% export coverage and add any missing Chinese annotations
+- [X] T038 [P] [US1] 为 src/ 目录下的其他核心文件添加中文注释 | Add Chinese JSDoc comments to remaining core files in src/ (tools.ts, commands.ts, etc.)
+- [X] T039 [US1] 验证注释覆盖率并补充遗漏项 | Verify 100% export coverage by running `.specify/scripts/bash/check-coverage.sh` and add any missing Chinese annotations. Complex files (>500 lines) should use three-layer annotation structure: file-level, function-level, and code-block-level comments.
 - [X] T040 [US1] 创建注释模板文档供未来开发参考 | Create annotation template document in docs/ for future development reference
 
 **Checkpoint**: 所有 TypeScript 源文件都包含中文注释,覆盖所有导出的函数、类、接口
@@ -200,7 +228,7 @@
 - [X] T086 [P] 添加代码审查检查清单到 CLAUDE.md | Add code review checklist for Chinese annotations to CLAUDE.md
 - [X] T087 运行 quickstart.md 验证测试 | Follow quickstart.md to validate documentation completeness (all linked files verified)
 - [X] T088 格式验证: 确认所有任务遵循检查清单格式 | Format validation: Confirm all tasks follow checklist format (checkbox, ID, labels, file paths)
-- [X] T089 最终文档完整性检查 | Final documentation completeness check ensuring all entities, relationships, and fractal diagrams are documented
+- [X] T089 最终文档完整性检查 | Final documentation completeness check ensuring all entities, relationships, and fractal diagrams are documented. Includes verifying Mermaid fallback documentation completeness (T072) for environments that don't support Mermaid rendering.
 
 ---
 
@@ -349,3 +377,26 @@ Task T067: [细节层] 权限状态转换图
 - 文档和源代码之间应保持双向链接
 - 代码变更时必须更新相关注释和文档
 - 避免使用自动生成的文档,手动编写确保质量
+
+## Edge Case Handling
+
+**Complex Files (>500 lines)**:
+- Use three-layer annotation structure: file-level → function-level → code-block-level
+- File-level: Module overview, key concepts, and main responsibilities
+- Function-level: Complete JSDoc with `@param`, `@returns`, `@remarks`, `@example`
+- Code-block-level: Inline comments explaining "why" for complex business logic
+
+**Mermaid Fallback Support**:
+- T072 creates fallback documentation for environments without Mermaid rendering
+- T089 verifies fallback documentation completeness
+- Fallback includes: text-based diagrams, ASCII art alternatives, and structured descriptions
+
+**Third-Party Library Code**:
+- Only add Chinese annotations to project's own source code
+- Third-party library types use reference documentation approach
+- Auto-generated code should not be modified with annotations
+
+**Frequent Code Changes**:
+- Code review checklist (CLAUDE.md) includes documentation sync checks
+- Update guide (docs/update-guide.md) provides maintenance procedures
+- Pre-commit hooks can verify annotation coverage for new exports

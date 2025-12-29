@@ -1,3 +1,36 @@
+/**
+ * Anthropic Claude API 服务集成模块
+ *
+ * 本模块负责与 Anthropic Claude API 的集成,提供消息流式处理、成本追踪、
+ * 错误处理等核心功能。支持多种部署平台(AWS Bedrock、GCP Vertex)和
+ * 多模型协作。
+ *
+ * ## 核心功能
+ *
+ * - **消息流式处理**: 实时流式接收和处理 AI 响应
+ * - **成本追踪**: 自动追踪 API 调用成本并更新统计信息
+ * - **多平台支持**: 支持 Anthropic、AWS Bedrock、GCP Vertex
+ * - **上下文管理**: 智能管理对话上下文和项目文档
+ * - **错误处理**: 完善的错误诊断和重试机制
+ *
+ * ## 主要组件
+ *
+ * - `KodeContextManager`: 项目文档的同步缓存和访问管理
+ * - `getModelConfigForDebug()`: 提取模型配置用于调试日志
+ * - `query()`: 主查询函数,处理与 Claude API 的交互
+ * - `streamingQuery()`: 流式查询处理
+ *
+ * ## 文件规模
+ *
+ * 本文件包含 2376 行代码,是项目中最复杂的模块之一。
+ * 采用三层注释结构:
+ * 1. 文件级: 本模块概述
+ * 2. 函数/类级: 每个导出函数和类的完整 JSDoc
+ * 3. 代码块级: 复杂业务逻辑的行内注释
+ *
+ * @module claude
+ */
+
 import '@anthropic-ai/sdk/shims/node'
 import Anthropic, { APIConnectionError, APIError } from '@anthropic-ai/sdk'
 import { StreamingEvent } from './adapters/base'

@@ -1,3 +1,29 @@
+/**
+ * OpenAI API 服务集成模块
+ *
+ * 本模块负责与 OpenAI API 及其兼容服务的集成,包括 GPT-4、GPT-5
+ * 等模型的调用。提供统一的接口处理不同 OpenAI 兼容的 API。
+ *
+ * ## 核心功能
+ *
+ * - **多模型支持**: 支持 GPT-4、GPT-5、O1 等模型
+ * - **流式处理**: 实时流式接收 AI 响应
+ * - **重试机制**: 自动处理 API 调用失败和重试
+ * - **代理支持**: 支持 HTTP/HTTPS 代理配置
+ * - **GPT-5 推理**: 支持高推理消耗模型的特殊处理
+ *
+ * ## 主要函数
+ *
+ * - `getCompletionWithProfile()`: 使用指定模型配置获取完成结果
+ * - `getGPT5CompletionWithProfile()`: GPT-5 模型专用完成函数
+ *
+ * ## 文件规模
+ *
+ * 本文件包含 1310 行代码,采用三层注释结构。
+ *
+ * @module openai
+ */
+
 import { OpenAI } from 'openai'
 import { getGlobalConfig, GlobalConfig } from '@utils/config'
 import { ProxyAgent, fetch, Response } from 'undici'
