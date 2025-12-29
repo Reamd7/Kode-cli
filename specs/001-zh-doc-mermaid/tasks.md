@@ -1,0 +1,351 @@
+# Tasks: 项目中文文档增强与可视化
+
+**Input**: Design documents from `/specs/001-zh-doc-mermaid/`
+**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+
+**Tests**: NOT REQUESTED - This feature does NOT include test tasks. Tests are optional and were not explicitly requested in the feature specification.
+
+**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: Can run in parallel (different files, no dependencies)
+- **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
+- Include exact file paths in descriptions
+
+## Path Conventions
+
+- **Single project**: `src/` at repository root
+- **Documentation**: `docs/` at repository root (new directory for this feature)
+- **Specs**: `specs/001-zh-doc-mermaid/` - design documents
+
+---
+
+## Phase 1: Setup (文档结构创建)
+
+**Purpose**: 创建文档目录结构和基础配置文件
+
+- [ ] T001 创建 docs/ 目录结构 | Create docs/ directory structure with subdirectories: entities/, workflows/
+- [ ] T002 创建 docs/README.md 文档首页 | Create docs/README.md with project overview and navigation
+- [ ] T003 [P] 创建 .specify/scripts/bash/check-coverage.sh 脚本 | Create shell script for checking Chinese annotation coverage
+
+---
+
+## Phase 2: Foundational (领域模型文档基础)
+
+**Purpose**: 创建核心领域模型文档,为所有用户故事提供基础
+
+**⚠️ CRITICAL**: No user story work can begin until this phase is complete
+
+- [ ] T004 创建 docs/domain-models.md 领域模型总览 | Create domain models overview document listing all 7 core entities
+- [ ] T005 创建 docs/bounded-contexts.md 领域上下文边界文档 | Create bounded contexts document with Mermaid diagram showing layer boundaries
+- [ ] T006 创建 docs/glossary.md 术语表 | Create glossary with Chinese-English term mappings
+- [ ] T007 [P] 创建 docs/entities/tool.md 工具实体文档 | Create Tool entity documentation with properties, relationships, and source file location
+- [ ] T008 [P] 创建 docs/entities/message.md 消息实体文档 | Create Message entity documentation with types, state transitions, and data flow
+- [ ] T009 [P] 创建 docs/entities/agent.md 代理实体文档 | Create Agent entity documentation with 5-tier loading priority
+- [ ] T010 [P] 创建 docs/entities/model-profile.md 模型配置实体文档 | Create ModelProfile/ModelManager entity documentation
+- [ ] T011 [P] 创建 docs/entities/permission.md 权限实体文档 | Create Permission entity documentation with security rules
+- [ ] T012 [P] 创建 docs/entities/context.md 上下文实体文档 | Create Context entity documentation with caching strategy
+- [ ] T013 [P] 创建 docs/entities/command.md 命令实体文档 | Create Command entity documentation with available commands
+
+**Checkpoint**: Foundation ready - user story implementation can now begin in parallel
+
+---
+
+## Phase 3: User Story 1 - 中文代码注释 (Priority: P1) 🎯 MVP
+
+**Goal**: 为所有 TypeScript 源文件添加中文 JSDoc/TSDoc 注释,使开发者能通过注释快速理解代码逻辑
+
+**Independent Test**: 随机抽取 10 个 TypeScript 文件,验证每个导出的函数、类、接口是否包含中文注释且描述准确
+
+### Implementation for User Story 1
+
+- [ ] T014 [P] [US1] 为 src/Tool.ts 添加中文注释 | Add Chinese JSDoc comments to Tool interface in src/Tool.ts
+- [ ] T015 [P] [US1] 为 src/query.ts 添加中文注释 | Add Chinese JSDoc comments to Message types in src/query.ts
+- [ ] T016 [P] [US1] 为 src/commands.ts 添加中文注释 | Add Chinese JSDoc comments to Command definitions in src/commands.ts
+- [ ] T017 [P] [US1] 为 src/context.ts 添加中文注释 | Add Chinese JSDoc comments to Context management in src/context.ts
+- [ ] T018 [P] [US1] 为 src/permissions.ts 添加中文注释 | Add Chinese JSDoc comments to Permission system in src/permissions.ts
+- [ ] T019 [P] [US1] 为 src/screens/REPL.tsx 添加中文注释 | Add Chinese JSDoc comments to REPL main interface in src/screens/REPL.tsx
+- [ ] T020 [P] [US1] 为 src/tools/TaskTool/TaskTool.tsx 添加中文注释 | Add Chinese JSDoc comments to TaskTool orchestration in src/tools/TaskTool/TaskTool.tsx
+- [ ] T021 [P] [US1] 为 src/tools/ArchitectTool/ 添加中文注释 | Add Chinese JSDoc comments to ArchitectTool in src/tools/ArchitectTool/
+- [ ] T022 [P] [US1] 为 src/tools/BashTool/ 添加中文注释 | Add Chinese JSDoc comments to BashTool in src/tools/BashTool/
+- [ ] T023 [P] [US1] 为 src/tools/FileReadTool/ 添加中文注释 | Add Chinese JSDoc comments to FileReadTool in src/tools/FileReadTool/
+- [ ] T024 [P] [US1] 为 src/tools/GrepTool/ 添加中文注释 | Add Chinese JSDoc comments to GrepTool in src/tools/GrepTool/
+- [ ] T025 [P] [US1] 为 src/tools/GlobTool/ 添加中文注释 | Add Chinese JSDoc comments to GlobTool in src/tools/GlobTool/
+- [ ] T026 [P] [US1] 为 src/tools/EditTool/ 添加中文注释 | Add Chinese JSDoc comments to EditTool in src/tools/EditTool/
+- [ ] T027 [P] [US1] 为 src/tools/WriteTool/ 添加中文注释 | Add Chinese JSDoc comments to WriteTool in src/tools/WriteTool/
+- [ ] T028 [P] [US1] 为 src/utils/agentLoader.ts 添加中文注释 | Add Chinese JSDoc comments to Agent loader in src/utils/agentLoader.ts
+- [ ] T029 [P] [US1] 为 src/utils/model.ts 添加中文注释 | Add Chinese JSDoc comments to Model manager in src/utils/model.ts
+- [ ] T030 [P] [US1] 为 src/utils/config.ts 添加中文注释 | Add Chinese JSDoc comments to Configuration in src/utils/config.ts
+- [ ] T031 [P] [US1] 为 src/utils/messageContextManager.ts 添加中文注释 | Add Chinese JSDoc comments to Message context manager
+- [ ] T032 [P] [US1] 为 src/services/claude.ts 添加中文注释 | Add Chinese JSDoc comments to Claude service integration
+- [ ] T033 [P] [US1] 为 src/services/openai.ts 添加中文注释 | Add Chinese JSDoc comments to OpenAI service integration
+- [ ] T034 [P] [US1] 为 src/services/mcpClient.ts 添加中文注释 | Add Chinese JSDoc comments to MCP client integration
+- [ ] T035 [P] [US1] 为 src/components/ 目录下的组件添加中文注释 | Add Chinese JSDoc comments to all components in src/components/
+- [ ] T036 [P] [US1] 为 src/commands/ 目录下的命令文件添加中文注释 | Add Chinese JSDoc comments to all command files in src/commands/
+- [ ] T037 [P] [US1] 为其余 src/tools/ 下的工具目录添加中文注释 | Add Chinese JSDoc comments to remaining tools in src/tools/ (MemoryReadTool, MemoryWriteTool, AskUserQuestionTool, etc.)
+- [ ] T038 [P] [US1] 为 src/ 目录下的其他核心文件添加中文注释 | Add Chinese JSDoc comments to remaining core files in src/ (tools.ts, commands.ts, etc.)
+- [ ] T039 [US1] 验证注释覆盖率并补充遗漏项 | Verify 100% export coverage and add any missing Chinese annotations
+- [ ] T040 [US1] 创建注释模板文档供未来开发参考 | Create annotation template document in docs/ for future development reference
+
+**Checkpoint**: 所有 TypeScript 源文件都包含中文注释,覆盖所有导出的函数、类、接口
+
+---
+
+## Phase 4: User Story 2 - 领域模型识别与文档化 (Priority: P2)
+
+**Goal**: 通过逆向工程识别并文档化现有代码中的核心业务实体、实体转换关系和领域上下文边界
+
+**Independent Test**: 查看生成的领域模型文档,验证是否包含 7 个核心实体、实体转换关系、领域上下文边界图
+
+### Implementation for User Story 2
+
+- [ ] T041 [P] [US2] 完善 docs/entities/tool.md 实体转换关系 | Add entity transformation relationships to Tool documentation
+- [ ] T042 [P] [US2] 完善 docs/entities/message.md 消息流转图 | Add message flow diagram (UserMessage → AssistantMessage → ToolUseBlock → ToolResult)
+- [ ] T043 [P] [US2] 完善 docs/entities/agent.md 加载流程图 | Add agent loading flow diagram with 5-tier priority
+- [ ] T044 [P] [US2] 完善 docs/entities/model-profile.md 模型切换流程 | Add model switching flow documentation
+- [ ] T045 [P] [US2] 完善 docs/entities/permission.md 权限检查流程 | Add permission check flow diagram with state transitions
+- [ ] T046 [P] [US2] 完善 docs/entities/context.md 上下文生成流程 | Add context generation flow documentation
+- [ ] T047 [P] [US2] 完善 docs/entities/command.md 命令执行流程 | Add command execution flow documentation
+- [ ] T048 [US2] 创建 docs/workflows/message-flow.md 消息流转流程文档 | Create comprehensive message flow workflow document with sequence diagram
+- [ ] T049 [US2] 创建 docs/workflows/agent-loading.md Agent 加载流程文档 | Create agent loading workflow document with detailed steps
+- [ ] T050 [US2] 创建 docs/workflows/permission-check.md 权限检查流程文档 | Create permission check workflow document with decision tree
+- [ ] T051 [US2] 在 docs/bounded-contexts.md 中添加实体关系 Mermaid 图 | Add entity relationship Mermaid diagram to bounded contexts document
+- [ ] T052 [US2] 验证所有实体文档包含源文件位置链接 | Verify all entity documents include source file location references
+
+**Checkpoint**: 领域模型文档完整,包含所有实体、关系、流程图和源文件链接
+
+---
+
+## Phase 5: User Story 4 - Mermaid 可视化图表 (Priority: P2)
+
+**Goal**: 创建分形层次化的 Mermaid 可视化图表,直观展示架构、流程和数据流向
+
+**Independent Test**: 验证 Mermaid 图表按分形层次组织(概览层、模块层、细节层),每层图表都能清晰展示对应层次的系统视图
+
+### 分形 Mermaid 结构
+
+**概览层** - 高层次系统视图 (Overview Layer): 展示系统整体架构和领域边界
+**模块层** - 各领域上下文详细视图 (Module Layer): 展示每个实体的详细结构和关系
+**细节层** - 具体实现细节视图 (Detail Layer): 展示具体流程和状态转换的详细步骤
+
+### Implementation for User Story 4
+
+#### 概览层图表 (Overview Layer Diagrams)
+
+- [ ] T053 [P] [US4] [概览层] 在 docs/overview.md 中添加系统架构总览 Mermaid 图 | Create docs/overview.md with system architecture Mermaid diagram showing three-layer architecture
+- [ ] T054 [P] [US4] [概览层] 在 docs/bounded-contexts.md 中添加领域上下文边界 Mermaid 图 | Add bounded context boundary Mermaid diagram showing all layers (User Interaction, Orchestration, Tool Execution, etc.)
+- [ ] T055 [P] [US4] [概览层] 在 docs/domain-models.md 中添加实体关系总览 Mermaid 图 | Add entity relationship overview Mermaid diagram showing all 7 core entities and their relationships
+
+#### 模块层图表 (Module Layer Diagrams)
+
+- [ ] T056 [P] [US4] [模块层] 在 docs/entities/tool.md 中添加 Tool 类图 | Add Tool class Mermaid diagram showing Tool interface and key properties
+- [ ] T057 [P] [US4] [模块层] 在 docs/entities/message.md 中添加 Message 类型层次图 | Add Message type hierarchy Mermaid diagram showing UserMessage, AssistantMessage, ProgressMessage
+- [ ] T058 [P] [US4] [模块层] 在 docs/entities/agent.md 中添加 Agent 配置结构图 | Add Agent config structure Mermaid diagram showing AgentConfig properties and 5-tier loading
+- [ ] T059 [P] [US4] [模块层] 在 docs/entities/model-profile.md 中添加模型配置架构图 | Add ModelProfile/ModelManager architecture Mermaid diagram showing model pointers
+- [ ] T060 [P] [US4] [模块层] 在 docs/entities/permission.md 中添加权限系统架构图 | Add Permission system architecture Mermaid diagram showing permission check flow
+- [ ] T061 [P] [US4] [模块层] 在 docs/entities/context.md 中添加上下文管理架构图 | Add Context management architecture Mermaid diagram showing context items and caching
+- [ ] T062 [P] [US4] [模块层] 在 docs/entities/command.md 中添加命令系统架构图 | Add Command system architecture Mermaid diagram showing available commands
+
+#### 细节层图表 (Detail Layer Diagrams)
+
+- [ ] T063 [P] [US4] [细节层] 在 docs/workflows/message-flow.md 中添加消息流转序列图 | Add message flow sequence Mermaid diagram showing UserMessage → AssistantMessage → ToolUseBlock → ToolResult
+- [ ] T064 [P] [US4] [细节层] 在 docs/workflows/agent-loading.md 中添加 Agent 加载详细流程图 | Add agent loading detailed flow Mermaid diagram showing 5-tier priority scanning
+- [ ] T065 [P] [US4] [细节层] 在 docs/workflows/permission-check.md 中添加权限检查决策树图 | Add permission check decision tree Mermaid diagram showing all permission check branches
+- [ ] T066 [P] [US4] [细节层] 在 docs/entities/message.md 中添加 Message 状态转换图 | Add Message state transition Mermaid diagram showing message lifecycle
+- [ ] T067 [P] [US4] [细节层] 在 docs/entities/permission.md 中添加权限状态转换图 | Add Permission state transition Mermaid diagram showing unauthorized → requested → authorized/rejected
+
+#### 分形导航与集成
+
+- [ ] T068 [US4] 创建 Mermaid 分形导航文档 | Create Mermaid fractal navigation document in docs/ with links from overview to module to detail layer diagrams
+- [ ] T069 [US4] 在概览层图表中添加到模块层的链接 | Add links from overview layer diagrams to corresponding module layer diagrams
+- [ ] T070 [US4] 在模块层图表中添加到细节层的链接 | Add links from module layer diagrams to corresponding detail layer diagrams
+- [ ] T071 [US4] 在细节层图表中添加到源代码的链接 | Add links from detail layer diagrams to specific source code locations
+- [ ] T072 [US4] 创建 Mermaid 图表降级方案文档 | Create fallback documentation for environments that don't support Mermaid rendering
+- [ ] T073 [US4] 验证所有 Mermaid 图表语法正确性 | Verify all Mermaid diagrams have correct syntax and render properly
+- [ ] T074 [US4] 验证分形结构的完整性 | Verify fractal structure completeness: each overview diagram links to module diagrams, each module diagram links to detail diagrams
+
+**Checkpoint**: 文档包含按分形三层结构组织的 Mermaid 图表(概览层、模块层、细节层),每层之间有导航链接
+
+---
+
+## Phase 6: User Story 3 - 分形层次化文档结构 (Priority: P3)
+
+**Goal**: 创建分形层次化文档结构,支持从概览到细节的逐层深入导航
+
+**Independent Test**: 检查文档结构,验证存在层次化章节(概览→详细→深入),每层都有相互链接的导航
+
+### Implementation for User Story 3
+
+- [ ] T075 [P] [US3] 完善 docs/overview.md 概览层文档 | Complete overview layer document with high-level architecture introduction
+- [ ] T076 [P] [US3] 在 docs/README.md 中添加导航链接 | Add navigation links to all layers in docs/README.md
+- [ ] T077 [P] [US3] 在所有实体文档中添加层次导航 | Add layer navigation links to all entity documents in docs/entities/
+- [ ] T078 [P] [US3] 在所有流程文档中添加层次导航 | Add layer navigation links to all workflow documents in docs/workflows/
+- [ ] T079 [US3] 创建从概览到模块的交叉引用链接 | Create cross-reference links from overview to module layer documents
+- [ ] T080 [US3] 创建从模块到细节(源代码)的交叉引用链接 | Create cross-reference links from module to detail layer (source code)
+- [ ] T081 [US3] 统一所有文档的格式、术语和导航结构 | Standardize format, terminology, and navigation structure across all documents
+- [ ] T082 [US3] 验证分形结构的一致性(文档和图表) | Verify fractal structure consistency across all documents and Mermaid diagrams
+
+**Checkpoint**: 文档和图表都采用分形层次化设计,支持从概览到细节的逐层深入
+
+---
+
+## Phase 7: Polish & Cross-Cutting Concerns
+
+**Purpose**: 完善和跨领域关注点
+
+- [ ] T083 [P] 运行注释覆盖率验证脚本 | Run coverage verification script from .specify/scripts/bash/check-coverage.sh
+- [ ] T084 验证所有文档链接有效性 | Verify all documentation links are valid and not broken
+- [ ] T085 [P] 创建注释和文档更新指南 | Create annotation and documentation update guide for future developers
+- [ ] T086 [P] 添加代码审查检查清单到 CLAUDE.md | Add code review checklist for Chinese annotations to CLAUDE.md
+- [ ] T087 运行 quickstart.md 验证测试 | Follow quickstart.md to validate documentation completeness
+- [ ] T088 格式验证: 确认所有任务遵循检查清单格式 | Format validation: Confirm all tasks follow checklist format (checkbox, ID, labels, file paths)
+- [ ] T089 最终文档完整性检查 | Final documentation completeness check ensuring all entities, relationships, and fractal diagrams are documented
+
+---
+
+## Dependencies & Execution Order
+
+### Phase Dependencies
+
+- **Setup (Phase 1)**: 无依赖 - 可以立即开始
+- **Foundational (Phase 2)**: 依赖 Setup 完成 - 阻塞所有用户故事
+- **User Stories (Phase 3+)**: 所有都依赖 Foundational 阶段完成
+  - 用户故事可以按优先级顺序独立执行: P1 (US1) → P2 (US2/US4) → P3 (US3)
+  - US2 和 US4 都是 P2 优先级,可以并行处理
+- **Polish (Final Phase)**: 依赖所有用户故事完成
+
+### User Story Dependencies
+
+- **User Story 1 (P1) - 中文代码注释**: Foundational 完成后可开始 - 不依赖其他故事
+- **User Story 2 (P2) - 领域模型文档化**: Foundational 完成后可开始 - 使用 Phase 2 创建的基础实体文档
+- **User Story 4 (P2) - Mermaid 可视化图表(分形结构)**: Foundational 完成后可开始 - 建议在 US2 之后进行(复用实体文档),按概览→模块→细节三层创建
+- **User Story 3 (P3) - 分形文档结构**: Foundational 完成后可开始 - 建议最后进行(需要其他文档作为基础)
+
+### Within Each User Story
+
+- 标记为 [P] 的任务可以并行执行(不同文件,无依赖)
+- 未标记 [P] 的任务有依赖关系,需按顺序执行
+- US1 中的注释任务都标记为 [P],可以完全并行处理
+- US2 中的流程文档任务需要等待实体文档完善后开始
+
+### Parallel Opportunities
+
+- Setup 阶段: T002, T003 可并行
+- Foundational 阶段: T007-T013 (所有实体文档) 可完全并行
+- User Story 1: T014-T038 (所有注释任务) 可完全并行
+- User Story 2: T041-T047 (实体完善) 可并行; T048-T050 (流程文档) 需等待实体完善
+- User Story 4 (分形 Mermaid):
+  - 概览层图表 (T053-T055) 可完全并行
+  - 模块层图表 (T056-T062) 可完全并行
+  - 细节层图表 (T063-T067) 可完全并行
+  - 三个层次的图表可以同时创建
+  - 导航链接任务 (T068-T071) 需等待图表创建完成
+- User Story 3: T075-T078 (导航添加) 可并行
+- Polish 阶段: T083, T085, T086, T088 可并行
+
+---
+
+## Parallel Example: User Story 1 (中文代码注释)
+
+```bash
+# User Story 1 的所有注释任务都可以并行执行:
+Task T014: 为 src/Tool.ts 添加中文注释
+Task T015: 为 src/query.ts 添加中文注释
+Task T016: 为 src/commands.ts 添加中文注释
+Task T017: 为 src/context.ts 添加中文注释
+Task T018: 为 src/permissions.ts 添加中文注释
+...
+# 总计 25 个文件可并行处理
+```
+
+---
+
+## Parallel Example: User Story 4 (Mermaid 可视化图表 - 分形结构)
+
+```bash
+# 概览层图表可并行创建:
+Task T053: [概览层] 系统架构总览图
+Task T054: [概览层] 领域上下文边界图
+Task T055: [概览层] 实体关系总览图
+
+# 模块层图表可并行创建:
+Task T056: [模块层] Tool 类图
+Task T057: [模块层] Message 类型层次图
+Task T058: [模块层] Agent 配置结构图
+Task T059: [模块层] 模型配置架构图
+Task T060: [模块层] 权限系统架构图
+Task T061: [模块层] 上下文管理架构图
+Task T062: [模块层] 命令系统架构图
+
+# 细节层图表可并行创建:
+Task T063: [细节层] 消息流转序列图
+Task T064: [细节层] Agent 加载详细流程图
+Task T065: [细节层] 权限检查决策树图
+Task T066: [细节层] Message 状态转换图
+Task T067: [细节层] 权限状态转换图
+
+# 所有图表可分三层并行创建
+# 之后执行导航链接任务: T068-T074
+```
+
+---
+
+## Implementation Strategy
+
+### MVP First (User Story 1 Only)
+
+1. 完成 Phase 1: Setup (文档结构创建)
+2. 完成 Phase 2: Foundational (领域模型文档基础)
+3. 完成 Phase 3: User Story 1 (中文代码注释)
+4. **停止并验证**: 运行注释覆盖率验证,确认 100% 导出项有中文注释
+5. MVP 完成: 开发者现在可以通过中文注释理解代码
+
+### Incremental Delivery
+
+1. 完成 Setup + Foundational → 文档基础就绪
+2. 添加 User Story 1 → 中文注释 → MVP 可交付
+3. 添加 User Story 2 → 领域模型文档化 → 增强理解
+4. 添加 User Story 4 → Mermaid 可视化(分形结构) → 可视化增强,概览→模块→细节三层
+5. 添加 User Story 3 → 分形文档结构 → 完整文档和图表的导航体验
+6. 每个故事都增加价值而不破坏已有功能
+
+### Recommended Execution Order
+
+考虑到用户故事的优先级和依赖关系:
+
+1. **Phase 1 + 2**: Setup + Foundational (必须首先完成)
+2. **Phase 3 (US1-P1)**: 中文代码注释 - 最高优先级,立即可用
+3. **Phase 4 (US2-P2)**: 领域模型文档化 - 增强理解
+4. **Phase 5 (US4-P2)**: Mermaid 可视化(分形结构) - 可视化增强,按概览→模块→细节三层创建
+5. **Phase 6 (US3-P3)**: 分形文档结构 - 完善文档和图表的导航体验
+6. **Phase 7**: Polish - 最终完善和验证
+
+### Parallel Team Strategy
+
+如果有多个开发者:
+
+1. 团队共同完成 Setup + Foundational
+2. Foundational 完成后:
+   - 开发者 A: User Story 1 (中文注释) - 25 个文件可并行
+   - 开发者 B: User Story 2 (领域模型文档)
+   - 开发者 C: User Story 4 (Mermaid 分形图表) - 图表可分三层并行创建
+3. 各故事独立完成和集成
+4. 最后共同完成 User Story 3 (分形导航) 和 Polish
+
+---
+
+## Notes
+
+- [P] 任务 = 不同文件,无依赖,可并行
+- [Story] 标签将任务映射到特定用户故事以便追溯
+- [概览层]、[模块层]、[细节层] 标签标识 Mermaid 图表的分形层次
+- 每个用户故事都应可独立完成和测试
+- 本功能不涉及代码结构变更,仅添加中文注释和文档
+- 所有中文注释使用 JSDoc/TSDoc 标准格式
+- Mermaid 图表使用分形三层结构: 概览层(系统视图) → 模块层(实体视图) → 细节层(实现视图)
+- Mermaid 图表使用中文标签和描述,每层之间有导航链接
+- 文档和图表都遵循分形层次化结构,保持一致性
+- 文档和源代码之间应保持双向链接
+- 代码变更时必须更新相关注释和文档
+- 避免使用自动生成的文档,手动编写确保质量
