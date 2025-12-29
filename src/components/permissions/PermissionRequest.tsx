@@ -20,6 +20,7 @@ import { FileReadTool } from '@tools/FileReadTool/FileReadTool'
 import { NotebookReadTool } from '@tools/NotebookReadTool/NotebookReadTool'
 import { PRODUCT_NAME } from '@constants/product'
 
+/** 根据工具类型返回对应的权限请求组件 */
 function permissionComponentForTool(tool: Tool) {
   switch (tool) {
     case FileEditTool:
@@ -40,12 +41,17 @@ function permissionComponentForTool(tool: Tool) {
   }
 }
 
+/** 权限请求组件的属性类型 */
 export type PermissionRequestProps = {
+  /** 工具使用确认信息 */
   toolUseConfirm: ToolUseConfirm
+  /** 完成回调函数 */
   onDone(): void
+  /** 是否显示详细信息 */
   verbose: boolean
 }
 
+/** 获取工具使用确认的前缀命令 */
 export function toolUseConfirmGetPrefix(
   toolUseConfirm: ToolUseConfirm,
 ): string | null {
@@ -57,20 +63,31 @@ export function toolUseConfirmGetPrefix(
   )
 }
 
+/** 工具使用确认类型 */
 export type ToolUseConfirm = {
+  /** 助手消息 */
   assistantMessage: AssistantMessage
+  /** 工具 */
   tool: Tool
+  /** 描述信息 */
   description: string
+  /** 输入参数 */
   input: { [key: string]: unknown }
+  /** 命令前缀 */
   commandPrefix: CommandSubcommandPrefixResult | null
-  // TODO: remove riskScore from ToolUseConfirm
+  // TODO: 从ToolUseConfirm中移除riskScore
+  /** 风险评分 */
   riskScore: number | null
+  /** 中止回调 */
   onAbort(): void
+  /** 允许回调 */
   onAllow(type: 'permanent' | 'temporary'): void
+  /** 拒绝回调 */
   onReject(): void
 }
 
-// TODO: Move this to Tool.renderPermissionRequest
+// TODO: 将此函数移至Tool.renderPermissionRequest
+/** 权限请求组件 - 根据工具类型显示相应的权限请求界面 */
 export function PermissionRequest({
   toolUseConfirm,
   onDone,

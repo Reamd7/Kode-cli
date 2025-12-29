@@ -114,15 +114,25 @@ function getModelConfigForDebug(model: string): {
   }
 }
 
-// KodeContext管理器 - 用于项目文档的同步缓存和访问
+/**
+ * KodeContext管理器 - 用于项目文档的同步缓存和访问
+ */
 class KodeContextManager {
+  /** 单例实例 */
   private static instance: KodeContextManager
+  /** 项目文档缓存 */
   private projectDocsCache: string = ''
+  /** 缓存是否已初始化 */
   private cacheInitialized: boolean = false
+  /** 初始化 Promise */
   private initPromise: Promise<void> | null = null
 
   private constructor() {}
 
+  /**
+   * 获取 KodeContext 管理器单例实例
+   * @returns KodeContext 管理器实例
+   */
   public static getInstance(): KodeContextManager {
     if (!KodeContextManager.instance) {
       KodeContextManager.instance = new KodeContextManager()
@@ -130,6 +140,9 @@ class KodeContextManager {
     return KodeContextManager.instance
   }
 
+  /**
+   * 初始化缓存
+   */
   public async initialize(): Promise<void> {
     if (this.cacheInitialized) return
 
@@ -141,6 +154,9 @@ class KodeContextManager {
     await this.initPromise
   }
 
+  /**
+   * 加载项目文档到缓存
+   */
   private async loadProjectDocs(): Promise<void> {
     try {
       const projectDocs = await getProjectDocs()
@@ -160,6 +176,10 @@ class KodeContextManager {
     }
   }
 
+  /**
+   * 获取 Kode 上下文
+   * @returns Kode 上下文字符串
+   */
   public getKodeContext(): string {
     if (!this.cacheInitialized) {
       // 如果未初始化，异步初始化但立即返回空字符串
@@ -169,6 +189,9 @@ class KodeContextManager {
     return this.projectDocsCache
   }
 
+  /**
+   * 刷新缓存
+   */
   public async refreshCache(): Promise<void> {
     this.cacheInitialized = false
     this.initPromise = null
@@ -182,15 +205,26 @@ const kodeContextManager = KodeContextManager.getInstance()
 // 在模块加载时异步初始化
 kodeContextManager.initialize().catch(console.warn)
 
+/**
+ * 生成 Kode 上下文
+ * @returns Kode 上下文字符串
+ */
 export const generateKodeContext = (): string => {
   return kodeContextManager.getKodeContext()
 }
 
+/**
+ * 刷新 Kode 上下文缓存
+ */
 export const refreshKodeContext = async (): Promise<void> => {
   await kodeContextManager.refreshCache()
 }
 
+/**
+ * 流式响应接口
+ */
 interface StreamResponse extends APIMessage {
+  /** 首次令牌时间（毫秒） */
   ttftMs?: number
 }
 
@@ -215,6 +249,10 @@ const SONNET_COST_PER_MILLION_PROMPT_CACHE_READ_TOKENS = 0.3
 
 export const MAIN_QUERY_TEMPERATURE = 1 // to get more variation for binary feedback
 
+/**
+ * 获取元数据
+ * @returns 包含用户 ID 的元数据对象
+ */
 function getMetadata() {
   return {
     user_id: `${getOrCreateUserID()}_${SESSION_ID}`,
@@ -229,6 +267,12 @@ interface RetryOptions {
   signal?: AbortSignal
 }
 
+/**
+ * 创建可中止的延迟
+ * @param delayMs - 延迟毫秒数
+ * @param signal - 可选的中止信号
+ * @returns Promise
+ */
 // Helper function to create an abortable delay
 function abortableDelay(delayMs: number, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -351,7 +395,10 @@ async function withRetry<T>(
 }
 
 /**
- * Fetch available models from Anthropic API
+ * 从 Anthropic API 获取可用模型列表
+ * @param baseURL - API 基础 URL
+ * @param apiKey - API 密钥
+ * @returns 模型列表
  */
 export async function fetchAnthropicModels(
   baseURL: string,
@@ -416,6 +463,13 @@ export async function fetchAnthropicModels(
   }
 }
 
+/**
+ * 验证 API 密钥
+ * @param apiKey - API 密钥
+ * @param baseURL - 可选的基础 URL
+ * @param provider - 可选的提供商名称
+ * @returns 是否验证成功
+ */
 export async function verifyApiKey(
   apiKey: string,
   baseURL?: string,
@@ -833,7 +887,9 @@ let anthropicClient: Anthropic | AnthropicBedrock | AnthropicVertex | null =
   null
 
 /**
- * Get the Anthropic client, creating it if it doesn't exist
+ * 获取 Anthropic 客户端，如果不存在则创建
+ * @param model - 可选的模型名称
+ * @returns Anthropic 客户端实例
  */
 export function getAnthropicClient(
   model?: string,
@@ -919,7 +975,7 @@ export function getAnthropicClient(
 }
 
 /**
- * Reset the Anthropic client to null, forcing a new client to be created on next use
+ * 重置 Anthropic 客户端为 null，强制下次使用时创建新客户端
  */
 export function resetAnthropicClient(): void {
   anthropicClient = null
@@ -1029,6 +1085,12 @@ function applyCacheControlWithLimits(
   }
 }
 
+/**
+ * 将用户消息转换为消息参数
+ * @param message - 用户消息
+ * @param addCache - 是否添加缓存
+ * @returns 消息参数
+ */
 export function userMessageToMessageParam(
   message: UserMessage,
   addCache = false,
@@ -1057,6 +1119,12 @@ export function userMessageToMessageParam(
   }
 }
 
+/**
+ * 将助手消息转换为消息参数
+ * @param message - 助手消息
+ * @param addCache - 是否添加缓存
+ * @returns 消息参数
+ */
 export function assistantMessageToMessageParam(
   message: AssistantMessage,
   addCache = false,
@@ -1093,6 +1161,16 @@ function splitSysPromptPrefix(systemPrompt: string[]): string[] {
   return [systemPromptFirstBlock, systemPromptRest.join('\n')].filter(Boolean)
 }
 
+/**
+ * 查询 LLM 并返回助手消息
+ * @param messages - 用户和助手消息列表
+ * @param systemPrompt - 系统提示词数组
+ * @param maxThinkingTokens - 最大思考令牌数
+ * @param tools - 可用工具列表
+ * @param signal - 中止信号
+ * @param options - 选项对象
+ * @returns 助手消息
+ */
 export async function queryLLM(
   messages: (UserMessage | AssistantMessage)[],
   systemPrompt: string[],
@@ -1205,6 +1283,14 @@ export async function queryLLM(
   }
 }
 
+/**
+ * 格式化带有上下文的系统提示
+ * @param systemPrompt - 系统提示词数组
+ * @param context - 上下文对象
+ * @param agentId - 可选的代理 ID
+ * @param skipContextReminders - 是否跳过上下文提醒
+ * @returns 包含系统提示和提醒的对象
+ */
 export function formatSystemPromptWithContext(
   systemPrompt: string[],
   context: { [k: string]: string },

@@ -11,10 +11,16 @@ import { getTheme } from '@utils/theme'
 import { DESCRIPTION } from './prompt'
 import { hasReadPermission } from '@utils/permissions/filesystem'
 
+/** 最大显示行数 */
 const MAX_LINES = 5
+
+/** 最大文件数 */
 const MAX_FILES = 1000
+
+/** 截断消息模板 */
 const TRUNCATED_MESSAGE = `There are more than ${MAX_FILES} files in the repository. Use the LS tool (passing a specific path), Bash tool, and other tools to explore nested directories. The first ${MAX_FILES} files and directories are included below:\n\n`
 
+/** 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   path: z
     .string()
@@ -24,6 +30,7 @@ const inputSchema = z.strictObject({
 })
 
 // TODO: Kill this tool and use bash instead
+/** 列出目录内容的工具 */
 export const LSTool = {
   name: 'LS',
   async description() {
@@ -129,6 +136,12 @@ export const LSTool = {
   },
 } satisfies Tool<typeof inputSchema, string>
 
+/** 列出目录及其子目录中的所有文件
+ * @param initialPath - 要列出的初始路径
+ * @param cwd - 当前工作目录
+ * @param abortSignal - 用于中止操作的信号
+ * @returns 文件路径列表
+ */
 function listDirectory(
   initialPath: string,
   cwd: string,
@@ -183,6 +196,7 @@ function listDirectory(
   return results
 }
 
+/** 树节点类型 */
 type TreeNode = {
   name: string
   path: string
@@ -190,6 +204,10 @@ type TreeNode = {
   children?: TreeNode[]
 }
 
+/** 从排序的路径列表创建文件树结构
+ * @param sortedPaths - 已排序的文件路径列表
+ * @returns 树节点数组
+ */
 function createFileTree(sortedPaths: string[]): TreeNode[] {
   const root: TreeNode[] = []
 
@@ -238,6 +256,12 @@ function createFileTree(sortedPaths: string[]): TreeNode[] {
  *   - utils/
  *     - file.ts
  */
+/** 打印树结构为字符串格式
+ * @param tree - 树节点数组
+ * @param level - 当前缩进级别
+ * @param prefix - 行前缀字符串
+ * @returns 格式化的树字符串
+ */
 function printTree(tree: TreeNode[], level = 0, prefix = ''): string {
   let result = ''
 
@@ -261,6 +285,10 @@ function printTree(tree: TreeNode[], level = 0, prefix = ''): string {
 }
 
 // TODO: Add windows support
+/** 检查路径是否应被跳过
+ * @param path - 要检查的路径
+ * @returns 如果路径应被跳过则返回 true
+ */
 function skip(path: string): boolean {
   if (path !== '.' && basename(path).startsWith('.')) {
     return true

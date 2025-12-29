@@ -27,17 +27,20 @@ import { applyEdit } from './utils'
 import { hasWritePermission } from '@utils/permissions/filesystem'
 import { PROJECT_FILE } from '@constants/product'
 
+/** FileEditTool 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   file_path: z.string().describe('The absolute path to the file to modify'),
   old_string: z.string().describe('The text to replace'),
   new_string: z.string().describe('The text to replace it with'),
 })
 
+/** FileEditTool 输入参数类型 */
 export type In = typeof inputSchema
 
-// Number of lines of context to include before/after the change in our result message
+/** 结果消息中显示的变更前后的上下文行数 */
 const N_LINES_SNIPPET = 4
 
+/** 文件编辑工具 */
 export const FileEditTool = {
   name: 'Edit',
   async description() {
@@ -298,6 +301,13 @@ ${addLineNumbers({
   }
 >
 
+/**
+ * 获取文件编辑后的代码片段
+ * @param initialText - 初始文件内容
+ * @param oldStr - 要替换的旧字符串
+ * @param newStr - 替换的新字符串
+ * @returns 包含代码片段和起始行号的对象
+ */
 export function getSnippet(
   initialText: string,
   oldStr: string,

@@ -4,13 +4,14 @@ import { useEffect, useRef, useState } from 'react'
 import { getTheme } from '@utils/theme'
 import { sample } from 'lodash-es'
 import { getSessionState } from '@utils/sessionState'
-// NB: The third character in this string is an emoji that
-// renders on Windows consoles with a green background
+// NB: 此字符串中的第三个字符是表情符号，
+// 在Windows控制台上以绿色背景渲染
 const CHARACTERS =
   process.platform === 'darwin'
     ? ['·', '✢', '✳', '∗', '✻', '✽']
     : ['·', '✢', '*', '∗', '✻', '✽']
 
+/** 动画消息列表 */
 const MESSAGES = [
   'Accomplishing',
   'Actioning',
@@ -70,6 +71,7 @@ const MESSAGES = [
   'Working',
 ]
 
+/** 加载动画组件 - 显示动画加载指示器、消息和耗时 */
 export function Spinner(): React.ReactNode {
   const frames = [...CHARACTERS, ...[...CHARACTERS].reverse()]
   const [frame, setFrame] = useState(0)
@@ -109,6 +111,7 @@ export function Spinner(): React.ReactNode {
   )
 }
 
+/** 简单的加载动画组件 - 只显示旋转动画，无额外信息 */
 export function SimpleSpinner(): React.ReactNode {
   const frames = [...CHARACTERS, ...[...CHARACTERS].reverse()]
   const [frame, setFrame] = useState(0)

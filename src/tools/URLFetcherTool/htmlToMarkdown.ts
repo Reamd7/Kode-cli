@@ -1,5 +1,6 @@
 import TurndownService from 'turndown'
 
+/** Turndown 服务实例 - 用于将 HTML 转换为 Markdown */
 const turndownService = new TurndownService({
   headingStyle: 'atx',
   hr: '---',
@@ -32,6 +33,10 @@ turndownService.addRule('cleanLinks', {
   }
 })
 
+/** 将 HTML 转换为 Markdown
+ * @param html - 要转换的 HTML 字符串
+ * @returns 转换后的 Markdown 字符串
+ */
 export function convertHtmlToMarkdown(html: string): string {
   try {
     // Clean up the HTML before conversion

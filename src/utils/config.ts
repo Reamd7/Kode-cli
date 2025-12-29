@@ -1,3 +1,15 @@
+/**
+ * 配置管理模块
+ * 提供全局配置和项目配置的读取、保存和管理功能
+ *
+ * 功能:
+ * - 全局配置管理 (~/.kode.json)
+ * - 项目配置管理 (./.kode.json)
+ * - 模型配置管理 (ModelProfile, ModelPointers)
+ * - MCP 服务器配置
+ * - 配置迁移和验证
+ */
+
 import { existsSync, readFileSync, writeFileSync } from 'fs'
 import { resolve, join } from 'path'
 import { cloneDeep, memoize, pick } from 'lodash-es'
@@ -11,41 +23,74 @@ import type { ThemeNames } from './theme'
 import { debug as debugLogger } from './debugLogger'
 import { getSessionState, setSessionState } from './sessionState'
 
+/**
+ * MCP stdio 服务器配置类型
+ */
 export type McpStdioServerConfig = {
-  type?: 'stdio' // Optional for backwards compatibility
+  type?: 'stdio' // 向后兼容的可选字段
+  /** 启动服务器的命令 */
   command: string
+  /** 命令参数 */
   args: string[]
+  /** 环境变量 */
   env?: Record<string, string>
 }
 
+/**
+ * MCP SSE 服务器配置类型
+ */
 export type McpSSEServerConfig = {
   type: 'sse'
+  /** 服务器 URL */
   url: string
 }
 
+/** MCP 服务器配置联合类型 */
 export type McpServerConfig = McpStdioServerConfig | McpSSEServerConfig
 
+/**
+ * 项目配置类型
+ */
 export type ProjectConfig = {
+  /** 允许的工具列表 */
   allowedTools: string[]
+  /** 上下文数据 */
   context: Record<string, string>
+  /** 上下文文件列表 */
   contextFiles?: string[]
+  /** 命令历史 */
   history: string[]
+  /** 是否禁用目录爬取 */
   dontCrawlDirectory?: boolean
+  /** 是否启用 ArchitectTool */
   enableArchitectTool?: boolean
+  /** MCP 上下文 URI 列表 */
   mcpContextUris: string[]
+  /** MCP 服务器配置 */
   mcpServers?: Record<string, McpServerConfig>
+  /** 已批准的 .mcprc 服务器 */
   approvedMcprcServers?: string[]
+  /** 已拒绝的 .mcprc 服务器 */
   rejectedMcprcServers?: string[]
+  /** 最后 API 调用持续时间 */
   lastAPIDuration?: number
+  /** 最后成本 */
   lastCost?: number
+  /** 最后持续时间 */
   lastDuration?: number
+  /** 最后会话 ID */
   lastSessionId?: string
+  /** 示例文件列表 */
   exampleFiles?: string[]
+  /** 示例文件生成时间 */
   exampleFilesGeneratedAt?: number
+  /** 是否已接受信任对话框 */
   hasTrustDialogAccepted?: boolean
+  /** 是否已完成项目入门 */
   hasCompletedProjectOnboarding?: boolean
 }
 
+/** 默认项目配置 */
 const DEFAULT_PROJECT_CONFIG: ProjectConfig = {
   allowedTools: [],
   context: {},
@@ -59,6 +104,11 @@ const DEFAULT_PROJECT_CONFIG: ProjectConfig = {
   hasTrustDialogAccepted: false,
 }
 
+/**
+ * 为项目创建默认配置
+ * @param projectPath - 项目路径
+ * @returns 项目配置
+ */
 function defaultConfigForProject(projectPath: string): ProjectConfig {
   const config = { ...DEFAULT_PROJECT_CONFIG }
   if (projectPath === homedir()) {
@@ -67,24 +117,32 @@ function defaultConfigForProject(projectPath: string): ProjectConfig {
   return config
 }
 
+/** 自动更新器状态类型 */
 export type AutoUpdaterStatus =
   | 'disabled'
   | 'enabled'
   | 'no_permissions'
   | 'not_configured'
 
+/**
+ * 检查是否是有效的自动更新器状态
+ * @param value - 要检查的值
+ * @returns 是否是有效的自动更新器状态
+ */
 export function isAutoUpdaterStatus(value: string): value is AutoUpdaterStatus {
   return ['disabled', 'enabled', 'no_permissions', 'not_configured'].includes(
     value as AutoUpdaterStatus,
   )
 }
 
+/** 通知渠道类型 */
 export type NotificationChannel =
   | 'iterm2'
   | 'terminal_bell'
   | 'iterm2_with_bell'
   | 'notifications_disabled'
 
+/** 提供商类型 */
 export type ProviderType =
   | 'anthropic'
   | 'openai'
@@ -106,75 +164,127 @@ export type ProviderType =
   | 'custom'
   | 'custom-openai'
 
-// New model system types
+// 新模型系统类型
+
+/**
+ * 模型配置类型
+ * 定义单个 AI 模型的完整配置
+ */
 export type ModelProfile = {
+  /** 用户友好的名称 */
   name: string // User-friendly name
+  /** 提供商类型 */
   provider: ProviderType // Provider type
+  /** 主键 - 实际模型标识符 */
   modelName: string // Primary key - actual model identifier
+  /** 自定义端点 */
   baseURL?: string // Custom endpoint
+  /** API 密钥 */
   apiKey: string
+  /** 输出 token 限制 (对于 GPT-5,这映射到 max_completion_tokens) */
   maxTokens: number // Output token limit (for GPT-5, this maps to max_completion_tokens)
+  /** 上下文窗口大小 */
   contextLength: number // Context window size
+  /** 推理努力程度 */
   reasoningEffort?: 'low' | 'medium' | 'high' | 'minimal' | 'medium'
+  /** 是否启用配置 */
   isActive: boolean // Whether profile is enabled
+  /** 创建时间戳 */
   createdAt: number // Creation timestamp
+  /** 最后使用时间戳 */
   lastUsed?: number // Last usage timestamp
-  // 🔥 GPT-5 specific metadata
+  // 🔥 GPT-5 特定元数据
+  /** 自动检测的 GPT-5 模型标志 */
   isGPT5?: boolean // Auto-detected GPT-5 model flag
+  /** 配置状态 */
   validationStatus?: 'valid' | 'needs_repair' | 'auto_repaired' // Configuration status
+  /** 最后验证时间戳 */
   lastValidation?: number // Last validation timestamp
 }
 
+/** 模型指针类型 */
 export type ModelPointerType = 'main' | 'task' | 'reasoning' | 'quick'
 
+/** 模型指针配置 */
 export type ModelPointers = {
+  /** 主对话模型 ID */
   main: string // Main dialog model ID
+  /** 任务工具模型 ID */
   task: string // Task tool model ID
+  /** 推理模型 ID */
   reasoning: string // Reasoning model ID
+  /** 快速模型 ID */
   quick: string // Quick model ID
 }
 
+/** 账户信息类型 */
 export type AccountInfo = {
   accountUuid: string
   emailAddress: string
   organizationUuid?: string
 }
 
+/**
+ * 全局配置类型
+ */
 export type GlobalConfig = {
+  /** 项目配置映射 */
   projects?: Record<string, ProjectConfig>
+  /** 启动次数 */
   numStartups: number
+  /** 自动更新器状态 */
   autoUpdaterStatus?: AutoUpdaterStatus
+  /** 用户 ID */
   userID?: string
+  /** 主题 */
   theme: ThemeNames
+  /** 是否已完成入门 */
   hasCompletedOnboarding?: boolean
-  // Tracks the last version that reset onboarding, used with MIN_VERSION_REQUIRING_ONBOARDING_RESET
+  // 跟踪重置入门的最后版本,与 MIN_VERSION_REQUIRING_ONBOARDING_RESET 一起使用
   lastOnboardingVersion?: string
-  // Tracks the last version for which release notes were seen, used for managing release notes
+  // 跟踪查看发行说明的最后版本,用于管理发行说明
   lastReleaseNotesSeen?: string
+  /** MCP 服务器配置 */
   mcpServers?: Record<string, McpServerConfig>
+  /** 首选通知渠道 */
   preferredNotifChannel: NotificationChannel
+  /** 详细输出 */
   verbose: boolean
+  /** 自定义 API 密钥响应 */
   customApiKeyResponses?: {
     approved?: string[]
     rejected?: string[]
   }
+  /** 主要提供商 */
   primaryProvider?: ProviderType
+  /** 最大 token 数 */
   maxTokens?: number
+  /** 是否已确认成本阈值 */
   hasAcknowledgedCostThreshold?: boolean
+  /** OAuth 账户信息 */
   oauthAccount?: AccountInfo
+  /** iTerm2 键绑定已安装(遗留 - 保持向后兼容) */
   iterm2KeyBindingInstalled?: boolean // Legacy - keeping for backward compatibility
+  /** Shift+Enter 键绑定已安装 */
   shiftEnterKeyBindingInstalled?: boolean
+  /** 代理设置 */
   proxy?: string
+  /** 流式输出 */
   stream?: boolean
 
-  // New model system
+  // 新模型系统
+  /** 模型配置列表 */
   modelProfiles?: ModelProfile[] // Model configuration list
+  /** 模型指针系统 */
   modelPointers?: ModelPointers // Model pointer system
+  /** 默认模型 */
   defaultModelName?: string // Default model
-  // Update notifications
+  // 更新通知
+  /** 最后关闭的更新版本 */
   lastDismissedUpdateVersion?: string
 }
 
+/** 默认全局配置 */
 export const DEFAULT_GLOBAL_CONFIG: GlobalConfig = {
   numStartups: 0,
   autoUpdaterStatus: 'not_configured',
@@ -188,7 +298,7 @@ export const DEFAULT_GLOBAL_CONFIG: GlobalConfig = {
   },
   stream: true,
 
-  // New model system defaults
+  // 新模型系统默认值
   modelProfiles: [],
   modelPointers: {
     main: '',
@@ -199,6 +309,7 @@ export const DEFAULT_GLOBAL_CONFIG: GlobalConfig = {
   lastDismissedUpdateVersion: undefined,
 }
 
+/** 全局配置键列表 */
 export const GLOBAL_CONFIG_KEYS = [
   'autoUpdaterStatus',
   'theme',
@@ -213,12 +324,19 @@ export const GLOBAL_CONFIG_KEYS = [
   'maxTokens',
 ] as const
 
+/** 全局配置键类型 */
 export type GlobalConfigKey = (typeof GLOBAL_CONFIG_KEYS)[number]
 
+/**
+ * 检查是否是有效的全局配置键
+ * @param key - 要检查的键
+ * @returns 是否是有效的全局配置键
+ */
 export function isGlobalConfigKey(key: string): key is GlobalConfigKey {
   return GLOBAL_CONFIG_KEYS.includes(key as GlobalConfigKey)
 }
 
+/** 项目配置键列表 */
 export const PROJECT_CONFIG_KEYS = [
   'dontCrawlDirectory',
   'enableArchitectTool',
@@ -226,8 +344,14 @@ export const PROJECT_CONFIG_KEYS = [
   'hasCompletedProjectOnboarding',
 ] as const
 
+/** 项目配置键类型 */
 export type ProjectConfigKey = (typeof PROJECT_CONFIG_KEYS)[number]
 
+/**
+ * 检查是否已接受信任对话框
+ * 向上遍历目录树检查项目或其父目录是否已接受信任对话框
+ * @returns 是否已接受信任对话框
+ */
 export function checkHasTrustDialogAccepted(): boolean {
   let currentPath = getCwd()
   const config = getConfig(GLOBAL_CLAUDE_FILE, DEFAULT_GLOBAL_CONFIG)
@@ -238,7 +362,7 @@ export function checkHasTrustDialogAccepted(): boolean {
       return true
     }
     const parentPath = resolve(currentPath, '..')
-    // Stop if we've reached the root (when parent is same as current)
+    // 如果到达根目录(当父目录与当前目录相同时)则停止
     if (parentPath === currentPath) {
       break
     }
@@ -248,7 +372,7 @@ export function checkHasTrustDialogAccepted(): boolean {
   return false
 }
 
-// We have to put this test code here because Jest doesn't support mocking ES modules :O
+// 必须将此测试代码放在这里,因为 Jest 不支持模拟 ES 模块 :O
 const TEST_GLOBAL_CONFIG_FOR_TESTING: GlobalConfig = {
   ...DEFAULT_GLOBAL_CONFIG,
   autoUpdaterStatus: 'disabled',
@@ -257,10 +381,19 @@ const TEST_PROJECT_CONFIG_FOR_TESTING: ProjectConfig = {
   ...DEFAULT_PROJECT_CONFIG,
 }
 
+/**
+ * 检查是否是有效的项目配置键
+ * @param key - 要检查的键
+ * @returns 是否是有效的项目配置键
+ */
 export function isProjectConfigKey(key: string): key is ProjectConfigKey {
   return PROJECT_CONFIG_KEYS.includes(key as ProjectConfigKey)
 }
 
+/**
+ * 保存全局配置
+ * @param config - 要保存的全局配置
+ */
 export function saveGlobalConfig(config: GlobalConfig): void {
   if (process.env.NODE_ENV === 'test') {
     for (const key in config) {
@@ -269,7 +402,7 @@ export function saveGlobalConfig(config: GlobalConfig): void {
     return
   }
 
-  // 直接保存配置（无需清除缓存，因为已移除缓存）
+  // 直接保存配置(无需清除缓存,因为已移除缓存)
   saveConfig(
     GLOBAL_CLAUDE_FILE,
     {
@@ -280,7 +413,11 @@ export function saveGlobalConfig(config: GlobalConfig): void {
   )
 }
 
-// 临时移除缓存，确保总是获取最新配置
+// 临时移除缓存,确保总是获取最新配置
+/**
+ * 获取全局配置
+ * @returns 全局配置对象
+ */
 export function getGlobalConfig(): GlobalConfig {
   if (process.env.NODE_ENV === 'test') {
     return TEST_GLOBAL_CONFIG_FOR_TESTING
@@ -289,10 +426,20 @@ export function getGlobalConfig(): GlobalConfig {
   return migrateModelProfilesRemoveId(config)
 }
 
+/**
+ * 标准化 API 密钥用于配置显示
+ * @param apiKey - API 密钥
+ * @returns 截断后的 API 密钥(最后 20 个字符)
+ */
 export function normalizeApiKeyForConfig(apiKey: string): string {
   return apiKey?.slice(-20) ?? ''
 }
 
+/**
+ * 获取自定义 API 密钥状态
+ * @param truncatedApiKey - 截断的 API 密钥
+ * @returns API 密钥状态 ('approved' | 'rejected' | 'new')
+ */
 export function getCustomApiKeyStatus(
   truncatedApiKey: string,
 ): 'approved' | 'rejected' | 'new' {
@@ -306,12 +453,18 @@ export function getCustomApiKeyStatus(
   return 'new'
 }
 
+/**
+ * 保存配置到文件
+ * @param file - 配置文件路径
+ * @param config - 要保存的配置
+ * @param defaultConfig - 默认配置(用于过滤)
+ */
 function saveConfig<A extends object>(
   file: string,
   config: A,
   defaultConfig: A,
 ): void {
-  // Filter out any values that match the defaults
+  // 过滤掉与默认值匹配的任何值
   const filteredConfig = Object.fromEntries(
     Object.entries(config).filter(
       ([key, value]) =>
@@ -333,14 +486,19 @@ function saveConfig<A extends object>(
   }
 }
 
-// Flag to track if config reading is allowed
+// 跟踪是否允许读取配置的标志
 let configReadingAllowed = false
 
+/**
+ * 启用配置读取
+ * 在此标志设置之前的任何配置读取都会显示控制台警告
+ * 以防止我们在模块初始化期间添加配置读取
+ */
 export function enableConfigs(): void {
-  // Any reads to configuration before this flag is set show an console warning
-  // to prevent us from adding config reading during module initialization
+  // 在此标志设置之前读取配置的任何操作都会显示控制台警告
+  // 以防止我们在模块初始化期间添加配置读取
   configReadingAllowed = true
-  // We only check the global config because currently all the configs share a file
+  // 我们只检查全局配置,因为目前所有配置共享一个文件
   getConfig(
     GLOBAL_CLAUDE_FILE,
     DEFAULT_GLOBAL_CONFIG,

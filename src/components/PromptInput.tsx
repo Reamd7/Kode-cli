@@ -25,7 +25,7 @@ import terminalSetup, {
 } from '@commands/terminalSetup'
 import { usePermissionContext } from '@context/PermissionContext'
 
-// Async function to interpret the '#' command input using AI
+// 使用AI解释 '#' 命令输入的异步函数
 async function interpretHashCommand(input: string): Promise<string> {
   // Use the AI to interpret the input
   try {
@@ -63,42 +63,69 @@ async function interpretHashCommand(input: string): Promise<string> {
   }
 }
 
+/** 提示输入组件的属性类型 */
 type Props = {
+  /** 可用命令列表 */
   commands: Command[]
+  /** 分支编号 */
   forkNumber: number
+  /** 消息日志名称 */
   messageLogName: string
+  /** 是否禁用输入 */
   isDisabled: boolean
+  /** 是否正在加载 */
   isLoading: boolean
+  /** 查询回调函数 */
   onQuery: (
     newMessages: Message[],
     abortController?: AbortController,
   ) => Promise<void>
+  /** 是否显示调试信息 */
   debug: boolean
+  /** 是否显示详细信息 */
   verbose: boolean
+  /** 消息列表 */
   messages: Message[]
+  /** 设置工具JSX的函数 */
   setToolJSX: SetToolJSXFn
+  /** 可用工具列表 */
   tools: Tool[]
+  /** 输入文本 */
   input: string
+  /** 输入变化回调 */
   onInputChange: (value: string) => void
+  /** 当前模式（bash/prompt/koding） */
   mode: 'bash' | 'prompt' | 'koding'
+  /** 模式变化回调 */
   onModeChange: (mode: 'bash' | 'prompt' | 'koding') => void
+  /** 提交计数 */
   submitCount: number
+  /** 提交计数变化回调 */
   onSubmitCountChange: (updater: (prev: number) => number) => void
+  /** 设置加载状态的函数 */
   setIsLoading: (isLoading: boolean) => void
+  /** 设置中止控制器的函数 */
   setAbortController: (abortController: AbortController | null) => void
+  /** 显示消息选择器的回调 */
   onShowMessageSelector: () => void
+  /** 设置下次渲染时分支对话消息的函数 */
   setForkConvoWithMessagesOnTheNextRender: (
     forkConvoWithMessages: Message[],
   ) => void
+  /** 读取文件时间戳 */
   readFileTimestamps: { [filename: string]: number }
+  /** 当前中止控制器 */
   abortController: AbortController | null
+  /** 模型变化回调 */
   onModelChange?: () => void
 }
 
+/** 获取粘贴文本提示 - 生成显示粘贴文本行数的提示字符串 */
 function getPastedTextPrompt(text: string): string {
   const newlineCount = (text.match(/\r\n|\r|\n/g) || []).length
   return `[Pasted text +${newlineCount} lines] `
 }
+/** 提示输入组件 - 主输入框，支持多种输入模式和自动补全 */
 function PromptInput({
   commands,
   forkNumber,
@@ -791,6 +818,7 @@ function PromptInput({
 
 export default memo(PromptInput)
 
+/** 退出应用程序 */
 function exit(): never {
   setTerminalTitle('')
   process.exit(0)

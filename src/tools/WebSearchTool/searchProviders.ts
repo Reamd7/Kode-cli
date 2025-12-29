@@ -1,18 +1,21 @@
 import fetch from 'node-fetch'
 import { parse } from 'node-html-parser'
 
+/** 搜索结果接口 */
 export interface SearchResult {
   title: string
   snippet: string
   link: string
 }
 
+/** 搜索提供者接口 */
 export interface SearchProvider {
   search: (query: string, apiKey?: string) => Promise<SearchResult[]>
   isEnabled: (apiKey?: string) => boolean
 }
 
 
+/** DuckDuckGo 搜索提供者实现 */
 const duckDuckGoSearchProvider: SearchProvider = {
   isEnabled: () => true,
   search: async (query: string): Promise<SearchResult[]> => {
@@ -61,6 +64,7 @@ const duckDuckGoSearchProvider: SearchProvider = {
   },
 }
 
+/** 搜索提供者集合 */
 export const searchProviders = {
   duckduckgo: duckDuckGoSearchProvider,
 }

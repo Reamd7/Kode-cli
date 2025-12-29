@@ -10,18 +10,26 @@ import { convertHtmlToMarkdown } from './htmlToMarkdown'
 import { urlCache } from './cache'
 import { queryQuick } from '@services/claude'
 
+/** 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   url: z.string().url().describe('The URL to fetch content from'),
   prompt: z.string().describe('The prompt to run on the fetched content'),
 })
 
+/** 输入参数类型 */
 type Input = z.infer<typeof inputSchema>
+
+/** 输出结果类型 */
 type Output = {
   url: string
   fromCache: boolean
   aiAnalysis: string
 }
 
+/** 标准化 URL（自动升级 HTTP 到 HTTPS）
+ * @param url - 原始 URL
+ * @returns 标准化后的 URL
+ */
 function normalizeUrl(url: string): string {
   // Auto-upgrade HTTP to HTTPS
   if (url.startsWith('http://')) {
@@ -30,6 +38,7 @@ function normalizeUrl(url: string): string {
   return url
 }
 
+/** URL 获取工具 - 用于从 URL 获取内容并使用 AI 进行分析 */
 export const URLFetcherTool = {
   name: TOOL_NAME_FOR_PROMPT,
   async description() {

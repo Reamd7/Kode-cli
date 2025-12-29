@@ -8,12 +8,15 @@ import { getSkillByName, getAvailableSkillNames, listSkillFiles, readSkillFile }
 import { getTheme } from '@utils/theme'
 import { MessageResponse } from '@components/MessageResponse'
 
+/** 输入参数的 Zod 验证模式 */
 const inputSchema = z.object({
   skill: z.string().describe('The skill name (no arguments). E.g., "pdf" or "xlsx"'),
 })
 
+/** 技能输入类型 */
 type SkillInput = z.infer<typeof inputSchema>
 
+/** 技能结果接口 */
 interface SkillResult {
   skillName: string
   instructions: string
@@ -21,6 +24,7 @@ interface SkillResult {
   error?: string
 }
 
+/** 技能工具 - 用于加载和执行技能 */
 export const SkillTool = {
   name: TOOL_NAME,
   userFacingName: () => 'Skill',

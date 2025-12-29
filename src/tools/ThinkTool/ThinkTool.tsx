@@ -7,10 +7,12 @@ import { getTheme } from '@utils/theme'
 import { MessageResponse } from '@components/MessageResponse'
 import { USE_BEDROCK, USE_VERTEX } from '@utils/model'
 
+/** 思考工具的 Zod 验证模式 */
 const thinkToolSchema = z.object({
   thought: z.string().describe('Your thoughts.'),
 })
 
+/** 思考工具 - 用于记录 AI 的思考过程 */
 export const ThinkTool = {
   name: 'Think',
   userFacingName: () => 'Think',

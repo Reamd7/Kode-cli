@@ -235,3 +235,171 @@ After making changes, test the CLI in different environments:
    - CLI wrapper uses `process.cwd()` to ensure commands run in user's current directory
    - Not in Kode's installation directory
    - Essential for file operations and project context
+
+## Chinese Documentation and Annotation Guidelines
+
+Kode follows a **Chinese documentation specification** with fractal hierarchical structure. All developers should follow these guidelines.
+
+### Documentation Structure
+
+The project uses a **fractal documentation system**:
+- **Overview Layer** (`docs/overview.md`, `docs/domain-models.md`, `docs/bounded-contexts.md`)
+- **Module Layer** (`docs/entities/*.md`, `docs/workflows/*.md`)
+- **Detail Layer** (Chinese JSDoc annotations in source code)
+
+### Code Review Checklist for Chinese Annotations
+
+When reviewing code changes that add or modify exported functions, classes, or interfaces:
+
+#### Annotation Quality
+- [ ] All exported functions have Chinese JSDoc comments
+- [ ] All exported classes have Chinese descriptions
+- [ ] All exported interfaces have Chinese descriptions
+- [ ] Parameters are documented in Chinese with `@param` tags
+- [ ] Return values are documented in Chinese with `@returns` tags
+- [ ] Usage examples provided where applicable (using `@example`)
+- [ ] Comments use clear, concise Simplified Chinese (zh-CN)
+- [ ] Technical terms kept in English (API names, library names)
+- [ ] Consistent terminology used (refer to `docs/glossary.md`)
+
+#### Annotation Format
+```typescript
+/**
+ * 函数简短描述（一句话）
+ *
+ * 详细描述（可选，说明用途、注意事项等）
+ *
+ * @param paramName - 参数说明
+ * @returns 返回值说明
+ *
+ * @example
+ * // 使用示例
+ * const result = functionName(args)
+ */
+export function functionName(paramName: ParamType): ReturnType {
+  // Implementation
+}
+```
+
+### Documentation Update Checklist
+
+When making changes that affect architecture or entities:
+
+#### Entity Documentation (`docs/entities/*.md`)
+- [ ] Entity overview updated
+- [ ] Mermaid class diagrams updated
+- [ ] Source file links verified correct
+- [ ] Related entities section updated
+- [ ] Usage examples tested and working
+
+#### Workflow Documentation (`docs/workflows/*.md`)
+- [ ] Flowchart/sequence diagram updated
+- [ ] Step descriptions updated
+- [ ] Participant list updated
+- [ ] Error handling paths documented
+
+#### Overview Documentation
+- [ ] System architecture diagram updated (if architecture changed)
+- [ ] Entity relationship diagram updated (if relationships changed)
+- [ ] Bounded context diagram updated (if boundaries changed)
+- [ ] Navigation links verified
+
+### Link Validation
+
+Before submitting changes:
+- [ ] All internal documentation links validated
+- [ ] Source file paths verified to exist
+- [ ] Anchor links (e.g., `#section`) tested
+- [ ] External links still accessible
+
+### Running Validation Scripts
+
+```bash
+# Check Chinese annotation coverage
+.specify/scripts/bash/check-coverage.sh
+
+# Validate documentation links (Python script available)
+python3 -c "
+import os, re
+from pathlib import Path
+# Link validation script
+"
+```
+
+### Annotation Standards Reference
+
+For detailed annotation patterns and quality standards, see:
+- **[Update Guide](docs/update-guide.md)** - Complete annotation and documentation update procedures
+- **[Glossary](docs/glossary.md)** - Standardized Chinese/English terminology
+- **[Quick Start Guide](specs/001-zh-doc-mermaid/quickstart.md)** - Getting started with Chinese documentation
+
+### Common Annotation Patterns
+
+#### Function Pattern
+```typescript
+/**
+ * 从源文件读取内容并返回字符串
+ *
+ * 异步读取指定路径的文件内容,支持相对路径和绝对路径。
+ * 如果文件不存在,抛出 FileNotFoundError。
+ *
+ * @param filePath - 文件的绝对路径或相对路径
+ * @param encoding - 文件编码格式,默认为 'utf-8'
+ * @returns 文件内容的字符串形式
+ * @throws {FileNotFoundError} 当指定文件不存在时抛出
+ *
+ * @example
+ * ```typescript
+ * // 读取配置文件
+ * const config = await readFile('/path/to/config.json')
+ * console.log(config)
+ * ```
+ */
+export async function readFile(
+  filePath: string,
+  encoding: string = 'utf-8'
+): Promise<string>
+```
+
+#### Interface Pattern
+```typescript
+/**
+ * 工具接口定义
+ *
+ * 定义所有工具必须实现的标准契约,包括工具名称、输入验证、
+ * 执行方法和描述生成器。
+ *
+ * @remarks
+ * 所有工具都应该使用 Zod schema 验证输入参数,以确保类型安全。
+ */
+export interface Tool<TInput extends z.ZodObject<any>, TOutput = any> {
+  /** 工具名称,用于标识和调用 */
+  name: string
+
+  /**
+   * 工具执行方法
+   * @param input - 验证后的输入参数
+   * @param context - 工具调用上下文
+   * @returns 异步生成器,产生工具执行结果
+   */
+  call: (
+    input: z.infer<TInput>,
+    context: ToolUseContext
+  ) => AsyncGenerator<ToolResult, void, unknown>
+}
+```
+
+### When to Update Documentation
+
+1. **New Export Added**: Add Chinese JSDoc, update entity doc if applicable
+2. **Export Modified**: Update existing JSDoc to reflect changes
+3. **Architecture Changed**: Update overview docs and Mermaid diagrams
+4. **New Entity Added**: Create entity doc in `docs/entities/`
+5. **New Workflow Added**: Create workflow doc in `docs/workflows/`
+6. **File Moved/Renamed**: Update all documentation links referencing the file
+
+### Documentation Resources
+
+- [JSDoc Official Docs](https://jsdoc.app/)
+- [Mermaid Live Editor](https://mermaid.live) - Validate diagrams before committing
+- [TypeScript Doc Comments](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html)

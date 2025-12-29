@@ -8,6 +8,7 @@ import { Message } from '@query'
 import { resetReminderSession } from '@services/systemReminder'
 import { resetFileFreshnessSession } from '@services/fileFreshness'
 
+/** 清除对话历史 - 清空消息、缓存和重置状态 */
 export async function clearConversation(context: {
   setForkConvoWithMessagesOnTheNextRender: (
     forkConvoWithMessages: Message[],
@@ -20,21 +21,24 @@ export async function clearConversation(context: {
   getCodeStyle.cache.clear?.()
   await setCwd(getOriginalCwd())
 
-  // Reset reminder and file freshness sessions to clean up state
+  // 重置提醒和文件新鲜度会话以清理状态
   resetReminderSession()
   resetFileFreshnessSession()
 }
 
+/** 清除命令对象 */
 const clear = {
   type: 'local',
   name: 'clear',
   description: 'Clear conversation history and free up context',
   isEnabled: true,
   isHidden: false,
+  /** 命令调用函数 - 执行清除操作 */
   async call(_, context) {
     clearConversation(context)
     return ''
   },
+  /** 返回用户可见的命令名称 */
   userFacingName() {
     return 'clear'
   },

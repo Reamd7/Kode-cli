@@ -28,11 +28,17 @@ import { PROJECT_FILE } from '@constants/product'
 import { emitReminderEvent } from '@services/systemReminder'
 import { recordFileEdit } from '@services/fileFreshness'
 
+/** UI 渲染的最大行数 */
 const MAX_LINES_TO_RENDER = 5
+
+/** 返回给 AI 的最大行数 */
 const MAX_LINES_TO_RENDER_FOR_ASSISTANT = 16000
+
+/** 内容截断时的提示消息 */
 const TRUNCATED_MESSAGE =
   '<response clipped><NOTE>To save on context only part of this file has been shown to you. You should retry this tool after you have searched inside the file with Grep in order to find the line numbers of what you are looking for.</NOTE>'
 
+/** FileWriteTool 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   file_path: z
     .string()
@@ -42,6 +48,7 @@ const inputSchema = z.strictObject({
   content: z.string().describe('The content to write to the file'),
 })
 
+/** 文件写入工具 */
 export const FileWriteTool = {
   name: 'Replace',
   async description() {

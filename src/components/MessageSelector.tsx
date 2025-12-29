@@ -15,17 +15,25 @@ import {
 import type { AssistantMessage, UserMessage } from '@query'
 import { useExitOnCtrlCD } from '@hooks/useExitOnCtrlCD'
 
+/** 消息选择器组件的属性类型 */
 type Props = {
+  /** 出错的工具使用ID集合 */
   erroredToolUseIDs: Set<string>
+  /** 消息列表（用户消息或助手消息） */
   messages: (UserMessage | AssistantMessage)[]
+  /** 选择消息时的回调函数 */
   onSelect: (message: UserMessage) => void
+  /** 按ESC键时的回调函数 */
   onEscape: () => void
+  /** 可用工具列表 */
   tools: Tool[]
+  /** 未解析的工具使用ID集合 */
   unresolvedToolUseIDs: Set<string>
 }
 
 const MAX_VISIBLE_MESSAGES = 7
 
+/** 消息选择器组件 - 允许用户从历史消息中选择一个以创建新的对话分支 */
 export function MessageSelector({
   erroredToolUseIDs,
   messages,

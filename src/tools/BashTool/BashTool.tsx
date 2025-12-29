@@ -18,6 +18,7 @@ import BashToolResultMessage from './BashToolResultMessage'
 import { BANNED_COMMANDS, PROMPT } from './prompt'
 import { formatOutput, getCommandFilePaths } from './utils'
 
+/** BashTool 输入参数的 Zod 验证模式 */
 export const inputSchema = z.strictObject({
   command: z.string().describe('The command to execute'),
   timeout: z
@@ -26,15 +27,24 @@ export const inputSchema = z.strictObject({
     .describe('Optional timeout in milliseconds (max 600000)'),
 })
 
+/** BashTool 输入参数类型 */
 type In = typeof inputSchema
+
+/** BashTool 输出结果类型 */
 export type Out = {
+  /** 标准输出内容 */
   stdout: string
+  /** 原始标准输出的总行数（即使被截断） */
   stdoutLines: number // Total number of lines in original stdout, even if `stdout` is now truncated
+  /** 标准错误内容 */
   stderr: string
+  /** 原始标准错误的总行数（即使被截断） */
   stderrLines: number // Total number of lines in original stderr, even if `stderr` is now truncated
+  /** 是否被中断 */
   interrupted: boolean
 }
 
+/** Bash 命令执行工具 */
 export const BashTool = {
   name: 'Bash',
   async description() {

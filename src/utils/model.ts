@@ -1,5 +1,16 @@
+/**
+ * 模型管理模块
+ * 提供统一的模型配置、选择和切换功能
+ *
+ * 功能:
+ * - 支持多个 AI 模型配置 (Anthropic, OpenAI, Bedrock, Vertex 等)
+ * - 模型指针系统 (main, task, reasoning, quick)
+ * - 模型上下文兼容性分析
+ * - 模型动态切换
+ */
+
 import { memoize } from 'lodash-es'
- 
+
 import { logError } from './log'
 import {
   getGlobalConfig,
@@ -8,15 +19,25 @@ import {
   saveGlobalConfig,
 } from './config'
 
+/** 使用 Bedrock 环境标志 */
 export const USE_BEDROCK = !!process.env.CLAUDE_CODE_USE_BEDROCK
+/** 使用 Vertex 环境标志 */
 export const USE_VERTEX = !!process.env.CLAUDE_CODE_USE_VERTEX
 
+/**
+ * 模型配置接口
+ * 定义不同平台的默认模型
+ */
 export interface ModelConfig {
+  /** Bedrock 平台默认模型 */
   bedrock: string
+  /** Vertex 平台默认模型 */
   vertex: string
+  /** 第一方平台默认模型 */
   firstParty: string
 }
 
+/** 默认模型配置 */
 const DEFAULT_MODEL_CONFIG: ModelConfig = {
   bedrock: 'us.anthropic.claude-3-7-sonnet-20250219-v1:0',
   vertex: 'claude-3-7-sonnet@20250219',
@@ -24,16 +45,20 @@ const DEFAULT_MODEL_CONFIG: ModelConfig = {
 }
 
 /**
- * Helper to get the model config from defaults.
+ * 从默认值获取模型配置
  */
 async function getModelConfig(): Promise<ModelConfig> {
   return DEFAULT_MODEL_CONFIG
 }
 
+/**
+ * 获取慢速但能力强的模型
+ * 使用 ModelManager 进行正确的模型解析
+ */
 export const getSlowAndCapableModel = memoize(async (): Promise<string> => {
   const config = await getGlobalConfig()
 
-  // Use ModelManager for proper model resolution
+  // 使用 ModelManager 进行正确的模型解析
   const modelManager = new ModelManager(config)
   const model = modelManager.getMainAgentModel()
 
@@ -41,13 +66,16 @@ export const getSlowAndCapableModel = memoize(async (): Promise<string> => {
     return model
   }
 
-  // Final fallback to default model
+  // 最终回退到默认模型
   const modelConfig = await getModelConfig()
   if (USE_BEDROCK) return modelConfig.bedrock
   if (USE_VERTEX) return modelConfig.vertex
   return modelConfig.firstParty
 })
 
+/**
+ * 检查是否使用默认的慢速强能力模型
+ */
 export async function isDefaultSlowAndCapableModel(): Promise<boolean> {
   return (
     !process.env.ANTHROPIC_MODEL ||
@@ -56,9 +84,9 @@ export async function isDefaultSlowAndCapableModel(): Promise<boolean> {
 }
 
 /**
- * Get the region for a specific Vertex model
- * Checks for hardcoded model-specific environment variables first,
- * then falls back to CLOUD_ML_REGION env var or default region
+ * 获取特定 Vertex 模型的区域
+ * 首先检查硬编码的特定模型环境变量,
+ * 然后回退到 CLOUD_ML_REGION 环境变量或默认区域
  */
 export function getVertexRegionForModel(
   model: string | undefined,
@@ -73,11 +101,14 @@ export function getVertexRegionForModel(
 }
 
 /**
- * Comprehensive ModelManager class for centralized model selection and management.
- * Provides a clean interface for model selection across the application.
+ * 综合模型管理器类
+ * 用于集中化模型选择和管理
+ * 提供清晰的接口供应用程序使用
  */
 export class ModelManager {
-  private config: any // Using any to handle legacy properties
+  /** 配置对象(使用 any 处理遗留属性) */
+  private config: any
+  /** 模型配置列表 */
   private modelProfiles: ModelProfile[]
 
   constructor(config: any) {
@@ -86,10 +117,11 @@ export class ModelManager {
   }
 
   /**
-   * Get the current terminal model (for interactive CLI sessions)
+   * 获取当前终端模型(用于交互式 CLI 会话)
+   * @returns 当前终端模型名称,未找到则返回 null
    */
   getCurrentModel(): string | null {
-    // Use main pointer from new ModelProfile system
+    // 使用新 ModelProfile 系统的 main 指针
     const mainModelName = this.config.modelPointers?.main
     if (mainModelName) {
       const profile = this.findModelProfile(mainModelName)
@@ -98,15 +130,16 @@ export class ModelManager {
       }
     }
 
-    // Fallback to main agent model
+    // 回退到主代理模型
     return this.getMainAgentModel()
   }
 
   /**
-   * Get the main agent default model (for non-terminal mode and MCP calls)
+   * 获取主代理默认模型(用于非终端模式和 MCP 调用)
+   * @returns 主代理模型名称,未找到则返回 null
    */
   getMainAgentModel(): string | null {
-    // Use main pointer from new ModelProfile system
+    // 使用新 ModelProfile 系统的 main 指针
     const mainModelName = this.config.modelPointers?.main
     if (mainModelName) {
       const profile = this.findModelProfile(mainModelName)
@@ -115,7 +148,7 @@ export class ModelManager {
       }
     }
 
-    // Fallback to first active profile
+    // 回退到第一个活跃的配置
     const activeProfile = this.modelProfiles.find(p => p.isActive)
     if (activeProfile) {
       return activeProfile.modelName
@@ -125,10 +158,11 @@ export class ModelManager {
   }
 
   /**
-   * Get the task tool default model (for Task tool sub-agents)
+   * 获取任务工具默认模型(用于 Task 工具子代理)
+   * @returns 任务工具模型名称,未找到则返回 null
    */
   getTaskToolModel(): string | null {
-    // Use task pointer from new ModelProfile system
+    // 使用新 ModelProfile 系统的 task 指针
     const taskModelName = this.config.modelPointers?.task
     if (taskModelName) {
       const profile = this.findModelProfile(taskModelName)
@@ -137,16 +171,16 @@ export class ModelManager {
       }
     }
 
-    // Fallback to main agent model
+    // 回退到主代理模型
     return this.getMainAgentModel()
   }
 
   /**
-   * Switch to the next available model with simple context overflow handling
-   * If target model can't handle current context, shows warning and reverts after delay
+   * 切换到下一个可用模型,带有简单的上下文溢出处理
+   * 如果目标模型无法处理当前上下文,显示警告并在延迟后回退
    *
-   * @param currentContextTokens - Current conversation token count for validation
-   * @returns Object with model name and context status information
+   * @param currentContextTokens - 当前对话 token 数量用于验证
+   * @returns 包含模型名称和上下文状态信息的对象
    */
   switchToNextModelWithContextCheck(currentContextTokens: number = 0): {
     success: boolean
@@ -155,7 +189,7 @@ export class ModelManager {
     contextOverflow: boolean
     usagePercentage: number
   } {
-    // Use ALL configured models, not just active ones
+    // 使用所有配置的模型,而不仅仅是活跃的
     const allProfiles = this.getAllConfiguredModels()
     if (allProfiles.length === 0) {
       return {
@@ -167,10 +201,10 @@ export class ModelManager {
       }
     }
 
-    // Sort by createdAt for consistent cycling order (don't use lastUsed)
-    // Using lastUsed causes the order to change each time, preventing proper cycling
+    // 按 createdAt 排序以获得一致的循环顺序(不使用 lastUsed)
+    // 使用 lastUsed 会导致顺序每次都改变,阻止正确的循环
     allProfiles.sort((a, b) => {
-      return a.createdAt - b.createdAt // Oldest first for consistent order
+      return a.createdAt - b.createdAt // 最旧的优先以保持顺序一致
     })
 
     const currentMainModelName = this.config.modelPointers?.main
@@ -180,7 +214,7 @@ export class ModelManager {
     const previousModelName = currentModel?.name || null
 
     if (!currentMainModelName) {
-      // No current main model, select first available (activate if needed)
+      // 没有当前主模型,选择第一个可用的(如果需要则激活)
       const firstModel = allProfiles[0]
       if (!firstModel.isActive) {
         firstModel.isActive = true
@@ -201,12 +235,12 @@ export class ModelManager {
       }
     }
 
-    // Find current model index in ALL models
+    // 在所有模型中查找当前模型索引
     const currentIndex = allProfiles.findIndex(
       p => p.modelName === currentMainModelName,
     )
     if (currentIndex === -1) {
-      // Current model not found, select first available (activate if needed)
+      // 当前模型未找到,选择第一个可用的(如果需要则激活)
       const firstModel = allProfiles[0]
       if (!firstModel.isActive) {
         firstModel.isActive = true
@@ -227,7 +261,7 @@ export class ModelManager {
       }
     }
 
-    // Check if only one model is available
+    // 检查是否只有一个模型可用
     if (allProfiles.length === 1) {
       return {
         success: false,
@@ -238,27 +272,27 @@ export class ModelManager {
       }
     }
 
-    // Get next model in cycle (from ALL models)
+    // 获取循环中的下一个模型(从所有模型中)
     const nextIndex = (currentIndex + 1) % allProfiles.length
     const nextModel = allProfiles[nextIndex]
-    
-    // Activate the model if it's not already active
+
+    // 如果模型尚未激活,则激活它
     const wasInactive = !nextModel.isActive
     if (!nextModel.isActive) {
       nextModel.isActive = true
     }
 
-    // Analyze context compatibility for next model
+    // 分析下一个模型的上下文兼容性
     const analysis = this.analyzeContextCompatibility(
       nextModel,
       currentContextTokens,
     )
 
-    // Always switch to next model, but return context status
+    // 始终切换到下一个模型,但返回上下文状态
     this.setPointer('main', nextModel.modelName)
     this.updateLastUsed(nextModel.modelName)
-    
-    // Save configuration if we activated a new model
+
+    // 如果我们激活了新模型,则保存配置
     if (wasInactive) {
       this.saveConfig()
     }
@@ -273,9 +307,9 @@ export class ModelManager {
   }
 
   /**
-   * Simple model switching for UI components (compatible interface)
-   * @param currentContextTokens - Current conversation token count for validation
-   * @returns Compatible interface for PromptInput component
+   * UI 组件的简单模型切换(兼容接口)
+   * @param currentContextTokens - 当前对话 token 数量用于验证
+   * @returns PromptInput 组件的兼容接口
    */
   switchToNextModel(currentContextTokens: number = 0): {
     success: boolean
@@ -283,9 +317,9 @@ export class ModelManager {
     blocked?: boolean
     message?: string
   } {
-    // Use the enhanced context check method for consistency
+    // 使用增强的上下文检查方法以保持一致性
     const result = this.switchToNextModelWithContextCheck(currentContextTokens)
-    
+
     if (!result.success) {
       const allModels = this.getAllConfiguredModels()
       if (allModels.length === 0) {
@@ -304,13 +338,13 @@ export class ModelManager {
         }
       }
     }
-    
-    // Convert the detailed result to the simple interface
+
+    // 将详细结果转换为简单接口
     const currentModel = this.findModelProfile(this.config.modelPointers?.main)
     const allModels = this.getAllConfiguredModels()
     const currentIndex = allModels.findIndex(m => m.modelName === currentModel?.modelName)
     const totalModels = allModels.length
-    
+
     return {
       success: result.success,
       modelName: result.modelName,
@@ -324,7 +358,9 @@ export class ModelManager {
   }
 
   /**
-   * Revert to previous model (used when context overflow requires rollback)
+   * 回退到上一个模型(当上下文溢出需要回滚时使用)
+   * @param previousModelName - 要回退到的模型名称
+   * @returns 是否成功回退
    */
   revertToPreviousModel(previousModelName: string): boolean {
     const previousModel = this.modelProfiles.find(
@@ -340,7 +376,10 @@ export class ModelManager {
   }
 
   /**
-   * Enhanced context validation with different severity levels
+   * 增强的上下文验证,具有不同的严重性级别
+   * @param model - 要分析的模型配置
+   * @param contextTokens - 上下文 token 数量
+   * @returns 兼容性分析结果
    */
   analyzeContextCompatibility(
     model: ModelProfile,
@@ -351,7 +390,7 @@ export class ModelManager {
     usagePercentage: number
     recommendation: string
   } {
-    const usableContext = Math.floor(model.contextLength * 0.8) // Reserve 20% for output
+    const usableContext = Math.floor(model.contextLength * 0.8) // 保留 20% 用于输出
     const usagePercentage = (contextTokens / usableContext) * 100
 
     if (usagePercentage <= 70) {
@@ -379,7 +418,9 @@ export class ModelManager {
   }
 
   /**
-   * Switch to next model with enhanced context analysis
+   * 切换到下一个模型并增强上下文分析
+   * @param currentContextTokens - 当前对话 token 数量
+   * @returns 切换结果和上下文分析
    */
   switchToNextModelWithAnalysis(currentContextTokens: number = 0): {
     modelName: string | null
@@ -422,7 +463,10 @@ export class ModelManager {
   }
 
   /**
-   * Check if a model can handle the given context size (legacy method)
+   * 检查模型是否可以处理给定的上下文大小(遗留方法)
+   * @param model - 要检查的模型配置
+   * @param contextTokens - 上下文 token 数量
+   * @returns 是否可以处理
    */
   canModelHandleContext(model: ModelProfile, contextTokens: number): boolean {
     const analysis = this.analyzeContextCompatibility(model, contextTokens)
@@ -430,7 +474,10 @@ export class ModelManager {
   }
 
   /**
-   * Find the first model that can handle the given context size
+   * 查找第一个可以处理给定上下文大小的模型
+   * @param models - 要搜索的模型列表
+   * @param contextTokens - 上下文 token 数量
+   * @returns 找到的模型配置,未找到则返回 null
    */
   findModelWithSufficientContext(
     models: ModelProfile[],
@@ -443,7 +490,9 @@ export class ModelManager {
   }
 
   /**
-   * Unified model getter for different contexts
+   * 不同上下文的统一模型获取器
+   * @param contextType - 上下文类型
+   * @returns 模型名称
    */
   getModelForContext(
     contextType: 'terminal' | 'main-agent' | 'task-tool',
@@ -461,23 +510,27 @@ export class ModelManager {
   }
 
   /**
-   * Get all active model profiles
+   * 获取所有活跃的模型配置
+   * @returns 活跃的模型配置列表
    */
   getActiveModelProfiles(): ModelProfile[] {
     return this.modelProfiles.filter(p => p.isActive)
   }
 
   /**
-   * Check if any models are configured
+   * 检查是否配置了任何模型
+   * @returns 是否有配置的模型
    */
   hasConfiguredModels(): boolean {
     return this.getActiveModelProfiles().length > 0
   }
 
-  // New model pointer system methods
+  // 新的模型指针系统方法
 
   /**
-   * Get model by pointer type (main, task, reasoning, quick)
+   * 通过指针类型获取模型 (main, task, reasoning, quick)
+   * @param pointer - 模型指针类型
+   * @returns 模型配置
    */
   getModel(pointer: ModelPointerType): ModelProfile | null {
     const pointerId = this.config.modelPointers?.[pointer]
@@ -490,7 +543,9 @@ export class ModelManager {
   }
 
   /**
-   * Get model name by pointer type
+   * 通过指针类型获取模型名称
+   * @param pointer - 模型指针类型
+   * @returns 模型名称
    */
   getModelName(pointer: ModelPointerType): string | null {
     const profile = this.getModel(pointer)
@@ -498,14 +553,16 @@ export class ModelManager {
   }
 
   /**
-   * Get reasoning model (with fallback)
+   * 获取推理模型(带有回退)
+   * @returns 推理模型名称
    */
   getReasoningModel(): string | null {
     return this.getModelName('reasoning') || this.getModelName('main')
   }
 
   /**
-   * Get quick model (with fallback)
+   * 获取快速模型(带有回退)
+   * @returns 快速模型名称
    */
   getQuickModel(): string | null {
     return (
@@ -516,12 +573,14 @@ export class ModelManager {
   }
 
   /**
-   * Add a new model profile with duplicate validation
+   * 添加新的模型配置并进行重复验证
+   * @param config - 模型配置(不包含 createdAt 和 isActive)
+   * @returns 新添加的模型名称
    */
   async addModel(
     config: Omit<ModelProfile, 'createdAt' | 'isActive'>,
   ): Promise<string> {
-    // Check for duplicate modelName (actual model identifier)
+    // 检查重复的 modelName(实际模型标识符)
     const existingByModelName = this.modelProfiles.find(
       p => p.modelName === config.modelName,
     )
@@ -531,7 +590,7 @@ export class ModelManager {
       )
     }
 
-    // Check for duplicate friendly name
+    // 检查重复的友好名称
     const existingByName = this.modelProfiles.find(p => p.name === config.name)
     if (existingByName) {
       throw new Error(`Model with name '${config.name}' already exists`)
@@ -545,7 +604,7 @@ export class ModelManager {
 
     this.modelProfiles.push(newModel)
 
-    // If this is the first model, set all pointers to it
+    // 如果这是第一个模型,将所有指针设置为它
     if (this.modelProfiles.length === 1) {
       this.config.modelPointers = {
         main: config.modelName,
@@ -555,7 +614,7 @@ export class ModelManager {
       }
       this.config.defaultModelName = config.modelName
     } else {
-      // For any new model after the first, set it as the main pointer
+      // 对于第一个之后的任何新模型,将其设置为主指针
       if (!this.config.modelPointers) {
         this.config.modelPointers = {
           main: config.modelName,
@@ -573,7 +632,9 @@ export class ModelManager {
   }
 
   /**
-   * Set model pointer assignment
+   * 设置模型指针分配
+   * @param pointer - 指针类型
+   * @param modelName - 模型名称
    */
   setPointer(pointer: ModelPointerType, modelName: string): void {
     if (!this.findModelProfile(modelName)) {
@@ -594,35 +655,40 @@ export class ModelManager {
   }
 
   /**
-   * Get all active models for pointer assignment
+   * 获取所有活跃的模型用于指针分配
+   * @returns 活跃的模型配置列表
    */
   getAvailableModels(): ModelProfile[] {
     return this.modelProfiles.filter(p => p.isActive)
   }
 
   /**
-   * Get all configured models (both active and inactive) for switching
+   * 获取所有配置的模型(包括活跃和非活跃)用于切换
+   * @returns 所有模型配置列表
    */
   getAllConfiguredModels(): ModelProfile[] {
     return this.modelProfiles
   }
 
   /**
-   * Get all available model names (modelName field) - active only
+   * 获取所有可用的模型名称(modelName 字段) - 仅活跃
+   * @returns 模型名称数组
    */
   getAllAvailableModelNames(): string[] {
     return this.getAvailableModels().map(p => p.modelName)
   }
 
   /**
-   * Get all configured model names (both active and inactive)
+   * 获取所有配置的模型名称(包括活跃和非活跃)
+   * @returns 模型名称数组
    */
   getAllConfiguredModelNames(): string[] {
     return this.getAllConfiguredModels().map(p => p.modelName)
   }
 
   /**
-   * Debug method to get detailed model switching information
+   * 调试方法以获取详细的模型切换信息
+   * @returns 模型切换调试信息
    */
   getModelSwitchingDebugInfo(): {
     totalModels: number
@@ -631,7 +697,7 @@ export class ModelManager {
     currentMainModel: string | null
     availableModels: Array<{
       name: string
-      modelName: string 
+      modelName: string
       provider: string
       isActive: boolean
       lastUsed?: number
@@ -640,7 +706,7 @@ export class ModelManager {
   } {
     const availableModels = this.getAvailableModels()
     const currentMainModelName = this.config.modelPointers?.main
-    
+
     return {
       totalModels: this.modelProfiles.length,
       activeModels: availableModels.length,
@@ -658,14 +724,15 @@ export class ModelManager {
   }
 
   /**
-   * Remove a model profile
+   * 移除模型配置
+   * @param modelName - 要移除的模型名称
    */
   removeModel(modelName: string): void {
     this.modelProfiles = this.modelProfiles.filter(
       p => p.modelName !== modelName,
     )
 
-    // Clean up pointers that reference deleted model
+    // 清理引用已删除模型的指针
     if (this.config.modelPointers) {
       Object.keys(this.config.modelPointers).forEach(pointer => {
         if (
@@ -681,7 +748,8 @@ export class ModelManager {
   }
 
   /**
-   * Get default model profile
+   * 获取默认模型配置
+   * @returns 默认模型配置
    */
   private getDefaultModel(): ModelProfile | null {
     if (this.config.defaultModelId) {
@@ -694,7 +762,7 @@ export class ModelManager {
   }
 
   /**
-   * Save configuration changes
+   * 保存配置更改
    */
   private saveConfig(): void {
     const updatedConfig = {
@@ -705,7 +773,8 @@ export class ModelManager {
   }
 
   /**
-   * Get a fallback model when no specific model is configured
+   * 当没有配置特定模型时获取回退模型
+   * @returns 回退模型名称
    */
   async getFallbackModel(): Promise<string> {
     const modelConfig = await getModelConfig()
@@ -715,7 +784,7 @@ export class ModelManager {
   }
 
   /**
-   * 统一的模型解析方法：支持指针、model ID 和真实模型名称
+   * 统一的模型解析方法:支持指针、model ID 和真实模型名称
    * @param modelParam - 可以是模型指针 ('main', 'task', etc.)、内部model ID 或真实模型名称 ('gpt-4o', 'claude-3-5-sonnet')
    * @returns ModelProfile 或 null
    */
@@ -725,7 +794,7 @@ export class ModelManager {
       const pointerId =
         this.config.modelPointers?.[modelParam as ModelPointerType]
       if (pointerId) {
-        // pointerId 可能是内部ID或真实模型名称，尝试两种查找方式
+        // pointerId 可能是内部ID或真实模型名称,尝试两种查找方式
         let profile = this.findModelProfile(pointerId) // 按内部ID查找
         if (!profile) {
           profile = this.findModelProfileByModelName(pointerId) // 按真实模型名查找
@@ -734,11 +803,11 @@ export class ModelManager {
           return profile
         }
       }
-      // 指针无效时，尝试 fallback 到默认模型
+      // 指针无效时,尝试 fallback 到默认模型
       return this.getDefaultModel()
     }
 
-    // 不是指针，尝试多种查找方式
+    // 不是指针,尝试多种查找方式
     // 1. 尝试按内部 model ID 查找
     let profile = this.findModelProfile(modelParam)
     if (profile && profile.isActive) {
@@ -757,12 +826,14 @@ export class ModelManager {
       return profile
     }
 
-    // 所有查找方式都失败，尝试 fallback 到默认模型
+    // 所有查找方式都失败,尝试 fallback 到默认模型
     return this.getDefaultModel()
   }
 
   /**
    * 解析模型参数并返回完整信息
+   * @param modelParam - 模型参数(指针、ID 或名称)
+   * @returns 解析结果
    */
   resolveModelWithInfo(modelParam: string | ModelPointerType): {
     success: boolean
@@ -811,7 +882,7 @@ export class ModelManager {
         profile,
       }
     } else {
-      // 直接的 model ID 或模型名称，尝试多种查找方式
+      // 直接的 model ID 或模型名称,尝试多种查找方式
       let profile = this.findModelProfile(modelParam)
       if (!profile) {
         profile = this.findModelProfileByModelName(modelParam)
@@ -843,19 +914,24 @@ export class ModelManager {
     }
   }
 
-  // Private helper methods
+  // 私有辅助方法
+
+  /** 按内部 ID 查找模型配置 */
   private findModelProfile(modelName: string): ModelProfile | null {
     return this.modelProfiles.find(p => p.modelName === modelName) || null
   }
 
+  /** 按真实模型名称查找模型配置 */
   private findModelProfileByModelName(modelName: string): ModelProfile | null {
     return this.modelProfiles.find(p => p.modelName === modelName) || null
   }
 
+  /** 按友好名称查找模型配置 */
   private findModelProfileByName(name: string): ModelProfile | null {
     return this.modelProfiles.find(p => p.name === name) || null
   }
 
+  /** 更新模型最后使用时间 */
   private updateLastUsed(modelName: string): void {
     const profile = this.findModelProfile(modelName)
     if (profile) {
@@ -864,11 +940,12 @@ export class ModelManager {
   }
 }
 
-// Global ModelManager instance to avoid config read/write race conditions
+// 全局 ModelManager 实例以避免配置读/写竞争条件
 let globalModelManager: ModelManager | null = null
 
 /**
- * Get the global ModelManager instance (singleton pattern to fix race conditions)
+ * 获取全局 ModelManager 实例(单例模式以修复竞争条件)
+ * @returns 全局模型管理器实例
  */
 export const getModelManager = (): ModelManager => {
   try {
@@ -889,7 +966,7 @@ export const getModelManager = (): ModelManager => {
     return globalModelManager
   } catch (error) {
     console.error('Error creating ModelManager:', error)
-    // Return a fallback ModelManager with empty configuration
+    // 返回带有空配置的回退 ModelManager
     return new ModelManager({
       modelProfiles: [],
       modelPointers: { main: '', task: '', reasoning: '', quick: '' },
@@ -898,20 +975,21 @@ export const getModelManager = (): ModelManager => {
 }
 
 /**
- * Force reload of the global ModelManager instance
- * Used when configuration changes to ensure fresh data
+ * 强制重新加载全局 ModelManager 实例
+ * 在配置更改时使用以确保新数据
  */
 export const reloadModelManager = (): void => {
   globalModelManager = null
-  // Force creation of new instance with fresh config
+  // 强制创建带有新配置的新实例
   getModelManager()
 }
 
 /**
- * Get the quick model for fast operations
+ * 获取快速模型用于快速操作
+ * @returns 快速模型名称
  */
 export const getQuickModel = (): string => {
   const manager = getModelManager()
   const quickModel = manager.getModel('quick')
-  return quickModel?.modelName || 'quick' // Return pointer if model not resolved
+  return quickModel?.modelName || 'quick' // 如果模型未解析则返回指针
 }

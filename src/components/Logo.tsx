@@ -9,22 +9,29 @@ import type { WrappedClient } from '@services/mcpClient'
 import { getModelManager } from '@utils/model'
 import { MACRO } from '@constants/macros'
 
+/** Logo组件的最小宽度 */
 export const MIN_LOGO_WIDTH = 50
 
+/** 默认更新命令列表 */
 const DEFAULT_UPDATE_COMMANDS = [
   'bun add -g @shareai-lab/kode@latest',
   'npm install -g @shareai-lab/kode@latest',
 ] as const
 
+/** Logo组件 - 显示应用欢迎信息和状态 */
 export function Logo({
   mcpClients,
   isDefaultModel = false,
   updateBannerVersion,
   updateBannerCommands,
 }: {
+  /** MCP客户端列表 */
   mcpClients: WrappedClient[]
+  /** 是否使用默认模型 */
   isDefaultModel?: boolean
+  /** 更新横幅版本 */
   updateBannerVersion?: string | null
+  /** 更新横幅命令 */
   updateBannerCommands?: string[] | null
 }): React.ReactNode {
   const width = Math.max(MIN_LOGO_WIDTH, getCwd().length + 12)

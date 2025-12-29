@@ -1,3 +1,10 @@
+/**
+ * 项目上下文管理模块
+ * 为 AI 对话提供项目相关的背景信息,包括 Git 状态、目录结构、代码风格等
+ *
+ * 上下文信息在每个对话开始时生成并缓存,对话期间保持不变
+ */
+
 import {
   getCurrentProjectConfig,
   saveCurrentProjectConfig,
@@ -18,15 +25,18 @@ import { getModelManager } from './utils/model'
 import { lastX } from './utils/generators'
 import { getGitEmail } from './utils/user'
 import { PROJECT_FILE } from './constants/product'
+
 /**
- * Locate AGENTS.md and CLAUDE.md files for backward compatibility with
- * existing documentation workflows.
+ * 定位 AGENTS.md 和 CLAUDE.md 文件
+ * 用于向后兼容现有文档工作流
+ *
+ * @returns 文件路径和说明的字符串,如果没有找到则返回 null
  */
 export async function getClaudeFiles(): Promise<string | null> {
   const abortController = new AbortController()
   const timeout = setTimeout(() => abortController.abort(), 3000)
   try {
-    // Search for both AGENTS.md and CLAUDE.md files
+    // 同时搜索 AGENTS.md 和 CLAUDE.md 文件
     const [codeContextFiles, claudeFiles] = await Promise.all([
       ripGrep(
         ['--files', '--glob', join('**', '*', PROJECT_FILE)],
@@ -45,7 +55,7 @@ export async function getClaudeFiles(): Promise<string | null> {
       return null
     }
 
-    // Add instructions for additional project files
+    // 添加额外项目文件的说明
     const fileTypes = []
     if (codeContextFiles.length > 0) fileTypes.push('AGENTS.md')
     if (claudeFiles.length > 0) fileTypes.push('CLAUDE.md')
@@ -62,6 +72,13 @@ export async function getClaudeFiles(): Promise<string | null> {
   }
 }
 
+/**
+ * 设置上下文项
+ * 将指定的键值对添加到项目配置的上下文中
+ *
+ * @param key - 上下文键名
+ * @param value - 上下文值
+ */
 export function setContext(key: string, value: string): void {
   const projectConfig = getCurrentProjectConfig()
   const context = omit(
@@ -72,6 +89,12 @@ export function setContext(key: string, value: string): void {
   saveCurrentProjectConfig({ ...projectConfig, context })
 }
 
+/**
+ * 移除上下文项
+ * 从项目配置的上下文中删除指定的键
+ *
+ * @param key - 要移除的上下文键名
+ */
 export function removeContext(key: string): void {
   const projectConfig = getCurrentProjectConfig()
   const context = omit(
@@ -83,6 +106,11 @@ export function removeContext(key: string): void {
   saveCurrentProjectConfig({ ...projectConfig, context })
 }
 
+/**
+ * 获取项目 README.md 文件内容
+ *
+ * @returns README 文件内容,如果文件不存在或读取失败则返回 null
+ */
 export const getReadme = memoize(async (): Promise<string | null> => {
   try {
     const readmePath = join(getCwd(), 'README.md')
@@ -98,7 +126,9 @@ export const getReadme = memoize(async (): Promise<string | null> => {
 })
 
 /**
- * Get project documentation content (AGENTS.md and CLAUDE.md)
+ * 获取项目文档内容(AGENTS.md 和 CLAUDE.md)
+ *
+ * @returns 合并后的文档内容,如果没有找到则返回 null
  */
 export const getProjectDocs = memoize(async (): Promise<string | null> => {
   try {
@@ -108,7 +138,7 @@ export const getProjectDocs = memoize(async (): Promise<string | null> => {
 
     const docs = []
 
-    // Try to read AGENTS.md
+    // 尝试读取 AGENTS.md
     if (existsSync(codeContextPath)) {
       try {
         const content = await readFile(codeContextPath, 'utf-8')
@@ -118,7 +148,7 @@ export const getProjectDocs = memoize(async (): Promise<string | null> => {
       }
     }
 
-    // Try to read CLAUDE.md
+    // 尝试读取 CLAUDE.md
     if (existsSync(claudePath)) {
       try {
         const content = await readFile(claudePath, 'utf-8')
@@ -135,9 +165,15 @@ export const getProjectDocs = memoize(async (): Promise<string | null> => {
   }
 })
 
+/**
+ * 获取 Git 状态信息
+ * 包括当前分支、主分支、状态快照、最近提交等
+ *
+ * @returns 格式化的 Git 状态信息,如果不在 Git 仓库中则返回 null
+ */
 export const getGitStatus = memoize(async (): Promise<string | null> => {
   if (process.env.NODE_ENV === 'test') {
-    // Avoid cycles in tests
+    // 避免测试中的循环依赖
     return null
   }
   if (!(await getIsGit())) {
@@ -189,7 +225,7 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
         false,
       ).then(({ stdout }) => stdout.trim()),
     ])
-    // Check if status has more than 200 lines
+    // 检查状态是否超过 200 行
     const statusLines = status.split('\n').length
     const truncatedStatus =
       statusLines > 200
@@ -205,7 +241,10 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
 })
 
 /**
- * This context is prepended to each conversation, and cached for the duration of the conversation.
+ * 获取项目的完整上下文信息
+ * 此上下文被添加到每个对话的开头,并在对话期间缓存
+ *
+ * @returns 包含所有上下文项的对象,键为上下文名称,值为上下文内容
  */
 export const getContext = memoize(
   async (): Promise<{
@@ -235,8 +274,10 @@ export const getContext = memoize(
 )
 
 /**
- * Approximate directory structure, to orient Claude. Claude will start with this, then use
- * tools like LS and View to get more information.
+ * 获取近似目录结构
+ * 用于帮助 Claude 快速了解项目结构,Claude 将从此开始,然后使用 LS 和 View 工具获取更多信息
+ *
+ * @returns 格式化的目录结构字符串
  */
 export const getDirectoryStructure = memoize(
   async function (): Promise<string> {
@@ -246,7 +287,7 @@ export const getDirectoryStructure = memoize(
       setTimeout(() => {
         abortController.abort()
       }, 1_000)
-      // 🔧 Fix: Use ModelManager instead of legacy function
+      // 使用 ModelManager 而不是遗留函数
       const model = getModelManager().getModelName('main')
       const resultsGen = LSTool.call(
         {

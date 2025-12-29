@@ -10,11 +10,13 @@ import { resolveAgentId } from '@utils/agentStorage'
 import { recordFileEdit } from '@services/fileFreshness'
 import { DESCRIPTION, PROMPT } from './prompt'
 
+/** 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   file_path: z.string().describe('Path to the memory file to write'),
   content: z.string().describe('Content to write to the file'),
 })
 
+/** 写入内存工具 - 用于将内容写入内存文件 */
 export const MemoryWriteTool = {
   name: 'MemoryWrite',
   async description() {

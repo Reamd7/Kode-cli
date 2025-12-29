@@ -8,8 +8,10 @@ import { DESCRIPTION, PROMPT } from './prompt'
 import { OutputLine } from '@tools/BashTool/OutputLine'
 
 // Allow any input object since MCP tools define their own schemas
+/** 输入参数的 Zod 验证模式（允许任意对象，因为 MCP 工具定义自己的模式） */
 const inputSchema = z.object({}).passthrough()
 
+/** MCP（模型上下文协议）工具 */
 export const MCPTool = {
   async isEnabled() {
     return true

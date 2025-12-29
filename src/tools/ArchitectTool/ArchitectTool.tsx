@@ -17,6 +17,7 @@ import { GrepTool } from '@tools/GrepTool/GrepTool'
 import { LSTool } from '@tools/lsTool/lsTool'
 import { ARCHITECT_SYSTEM_PROMPT, DESCRIPTION } from './prompt'
 
+/** 文件系统探索工具列表 */
 const FS_EXPLORATION_TOOLS: Tool[] = [
   BashTool,
   LSTool,
@@ -26,6 +27,7 @@ const FS_EXPLORATION_TOOLS: Tool[] = [
   GrepTool,
 ]
 
+/** ArchitectTool 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   prompt: z
     .string()
@@ -36,6 +38,7 @@ const inputSchema = z.strictObject({
     .optional(),
 })
 
+/** 架构规划工具 - 用于分析和规划代码架构 */
 export const ArchitectTool = {
   name: 'Architect',
   async description() {

@@ -5,7 +5,7 @@ import { setSessionState, getSessionState } from '@utils/sessionState'
 import { debug as debugLogger, getCurrentRequest, logAPIError } from '@utils/debugLogger'
 
 /**
- * Retry configuration constants for API calls
+ * API 调用重试配置常量
  */
 const RETRY_CONFIG = {
   BASE_DELAY_MS: 1000,
@@ -15,7 +15,10 @@ const RETRY_CONFIG = {
 } as const
 
 /**
- * Calculate retry delay with exponential backoff and jitter
+ * 计算带有指数退避和抖动的重试延迟
+ * @param attempt - 尝试次数
+ * @param retryAfter - 服务器建议的重试时间（秒）
+ * @returns 延迟毫秒数
  */
 function getRetryDelay(attempt: number, retryAfter?: string | null): number {
   // If server suggests a retry-after time, use it
@@ -33,6 +36,12 @@ function getRetryDelay(attempt: number, retryAfter?: string | null): number {
   return Math.min(delay + jitter, RETRY_CONFIG.MAX_DELAY_MS)
 }
 
+/**
+ * 创建可中止的延迟
+ * @param delayMs - 延迟毫秒数
+ * @param signal - 可选的中止信号
+ * @returns Promise
+ */
 // Helper function to create an abortable delay
 function abortableDelay(delayMs: number, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -253,7 +262,9 @@ function isRateLimitError(errMsg: string): boolean {
   )
 }
 
-// Model-specific feature flags - can be extended with more properties as needed
+/**
+ * 模型特性接口 - 可根据需要扩展更多属性
+ */
 interface ModelFeatures {
   usesMaxCompletionTokens: boolean
   supportsResponsesAPI?: boolean
@@ -263,7 +274,9 @@ interface ModelFeatures {
   supportsAllowedTools?: boolean
 }
 
-// Map of model identifiers to their specific features
+/**
+ * 模型标识符到其特定特性的映射
+ */
 const MODEL_FEATURES: Record<string, ModelFeatures> = {
   // OpenAI thinking models
   o1: { usesMaxCompletionTokens: true },
@@ -304,6 +317,11 @@ const MODEL_FEATURES: Record<string, ModelFeatures> = {
   },
 }
 
+/**
+ * 根据模型 ID/名称获取模型特性
+ * @param modelName - 模型名称
+ * @returns 模型特性对象
+ */
 // Helper to get model features based on model ID/name
 function getModelFeatures(modelName: string): ModelFeatures {
   if (!modelName || typeof modelName !== 'string') {
@@ -338,6 +356,10 @@ function getModelFeatures(modelName: string): ModelFeatures {
   return { usesMaxCompletionTokens: false }
 }
 
+/**
+ * 基于模型特性应用模型特定的参数转换
+ * @param opts - 聊天完成创建参数
+ */
 // Apply model-specific parameter transformations based on model features
 function applyModelSpecificTransformations(
   opts: OpenAI.ChatCompletionCreateParams,
@@ -475,6 +497,15 @@ async function tryWithEndpointFallback(
 // Export shared utilities for GPT-5 compatibility
 export { getGPT5CompletionWithProfile, getModelFeatures, applyModelSpecificTransformations }
 
+/**
+ * 使用模型配置获取聊天完成
+ * @param modelProfile - 模型配置对象
+ * @param opts - 聊天完成创建参数
+ * @param attempt - 当前尝试次数
+ * @param maxAttempts - 最大尝试次数
+ * @param signal - 可选的中止信号
+ * @returns 聊天完成或流式响应
+ */
 export async function getCompletionWithProfile(
   modelProfile: any,
   opts: OpenAI.ChatCompletionCreateParams,
@@ -850,6 +881,12 @@ export async function getCompletionWithProfile(
   }
 }
 
+/**
+ * 创建流处理器
+ * @param stream - 流对象
+ * @param signal - 可选的中止信号
+ * @returns 异步生成器，产生聊天完成块
+ */
 export function createStreamProcessor(
   stream: any,
   signal?: AbortSignal,
@@ -944,6 +981,12 @@ export function createStreamProcessor(
   })()
 }
 
+/**
+ * 流式完成
+ * @param stream - 流对象
+ * @param signal - 可选的中止信号
+ * @returns 异步生成器，产生聊天完成块
+ */
 export function streamCompletion(
   stream: any,
   signal?: AbortSignal,
@@ -952,7 +995,11 @@ export function streamCompletion(
 }
 
 /**
- * Call GPT-5 Responses API with proper parameter handling
+ * 调用 GPT-5 Responses API 并正确处理参数
+ * @param modelProfile - 模型配置对象
+ * @param request - 预格式化的请求对象（来自适配器）
+ * @param signal - 可选的中止信号
+ * @returns API 响应
  */
 export async function callGPT5ResponsesAPI(
   modelProfile: any,
@@ -998,8 +1045,10 @@ export async function callGPT5ResponsesAPI(
 }
 
 /**
- * Convert Responses API response to Chat Completion format for compatibility
- * 🔥 Enhanced for GPT-5 with reasoning summary support
+ * 将 Responses API 响应转换为聊天完成格式以保持兼容性
+ * 🔥 为 GPT-5 增强了推理摘要支持
+ * @param responsesData - Responses API 响应数据
+ * @returns 聊天完成格式的响应
  */
 function convertResponsesAPIToChatCompletion(responsesData: any): any {
   // Extract content from Responses API format
@@ -1069,8 +1118,14 @@ function convertResponsesAPIToChatCompletion(responsesData: any): any {
 }
 
 /**
- * Enhanced getCompletionWithProfile that supports GPT-5 Responses API
- * 🔥 Optimized for both official OpenAI and third-party GPT-5 providers
+ * 增强的 getCompletionWithProfile 函数，支持 GPT-5 Responses API
+ * 🔥 为官方 OpenAI 和第三方 GPT-5 提供商优化
+ * @param modelProfile - 模型配置对象
+ * @param opts - 聊天完成创建参数
+ * @param attempt - 当前尝试次数
+ * @param maxAttempts - 最大尝试次数
+ * @param signal - 可选的中止信号
+ * @returns 聊天完成或流式响应
  */
 async function getGPT5CompletionWithProfile(
   modelProfile: any,
@@ -1137,7 +1192,10 @@ async function getGPT5CompletionWithProfile(
 }
 
 /**
- * Fetch available models from custom OpenAI-compatible API
+ * 从自定义 OpenAI 兼容 API 获取可用模型列表
+ * @param baseURL - API 基础 URL
+ * @param apiKey - API 密钥
+ * @returns 模型列表
  */
 export async function fetchCustomModels(
   baseURL: string,

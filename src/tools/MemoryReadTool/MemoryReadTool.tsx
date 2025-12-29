@@ -9,6 +9,7 @@ import { MEMORY_DIR } from '@utils/env'
 import { resolveAgentId } from '@utils/agentStorage'
 import { DESCRIPTION, PROMPT } from './prompt'
 
+/** 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   file_path: z
     .string()
@@ -16,6 +17,7 @@ const inputSchema = z.strictObject({
     .describe('Optional path to a specific memory file to read'),
 })
 
+/** 读取内存工具 */
 export const MemoryReadTool = {
   name: 'MemoryRead',
   async description() {

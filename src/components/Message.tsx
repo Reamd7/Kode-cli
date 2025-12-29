@@ -21,22 +21,35 @@ import { AssistantThinkingMessage } from './messages/AssistantThinkingMessage'
 import { AssistantRedactedThinkingMessage } from './messages/AssistantRedactedThinkingMessage'
 import { useTerminalSize } from '@hooks/useTerminalSize'
 
+/** 消息组件的属性类型 */
 type Props = {
+  /** 用户消息或助手消息 */
   message: UserMessage | AssistantMessage
+  /** 标准化的消息列表 */
   messages: NormalizedMessage[]
-  // TODO: Find a way to remove this, and leave spacing to the consumer
+  /** TODO: 找到一种方法移除此属性，将间距留给使用者处理 */
   addMargin: boolean
+  /** 可用的工具列表 */
   tools: Tool[]
+  /** 是否显示详细信息 */
   verbose: boolean
+  /** 是否显示调试信息 */
   debug: boolean
+  /** 出错的工具使用ID集合 */
   erroredToolUseIDs: Set<string>
+  /** 进行中的工具使用ID集合 */
   inProgressToolUseIDs: Set<string>
+  /** 未解析的工具使用ID集合 */
   unresolvedToolUseIDs: Set<string>
+  /** 是否启用动画 */
   shouldAnimate: boolean
+  /** 是否显示点号 */
   shouldShowDot: boolean
+  /** 可选的宽度值 */
   width?: number | string
 }
 
+/** 消息渲染组件 - 根据消息类型渲染用户消息或助手消息 */
 export function Message({
   message,
   messages,
@@ -100,6 +113,7 @@ export function Message({
   )
 }
 
+/** 用户消息渲染组件 - 处理文本和工具结果类型的用户消息 */
 function UserMessage({
   message,
   messages,
@@ -108,19 +122,26 @@ function UserMessage({
   param,
   options: { verbose },
 }: {
+  /** 用户消息对象 */
   message: UserMessage
+  /** 消息列表 */
   messages: Message[]
+  /** 是否添加外边距 */
   addMargin: boolean
+  /** 可用工具列表 */
   tools: Tool[]
+  /** 消息参数块 */
   param:
     | TextBlockParam
     | DocumentBlockParam
     | ImageBlockParam
     | ToolUseBlockParam
     | ToolResultBlockParam
+  /** 选项配置 */
   options: {
     verbose: boolean
   }
+  /** React键值 */
   key?: React.Key
 }): React.ReactNode {
   const { columns } = useTerminalSize()
@@ -141,6 +162,7 @@ function UserMessage({
   }
 }
 
+/** 助手消息渲染组件 - 处理工具使用、文本、思考等类型的助手消息 */
 function AssistantMessage({
   param,
   costUSD,
@@ -156,6 +178,7 @@ function AssistantMessage({
   shouldShowDot,
   width,
 }: {
+  /** 消息参数块 */
   param:
     | ContentBlock
     | TextBlockParam
@@ -163,20 +186,33 @@ function AssistantMessage({
     | ThinkingBlockParam
     | ToolUseBlockParam
     | ToolResultBlockParam
+  /** 成本（美元） */
   costUSD: number
+  /** 持续时间（毫秒） */
   durationMs: number
+  /** 是否添加外边距 */
   addMargin: boolean
+  /** 可用工具列表 */
   tools: Tool[]
+  /** 是否显示调试信息 */
   debug: boolean
+  /** 选项配置 */
   options: {
     verbose: boolean
   }
+  /** 出错的工具使用ID集合 */
   erroredToolUseIDs: Set<string>
+  /** 进行中的工具使用ID集合 */
   inProgressToolUseIDs: Set<string>
+  /** 未解析的工具使用ID集合 */
   unresolvedToolUseIDs: Set<string>
+  /** 是否启用动画 */
   shouldAnimate: boolean
+  /** 是否显示点号 */
   shouldShowDot: boolean
+  /** 可选的宽度值 */
   width?: number | string
+  /** React键值 */
   key?: React.Key
 }): React.ReactNode {
   switch (param.type) {

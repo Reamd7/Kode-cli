@@ -14,6 +14,7 @@ import { ripGrep } from '@utils/ripgrep'
 import { DESCRIPTION, TOOL_NAME_FOR_PROMPT } from './prompt'
 import { hasReadPermission } from '@utils/permissions/filesystem'
 
+/** GrepTool 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   pattern: z
     .string()
@@ -32,15 +33,23 @@ const inputSchema = z.strictObject({
     ),
 })
 
+/** 最大结果数量 */
 const MAX_RESULTS = 100
 
+/** GrepTool 输入参数类型 */
 type Input = typeof inputSchema
+
+/** GrepTool 输出结果类型 */
 type Output = {
+  /** 执行耗时（毫秒） */
   durationMs: number
+  /** 匹配文件数量 */
   numFiles: number
+  /** 匹配文件路径列表 */
   filenames: string[]
 }
 
+/** 代码搜索工具（基于 ripgrep） */
 export const GrepTool = {
   name: TOOL_NAME_FOR_PROMPT,
   async description() {

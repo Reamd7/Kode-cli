@@ -38,8 +38,14 @@ import { logMCPError } from '@utils/log'
 import { Command } from '@commands'
 import { PRODUCT_COMMAND } from '@constants/product'
 
+/** MCP 服务器名称类型 */
 type McpName = string
 
+/**
+ * 解析环境变量参数
+ * @param rawEnvArgs - 原始环境变量参数数组
+ * @returns 解析后的环境变量对象
+ */
 export function parseEnvVars(
   rawEnvArgs: string[] | undefined,
 ): Record<string, string> {
@@ -61,9 +67,15 @@ export function parseEnvVars(
 }
 
 const VALID_SCOPES = ['project', 'global', 'mcprc'] as const
+/** 配置作用域类型 */
 type ConfigScope = (typeof VALID_SCOPES)[number]
 const EXTERNAL_SCOPES = ['project', 'global'] as ConfigScope[]
 
+/**
+ * 确保配置作用域有效
+ * @param scope - 作用域字符串
+ * @returns 有效的配置作用域
+ */
 export function ensureConfigScope(scope?: string): ConfigScope {
   if (!scope) return 'project'
 
@@ -79,6 +91,12 @@ export function ensureConfigScope(scope?: string): ConfigScope {
   return scope as ConfigScope
 }
 
+/**
+ * 添加 MCP 服务器配置
+ * @param name - MCP 服务器名称
+ * @param server - MCP 服务器配置
+ * @param scope - 配置作用域
+ */
 export function addMcpServer(
   name: McpName,
   server: McpServerConfig,
@@ -131,6 +149,11 @@ export function addMcpServer(
   }
 }
 
+/**
+ * 移除 MCP 服务器配置
+ * @param name - MCP 服务器名称
+ * @param scope - 配置作用域
+ */
 export function removeMcpServer(
   name: McpName,
   scope: ConfigScope = 'project',
@@ -185,6 +208,10 @@ export function removeMcpServer(
   }
 }
 
+/**
+ * 列出所有 MCP 服务器配置
+ * @returns MCP 服务器配置对象
+ */
 export function listMCPServers(): Record<string, McpServerConfig> {
   const globalConfig = getGlobalConfig()
   const mcprcConfig = getMcprcConfig()
@@ -196,10 +223,19 @@ export function listMCPServers(): Record<string, McpServerConfig> {
   }
 }
 
+/**
+ * 带作用域的 MCP 服务器配置类型
+ */
 export type ScopedMcpServerConfig = McpServerConfig & {
+  /** 配置作用域 */
   scope: ConfigScope
 }
 
+/**
+ * 获取指定名称的 MCP 服务器配置
+ * @param name - MCP 服务器名称
+ * @returns 带作用域的 MCP 服务器配置或 undefined
+ */
 export function getMcpServer(name: McpName): ScopedMcpServerConfig | undefined {
   const projectConfig = getCurrentProjectConfig()
   const mcprcConfig = getMcprcConfig()
@@ -280,17 +316,34 @@ async function connectToServer(
   return client
 }
 
+/**
+ * 已连接的客户端类型
+ */
 type ConnectedClient = {
+  /** MCP 客户端实例 */
   client: Client
+  /** 客户端名称 */
   name: string
+  /** 类型标记 */
   type: 'connected'
 }
+/**
+ * 失败的客户端类型
+ */
 type FailedClient = {
+  /** 客户端名称 */
   name: string
+  /** 类型标记 */
   type: 'failed'
 }
+/** 包装的客户端类型 */
 export type WrappedClient = ConnectedClient | FailedClient
 
+/**
+ * 获取 mcprc 服务器状态
+ * @param serverName - 服务器名称
+ * @returns 服务器状态
+ */
 export function getMcprcServerStatus(
   serverName: string,
 ): 'approved' | 'rejected' | 'pending' {
@@ -304,6 +357,10 @@ export function getMcprcServerStatus(
   return 'pending'
 }
 
+/**
+ * 获取所有 MCP 客户端（使用 memoize 缓存）
+ * @returns 包装的客户端数组
+ */
 export const getClients = memoize(async (): Promise<WrappedClient[]> => {
   // TODO: This is a temporary fix for a hang during npm run verify in CI.
   // We need to investigate why MCP client connections hang in CI verify but not in CI tests.
@@ -392,6 +449,10 @@ async function requestAll<
     )
 }
 
+/**
+ * 获取所有 MCP 工具（使用 memoize 缓存）
+ * @returns 工具数组
+ */
 export const getMCPTools = memoize(async (): Promise<Tool[]> => {
   const toolsList = await requestAll<
     ListToolsResult,
@@ -485,6 +546,10 @@ async function callMCPTool({
   throw Error(`Unexpected response format from tool ${tool}`)
 }
 
+/**
+ * 获取所有 MCP 命令（使用 memoize 缓存）
+ * @returns 命令数组
+ */
 export const getMCPCommands = memoize(async (): Promise<Command[]> => {
   const results = await requestAll<
     ListPromptsResult,
@@ -523,6 +588,13 @@ export const getMCPCommands = memoize(async (): Promise<Command[]> => {
   )
 })
 
+/**
+ * 运行 MCP 命令
+ * @param name - 命令名称
+ * @param client - 已连接的客户端
+ * @param args - 命令参数
+ * @returns 消息参数数组
+ */
 export async function runCommand(
   { name, client }: { name: string; client: ConnectedClient },
   args: Record<string, string>,

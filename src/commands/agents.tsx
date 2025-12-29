@@ -20,29 +20,31 @@ import { randomUUID } from 'crypto'
 
 const execAsync = promisify(exec)
 
-// Core constants aligned with the Claude Code agent architecture
+// 与Claude Code代理架构对齐的核心常量
 const AGENT_LOCATIONS = {
   USER: "user",
-  PROJECT: "project", 
+  PROJECT: "project",
   BUILT_IN: "built-in",
   ALL: "all"
 } as const
 
+/** UI图标常量 */
 const UI_ICONS = {
   pointer: "❯",
   checkboxOn: "☑",
-  checkboxOff: "☐", 
+  checkboxOff: "☐",
   warning: "⚠",
   separator: "─",
   loading: "◐◑◒◓"
 } as const
 
+/** 文件夹配置常量 */
 const FOLDER_CONFIG = {
   FOLDER_NAME: ".claude",
   AGENTS_DIR: "agents"
 } as const
 
-// Tool categories for sophisticated selection
+/** 工具分类 - 用于高级选择 */
 const TOOL_CATEGORIES = {
   read: ['Read', 'Glob', 'Grep', 'LS'],
   edit: ['Edit', 'MultiEdit', 'Write', 'NotebookEdit'],
@@ -51,13 +53,14 @@ const TOOL_CATEGORIES = {
   other: ['TodoWrite', 'ExitPlanMode', 'Task']
 } as const
 
+/** 代理位置类型 */
 type AgentLocation = typeof AGENT_LOCATIONS[keyof typeof AGENT_LOCATIONS]
 
-// Models will be listed dynamically from ModelManager
+// 模型将从ModelManager动态列出
 
-// Comprehensive mode state for complete UI flow
+/** 完整的UI流程模式状态 */
 type ModeState = {
-  mode: 'list-agents' | 'create-location' | 'create-method' | 'create-generate' | 'create-type' | 
+  mode: 'list-agents' | 'create-location' | 'create-method' | 'create-generate' | 'create-type' |
         'create-description' | 'create-tools' | 'create-model' | 'create-color' | 'create-prompt' | 'create-confirm' |
         'agent-menu' | 'view-agent' | 'edit-agent' | 'edit-tools' | 'edit-model' | 'edit-color' | 'delete-confirm'
   location?: AgentLocation
@@ -66,7 +69,7 @@ type ModeState = {
   [key: string]: any
 }
 
-// State for agent creation flow
+/** 代理创建流程的状态 */
 type CreateState = {
   location: AgentLocation | null
   agentType: string
@@ -74,7 +77,7 @@ type CreateState = {
   generationPrompt: string
   whenToUse: string
   selectedTools: string[]
-  selectedModel: string | null // null for inherit, or model profile modelName
+  selectedModel: string | null // null表示继承，或模型配置的modelName
   selectedColor: string | null
   systemPrompt: string
   isGenerating: boolean
@@ -82,7 +85,7 @@ type CreateState = {
   isAIGenerated: boolean
   error: string | null
   warnings: string[]
-  // Cursor positions for text inputs
+  // 文本输入的光标位置
   agentTypeCursor: number
   whenToUseCursor: number
   promptCursor: number
@@ -94,9 +97,9 @@ type Tool = {
   description?: string | (() => Promise<string>)
 }
 
-// Map a stored model identifier to a display name via ModelManager
+/** 通过ModelManager将存储的模型标识符映射到显示名称 */
 function getDisplayModelName(modelId?: string | null): string {
-  // null/undefined means inherit from parent (task model)
+  // null/undefined表示从父级（任务模型）继承
   if (!modelId) return 'Inherit'
   
   try {

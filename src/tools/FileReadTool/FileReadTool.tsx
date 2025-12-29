@@ -26,10 +26,13 @@ import { DESCRIPTION, PROMPT } from './prompt'
 import { hasReadPermission } from '@utils/permissions/filesystem'
 import { secureFileService } from '@utils/secureFile'
 
+/** 最大渲染行数 */
 const MAX_LINES_TO_RENDER = 5
+
+/** 最大输出大小（0.25MB） */
 const MAX_OUTPUT_SIZE = 0.25 * 1024 * 1024 // 0.25MB in bytes
 
-// Common image extensions
+/** 常见图片扩展名集合 */
 const IMAGE_EXTENSIONS = new Set([
   '.png',
   '.jpg',
@@ -39,11 +42,14 @@ const IMAGE_EXTENSIONS = new Set([
   '.webp',
 ])
 
-// Maximum dimensions for images
+/** 图片最大尺寸 */
 const MAX_WIDTH = 2000
 const MAX_HEIGHT = 2000
+
+/** 最大图片大小（5MB，考虑 base64 编码） */
 const MAX_IMAGE_SIZE = 3.75 * 1024 * 1024 // 5MB in bytes, with base64 encoding
 
+/** FileReadTool 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   file_path: z.string().describe('The absolute path to the file to read'),
   offset: z
@@ -60,6 +66,7 @@ const inputSchema = z.strictObject({
     ),
 })
 
+/** 文件读取工具 */
 export const FileReadTool = {
   name: 'View',
   async description() {
@@ -287,9 +294,16 @@ export const FileReadTool = {
     }
 >
 
+/** 格式化文件大小错误信息 */
 const formatFileSizeError = (sizeInBytes: number) =>
   `File content (${Math.round(sizeInBytes / 1024)}KB) exceeds maximum allowed size (${Math.round(MAX_OUTPUT_SIZE / 1024)}KB). Please use offset and limit parameters to read specific portions of the file, or use the GrepTool to search for specific content.`
 
+/**
+ * 创建图片响应对象
+ * @param buffer - 图片数据缓冲区
+ * @param ext - 文件扩展名
+ * @returns 图片响应对象
+ */
 function createImageResponse(
   buffer: Buffer,
   ext: string,
@@ -306,6 +320,12 @@ function createImageResponse(
   }
 }
 
+/**
+ * 读取并处理图片文件
+ * @param filePath - 图片文件路径
+ * @param ext - 文件扩展名
+ * @returns 处理后的图片数据
+ */
 async function readImage(
   filePath: string,
   ext: string,

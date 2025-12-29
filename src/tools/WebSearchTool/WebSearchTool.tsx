@@ -7,17 +7,22 @@ import { Tool, ToolUseContext } from '@tool'
 import { DESCRIPTION, TOOL_NAME_FOR_PROMPT } from './prompt'
 import { SearchResult, searchProviders } from './searchProviders'
 
+/** 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   query: z.string().describe('The search query'),
 })
 
+/** 输入参数类型 */
 type Input = z.infer<typeof inputSchema>
+
+/** 输出结果类型 */
 type Output = {
   durationMs: number
   results: SearchResult[]
 }
 
 
+/** 网络搜索工具 - 使用 DuckDuckGo 进行网络搜索 */
 export const WebSearchTool = {
   name: TOOL_NAME_FOR_PROMPT,
   async description() {

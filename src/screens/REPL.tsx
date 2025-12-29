@@ -70,34 +70,69 @@ import { getOriginalCwd } from '@utils/state'
 import { handleHashCommand } from '@commands/terminalSetup'
 import { debug as debugLogger } from '@utils/debugLogger'
 
+/**
+ * REPL 组件的属性类型
+ */
 type Props = {
+  /** 可用的命令列表 */
   commands: Command[]
+  /** 是否启用安全模式 */
   safeMode?: boolean
+  /** 是否启用调试模式 */
   debug?: boolean
+  /** 初始分支编号 */
   initialForkNumber?: number | undefined
+  /** 初始提示词 */
   initialPrompt: string | undefined
-  // A unique name for the message log file, used to identify the fork
+  /** 消息日志文件的唯一名称，用于标识分支 */
   messageLogName: string
+  /** 是否显示提示输入框 */
   shouldShowPromptInput: boolean
+  /** 可用的工具列表 */
   tools: Tool[]
+  /** 是否启用详细输出 */
   verbose: boolean | undefined
-  // Initial messages to populate the REPL with
+  /** 用于填充 REPL 的初始消息 */
   initialMessages?: MessageType[]
-  // MCP clients
+  /** MCP 客户端列表 */
   mcpClients?: WrappedClient[]
-  // Flag to indicate if current model is default
+  /** 指示当前模型是否为默认模型的标志 */
   isDefaultModel?: boolean
-  // Update banner info passed from CLI before first render
+  /** 从 CLI 传递的更新横幅信息（首次渲染前） */
   initialUpdateVersion?: string | null
   initialUpdateCommands?: string[] | null
 }
 
+/**
+ * 二进制反馈上下文类型
+ */
 export type BinaryFeedbackContext = {
+  /** 第一个助手消息 */
   m1: AssistantMessage
+  /** 第二个助手消息 */
   m2: AssistantMessage
+  /** 解析反馈结果的回调函数 */
   resolve: (result: BinaryFeedbackResult) => void
 }
 
+/**
+ * REPL（Read-Eval-Print Loop）主组件
+ * @param commands - 可用的命令列表
+ * @param safeMode - 是否启用安全模式
+ * @param debug - 是否启用调试模式
+ * @param initialForkNumber - 初始分支编号
+ * @param initialPrompt - 初始提示词
+ * @param messageLogName - 消息日志文件名称
+ * @param shouldShowPromptInput - 是否显示提示输入框
+ * @param tools - 可用的工具列表
+ * @param verboseFromCLI - 从 CLI 传入的详细输出标志
+ * @param initialMessages - 初始消息列表
+ * @param mcpClients - MCP 客户端列表
+ * @param isDefaultModel - 是否使用默认模型
+ * @param initialUpdateVersion - 初始更新版本信息
+ * @param initialUpdateCommands - 初始更新命令列表
+ * @returns React 节点
+ */
 export function REPL({
   commands,
   safeMode,
@@ -771,6 +806,13 @@ export function REPL({
   )
 }
 
+/**
+ * 判断消息是否应该静态渲染
+ * @param message - 要判断的消息
+ * @param messages - 所有消息列表
+ * @param unresolvedToolUseIDs - 未解析的工具使用 ID 集合
+ * @returns 是否应该静态渲染
+ */
 function shouldRenderStatically(
   message: NormalizedMessage,
   messages: NormalizedMessage[],
@@ -804,6 +846,12 @@ function shouldRenderStatically(
   }
 }
 
+/**
+ * 判断两个集合是否有交集
+ * @param a - 第一个集合
+ * @param b - 第二个集合
+ * @returns 是否存在交集
+ */
 function intersects<A>(a: Set<A>, b: Set<A>): boolean {
   return a.size > 0 && b.size > 0 && [...a].some(_ => b.has(_))
 }

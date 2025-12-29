@@ -10,6 +10,7 @@ import { DESCRIPTION, TOOL_NAME_FOR_PROMPT } from './prompt'
 import { isAbsolute, relative, resolve } from 'path'
 import { hasReadPermission } from '@utils/permissions/filesystem'
 
+/** GlobTool 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   pattern: z.string().describe('The glob pattern to match files against'),
   path: z
@@ -20,13 +21,19 @@ const inputSchema = z.strictObject({
     ),
 })
 
+/** GlobTool 输出结果类型 */
 type Output = {
+  /** 执行耗时（毫秒） */
   durationMs: number
+  /** 匹配文件数量 */
   numFiles: number
+  /** 匹配文件路径列表 */
   filenames: string[]
+  /** 是否被截断 */
   truncated: boolean
 }
 
+/** 文件模式匹配工具 */
 export const GlobTool = {
   name: TOOL_NAME_FOR_PROMPT,
   async description() {

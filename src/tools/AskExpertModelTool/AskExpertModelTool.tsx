@@ -21,6 +21,7 @@ import { queryLLM } from '@services/claude'
 import { debug as debugLogger } from '@utils/debugLogger'
 import { applyMarkdown } from '@utils/markdown'
 
+/** 输入参数的 Zod 验证模式 */
 export const inputSchema = z.strictObject({
   question: z.string().describe(
     'COMPLETE SELF-CONTAINED QUESTION: Must include full background context, relevant details, and a clear independent question. The expert model will receive ONLY this content with no access to previous conversation or external context. Structure as: 1) Background/Context 2) Specific situation/problem 3) Clear question. Ensure the expert can fully understand and respond without needing additional information.'
@@ -37,13 +38,17 @@ export const inputSchema = z.strictObject({
     ),
 })
 
+/** 输入参数类型 */
 type In = typeof inputSchema
+
+/** 输出结果类型 */
 export type Out = {
   chatSessionId: string
   expertModelName: string
   expertAnswer: string
 }
 
+/** 咨询专家模型工具 */
 export const AskExpertModelTool = {
   name: 'AskExpertModel',
   async description() {

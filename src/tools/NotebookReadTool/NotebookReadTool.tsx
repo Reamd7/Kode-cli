@@ -25,6 +25,7 @@ import { findSimilarFile } from '@utils/file'
 import { DESCRIPTION, PROMPT } from './prompt'
 import { hasReadPermission } from '@utils/permissions/filesystem'
 
+/** 输入参数的 Zod 验证模式 */
 const inputSchema = z.strictObject({
   notebook_path: z
     .string()
@@ -33,10 +34,14 @@ const inputSchema = z.strictObject({
     ),
 })
 
+/** 输入参数类型 */
 type In = typeof inputSchema
+
+/** 输出结果类型 */
 type Out = NotebookCellSource[]
 
 
+/** 读取 Jupyter Notebook 工具 */
 export const NotebookReadTool = {
   name: 'ReadNotebook',
   async description() {
@@ -140,6 +145,10 @@ export const NotebookReadTool = {
   },
 } satisfies Tool<In, Out>
 
+/** 处理输出文本
+ * @param text - 原始文本（可能是字符串或字符串数组）
+ * @returns 处理后的文本
+ */
 function processOutputText(text: string | string[] | undefined): string {
   if (!text) return ''
   const rawText = Array.isArray(text) ? text.join('') : text
@@ -147,6 +156,10 @@ function processOutputText(text: string | string[] | undefined): string {
   return truncatedContent
 }
 
+/** 从数据记录中提取图像
+ * @param data - 包含图像数据的数据记录
+ * @returns 图像对象或 undefined
+ */
 function extractImage(
   data: Record<string, unknown>,
 ): NotebookOutputImage | undefined {
@@ -165,6 +178,10 @@ function extractImage(
   return undefined
 }
 
+/** 处理单元格输出
+ * @param output - 原始单元格输出
+ * @returns 处理后的输出
+ */
 function processOutput(output: NotebookCellOutput) {
   switch (output.output_type) {
     case 'stream':
@@ -189,6 +206,12 @@ function processOutput(output: NotebookCellOutput) {
   }
 }
 
+/** 处理笔记本单元格
+ * @param cell - 原始笔记本单元格
+ * @param index - 单元格索引
+ * @param language - 编程语言
+ * @returns 处理后的单元格数据
+ */
 function processCell(
   cell: NotebookCell,
   index: number,
@@ -209,6 +232,10 @@ function processCell(
   return cellData
 }
 
+/** 将单元格内容转换为工具结果格式
+ * @param cell - 笔记本单元格源数据
+ * @returns 文本块参数对象
+ */
 function cellContentToToolResult(cell: NotebookCellSource): TextBlockParam {
   const metadata = []
   if (cell.cellType !== 'code') {
@@ -224,6 +251,10 @@ function cellContentToToolResult(cell: NotebookCellSource): TextBlockParam {
   }
 }
 
+/** 将单元格输出转换为工具结果格式
+ * @param output - 笔记本单元格输出
+ * @returns 文本块或图像块数组
+ */
 function cellOutputToToolResult(output: NotebookCellSourceOutput) {
   const outputs: (TextBlockParam | ImageBlockParam)[] = []
   if (output.text) {
@@ -245,12 +276,20 @@ function cellOutputToToolResult(output: NotebookCellSourceOutput) {
   return outputs
 }
 
+/** 从单元格获取工具结果
+ * @param cell - 笔记本单元格源数据
+ * @returns 工具结果数组
+ */
 function getToolResultFromCell(cell: NotebookCellSource) {
   const contentResult = cellContentToToolResult(cell)
   const outputResults = cell.outputs?.flatMap(cellOutputToToolResult)
   return [contentResult, ...(outputResults ?? [])]
 }
 
+/** 检查值是否为有效的笔记本单元格类型
+ * @param value - 要检查的值
+ * @returns 如果值是有效的单元格类型则返回 true
+ */
 export function isNotebookCellType(
   value: string | null,
 ): value is NotebookCellType {

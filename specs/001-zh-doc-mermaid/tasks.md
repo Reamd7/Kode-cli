@@ -25,9 +25,9 @@
 
 **Purpose**: 创建文档目录结构和基础配置文件
 
-- [ ] T001 创建 docs/ 目录结构 | Create docs/ directory structure with subdirectories: entities/, workflows/
-- [ ] T002 创建 docs/README.md 文档首页 | Create docs/README.md with project overview and navigation
-- [ ] T003 [P] 创建 .specify/scripts/bash/check-coverage.sh 脚本 | Create shell script for checking Chinese annotation coverage
+- [X] T001 创建 docs/ 目录结构 | Create docs/ directory structure with subdirectories: entities/, workflows/
+- [X] T002 创建 docs/README.md 文档首页 | Create docs/README.md with project overview and navigation
+- [X] T003 [P] 创建 .specify/scripts/bash/check-coverage.sh 脚本 | Create shell script for checking Chinese annotation coverage
 
 ---
 
@@ -37,16 +37,16 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 创建 docs/domain-models.md 领域模型总览 | Create domain models overview document listing all 7 core entities
-- [ ] T005 创建 docs/bounded-contexts.md 领域上下文边界文档 | Create bounded contexts document with Mermaid diagram showing layer boundaries
-- [ ] T006 创建 docs/glossary.md 术语表 | Create glossary with Chinese-English term mappings
-- [ ] T007 [P] 创建 docs/entities/tool.md 工具实体文档 | Create Tool entity documentation with properties, relationships, and source file location
-- [ ] T008 [P] 创建 docs/entities/message.md 消息实体文档 | Create Message entity documentation with types, state transitions, and data flow
-- [ ] T009 [P] 创建 docs/entities/agent.md 代理实体文档 | Create Agent entity documentation with 5-tier loading priority
-- [ ] T010 [P] 创建 docs/entities/model-profile.md 模型配置实体文档 | Create ModelProfile/ModelManager entity documentation
-- [ ] T011 [P] 创建 docs/entities/permission.md 权限实体文档 | Create Permission entity documentation with security rules
-- [ ] T012 [P] 创建 docs/entities/context.md 上下文实体文档 | Create Context entity documentation with caching strategy
-- [ ] T013 [P] 创建 docs/entities/command.md 命令实体文档 | Create Command entity documentation with available commands
+- [X] T004 创建 docs/domain-models.md 领域模型总览 | Create domain models overview document listing all 7 core entities
+- [X] T005 创建 docs/bounded-contexts.md 领域上下文边界文档 | Create bounded contexts document with Mermaid diagram showing layer boundaries
+- [X] T006 创建 docs/glossary.md 术语表 | Create glossary with Chinese-English term mappings
+- [X] T007 [P] 创建 docs/entities/tool.md 工具实体文档 | Create Tool entity documentation with properties, relationships, and source file location
+- [X] T008 [P] 创建 docs/entities/message.md 消息实体文档 | Create Message entity documentation with types, state transitions, and data flow
+- [X] T009 [P] 创建 docs/entities/agent.md 代理实体文档 | Create Agent entity documentation with 5-tier loading priority
+- [X] T010 [P] 创建 docs/entities/model-profile.md 模型配置实体文档 | Create ModelProfile/ModelManager entity documentation
+- [X] T011 [P] 创建 docs/entities/permission.md 权限实体文档 | Create Permission entity documentation with security rules
+- [X] T012 [P] 创建 docs/entities/context.md 上下文实体文档 | Create Context entity documentation with caching strategy
+- [X] T013 [P] 创建 docs/entities/command.md 命令实体文档 | Create Command entity documentation with available commands
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -60,33 +60,33 @@
 
 ### Implementation for User Story 1
 
-- [ ] T014 [P] [US1] 为 src/Tool.ts 添加中文注释 | Add Chinese JSDoc comments to Tool interface in src/Tool.ts
-- [ ] T015 [P] [US1] 为 src/query.ts 添加中文注释 | Add Chinese JSDoc comments to Message types in src/query.ts
-- [ ] T016 [P] [US1] 为 src/commands.ts 添加中文注释 | Add Chinese JSDoc comments to Command definitions in src/commands.ts
-- [ ] T017 [P] [US1] 为 src/context.ts 添加中文注释 | Add Chinese JSDoc comments to Context management in src/context.ts
-- [ ] T018 [P] [US1] 为 src/permissions.ts 添加中文注释 | Add Chinese JSDoc comments to Permission system in src/permissions.ts
-- [ ] T019 [P] [US1] 为 src/screens/REPL.tsx 添加中文注释 | Add Chinese JSDoc comments to REPL main interface in src/screens/REPL.tsx
-- [ ] T020 [P] [US1] 为 src/tools/TaskTool/TaskTool.tsx 添加中文注释 | Add Chinese JSDoc comments to TaskTool orchestration in src/tools/TaskTool/TaskTool.tsx
-- [ ] T021 [P] [US1] 为 src/tools/ArchitectTool/ 添加中文注释 | Add Chinese JSDoc comments to ArchitectTool in src/tools/ArchitectTool/
-- [ ] T022 [P] [US1] 为 src/tools/BashTool/ 添加中文注释 | Add Chinese JSDoc comments to BashTool in src/tools/BashTool/
-- [ ] T023 [P] [US1] 为 src/tools/FileReadTool/ 添加中文注释 | Add Chinese JSDoc comments to FileReadTool in src/tools/FileReadTool/
-- [ ] T024 [P] [US1] 为 src/tools/GrepTool/ 添加中文注释 | Add Chinese JSDoc comments to GrepTool in src/tools/GrepTool/
-- [ ] T025 [P] [US1] 为 src/tools/GlobTool/ 添加中文注释 | Add Chinese JSDoc comments to GlobTool in src/tools/GlobTool/
-- [ ] T026 [P] [US1] 为 src/tools/EditTool/ 添加中文注释 | Add Chinese JSDoc comments to EditTool in src/tools/EditTool/
-- [ ] T027 [P] [US1] 为 src/tools/WriteTool/ 添加中文注释 | Add Chinese JSDoc comments to WriteTool in src/tools/WriteTool/
-- [ ] T028 [P] [US1] 为 src/utils/agentLoader.ts 添加中文注释 | Add Chinese JSDoc comments to Agent loader in src/utils/agentLoader.ts
-- [ ] T029 [P] [US1] 为 src/utils/model.ts 添加中文注释 | Add Chinese JSDoc comments to Model manager in src/utils/model.ts
-- [ ] T030 [P] [US1] 为 src/utils/config.ts 添加中文注释 | Add Chinese JSDoc comments to Configuration in src/utils/config.ts
-- [ ] T031 [P] [US1] 为 src/utils/messageContextManager.ts 添加中文注释 | Add Chinese JSDoc comments to Message context manager
-- [ ] T032 [P] [US1] 为 src/services/claude.ts 添加中文注释 | Add Chinese JSDoc comments to Claude service integration
-- [ ] T033 [P] [US1] 为 src/services/openai.ts 添加中文注释 | Add Chinese JSDoc comments to OpenAI service integration
-- [ ] T034 [P] [US1] 为 src/services/mcpClient.ts 添加中文注释 | Add Chinese JSDoc comments to MCP client integration
-- [ ] T035 [P] [US1] 为 src/components/ 目录下的组件添加中文注释 | Add Chinese JSDoc comments to all components in src/components/
-- [ ] T036 [P] [US1] 为 src/commands/ 目录下的命令文件添加中文注释 | Add Chinese JSDoc comments to all command files in src/commands/
-- [ ] T037 [P] [US1] 为其余 src/tools/ 下的工具目录添加中文注释 | Add Chinese JSDoc comments to remaining tools in src/tools/ (MemoryReadTool, MemoryWriteTool, AskUserQuestionTool, etc.)
+- [X] T014 [P] [US1] 为 src/Tool.ts 添加中文注释 | Add Chinese JSDoc comments to Tool interface in src/Tool.ts
+- [X] T015 [P] [US1] 为 src/query.ts 添加中文注释 | Add Chinese JSDoc comments to Message types in src/query.ts
+- [X] T016 [P] [US1] 为 src/commands.ts 添加中文注释 | Add Chinese JSDoc comments to Command definitions in src/commands.ts
+- [X] T017 [P] [US1] 为 src/context.ts 添加中文注释 | Add Chinese JSDoc comments to Context management in src/context.ts
+- [X] T018 [P] [US1] 为 src/permissions.ts 添加中文注释 | Add Chinese JSDoc comments to Permission system in src/permissions.ts
+- [X] T019 [P] [US1] 为 src/screens/REPL.tsx 添加中文注释 | Add Chinese JSDoc comments to REPL main interface in src/screens/REPL.tsx
+- [X] T020 [P] [US1] 为 src/tools/TaskTool/TaskTool.tsx 添加中文注释 | Add Chinese JSDoc comments to TaskTool orchestration in src/tools/TaskTool/TaskTool.tsx
+- [X] T021 [P] [US1] 为 src/tools/ArchitectTool/ 添加中文注释 | Add Chinese JSDoc comments to ArchitectTool in src/tools/ArchitectTool/
+- [X] T022 [P] [US1] 为 src/tools/BashTool/ 添加中文注释 | Add Chinese JSDoc comments to BashTool in src/tools/BashTool/
+- [X] T023 [P] [US1] 为 src/tools/FileReadTool/ 添加中文注释 | Add Chinese JSDoc comments to FileReadTool in src/tools/FileReadTool/
+- [X] T024 [P] [US1] 为 src/tools/GrepTool/ 添加中文注释 | Add Chinese JSDoc comments to GrepTool in src/tools/GrepTool/
+- [X] T025 [P] [US1] 为 src/tools/GlobTool/ 添加中文注释 | Add Chinese JSDoc comments to GlobTool in src/tools/GlobTool/
+- [X] T026 [P] [US1] 为 src/tools/EditTool/ 添加中文注释 | Add Chinese JSDoc comments to EditTool in src/tools/EditTool/
+- [X] T027 [P] [US1] 为 src/tools/WriteTool/ 添加中文注释 | Add Chinese JSDoc comments to WriteTool in src/tools/WriteTool/
+- [X] T028 [P] [US1] 为 src/utils/agentLoader.ts 添加中文注释 | Add Chinese JSDoc comments to Agent loader in src/utils/agentLoader.ts
+- [X] T029 [P] [US1] 为 src/utils/model.ts 添加中文注释 | Add Chinese JSDoc comments to Model manager in src/utils/model.ts
+- [X] T030 [P] [US1] 为 src/utils/config.ts 添加中文注释 | Add Chinese JSDoc comments to Configuration in src/utils/config.ts
+- [X] T031 [P] [US1] 为 src/utils/messageContextManager.ts 添加中文注释 | Add Chinese JSDoc comments to Message context manager
+- [X] T032 [P] [US1] 为 src/services/claude.ts 添加中文注释 | Add Chinese JSDoc comments to Claude service integration
+- [X] T033 [P] [US1] 为 src/services/openai.ts 添加中文注释 | Add Chinese JSDoc comments to OpenAI service integration
+- [X] T034 [P] [US1] 为 src/services/mcpClient.ts 添加中文注释 | Add Chinese JSDoc comments to MCP client integration
+- [X] T035 [P] [US1] 为 src/components/ 目录下的组件添加中文注释 | Add Chinese JSDoc comments to all components in src/components/
+- [X] T036 [P] [US1] 为 src/commands/ 目录下的命令文件添加中文注释 | Add Chinese JSDoc comments to all command files in src/commands/
+- [X] T037 [P] [US1] 为其余 src/tools/ 下的工具目录添加中文注释 | Add Chinese JSDoc comments to remaining tools in src/tools/ (MemoryReadTool, MemoryWriteTool, AskUserQuestionTool, etc.)
 - [ ] T038 [P] [US1] 为 src/ 目录下的其他核心文件添加中文注释 | Add Chinese JSDoc comments to remaining core files in src/ (tools.ts, commands.ts, etc.)
 - [ ] T039 [US1] 验证注释覆盖率并补充遗漏项 | Verify 100% export coverage and add any missing Chinese annotations
-- [ ] T040 [US1] 创建注释模板文档供未来开发参考 | Create annotation template document in docs/ for future development reference
+- [X] T040 [US1] 创建注释模板文档供未来开发参考 | Create annotation template document in docs/ for future development reference
 
 **Checkpoint**: 所有 TypeScript 源文件都包含中文注释,覆盖所有导出的函数、类、接口
 
@@ -100,18 +100,18 @@
 
 ### Implementation for User Story 2
 
-- [ ] T041 [P] [US2] 完善 docs/entities/tool.md 实体转换关系 | Add entity transformation relationships to Tool documentation
-- [ ] T042 [P] [US2] 完善 docs/entities/message.md 消息流转图 | Add message flow diagram (UserMessage → AssistantMessage → ToolUseBlock → ToolResult)
-- [ ] T043 [P] [US2] 完善 docs/entities/agent.md 加载流程图 | Add agent loading flow diagram with 5-tier priority
-- [ ] T044 [P] [US2] 完善 docs/entities/model-profile.md 模型切换流程 | Add model switching flow documentation
-- [ ] T045 [P] [US2] 完善 docs/entities/permission.md 权限检查流程 | Add permission check flow diagram with state transitions
-- [ ] T046 [P] [US2] 完善 docs/entities/context.md 上下文生成流程 | Add context generation flow documentation
-- [ ] T047 [P] [US2] 完善 docs/entities/command.md 命令执行流程 | Add command execution flow documentation
-- [ ] T048 [US2] 创建 docs/workflows/message-flow.md 消息流转流程文档 | Create comprehensive message flow workflow document with sequence diagram
-- [ ] T049 [US2] 创建 docs/workflows/agent-loading.md Agent 加载流程文档 | Create agent loading workflow document with detailed steps
-- [ ] T050 [US2] 创建 docs/workflows/permission-check.md 权限检查流程文档 | Create permission check workflow document with decision tree
-- [ ] T051 [US2] 在 docs/bounded-contexts.md 中添加实体关系 Mermaid 图 | Add entity relationship Mermaid diagram to bounded contexts document
-- [ ] T052 [US2] 验证所有实体文档包含源文件位置链接 | Verify all entity documents include source file location references
+- [X] T041 [P] [US2] 完善 docs/entities/tool.md 实体转换关系 | Add entity transformation relationships to Tool documentation
+- [X] T042 [P] [US2] 完善 docs/entities/message.md 消息流转图 | Add message flow diagram (UserMessage → AssistantMessage → ToolUseBlock → ToolResult)
+- [X] T043 [P] [US2] 完善 docs/entities/agent.md 加载流程图 | Add agent loading flow diagram with 5-tier priority
+- [X] T044 [P] [US2] 完善 docs/entities/model-profile.md 模型切换流程 | Add model switching flow documentation
+- [X] T045 [P] [US2] 完善 docs/entities/permission.md 权限检查流程 | Add permission check flow diagram with state transitions
+- [X] T046 [P] [US2] 完善 docs/entities/context.md 上下文生成流程 | Add context generation flow documentation
+- [X] T047 [P] [US2] 完善 docs/entities/command.md 命令执行流程 | Add command execution flow documentation
+- [X] T048 [US2] 创建 docs/workflows/message-flow.md 消息流转流程文档 | Create comprehensive message flow workflow document with sequence diagram
+- [X] T049 [US2] 创建 docs/workflows/agent-loading.md Agent 加载流程文档 | Create agent loading workflow document with detailed steps
+- [X] T050 [US2] 创建 docs/workflows/permission-check.md 权限检查流程文档 | Create permission check workflow document with decision tree
+- [X] T051 [US2] 在 docs/bounded-contexts.md 中添加实体关系 Mermaid 图 | Add entity relationship Mermaid diagram to bounded contexts document
+- [X] T052 [US2] 验证所有实体文档包含源文件位置链接 | Verify all entity documents include source file location references
 
 **Checkpoint**: 领域模型文档完整,包含所有实体、关系、流程图和源文件链接
 
@@ -133,37 +133,37 @@
 
 #### 概览层图表 (Overview Layer Diagrams)
 
-- [ ] T053 [P] [US4] [概览层] 在 docs/overview.md 中添加系统架构总览 Mermaid 图 | Create docs/overview.md with system architecture Mermaid diagram showing three-layer architecture
-- [ ] T054 [P] [US4] [概览层] 在 docs/bounded-contexts.md 中添加领域上下文边界 Mermaid 图 | Add bounded context boundary Mermaid diagram showing all layers (User Interaction, Orchestration, Tool Execution, etc.)
-- [ ] T055 [P] [US4] [概览层] 在 docs/domain-models.md 中添加实体关系总览 Mermaid 图 | Add entity relationship overview Mermaid diagram showing all 7 core entities and their relationships
+- [X] T053 [P] [US4] [概览层] 在 docs/overview.md 中添加系统架构总览 Mermaid 图 | Create docs/overview.md with system architecture Mermaid diagram showing three-layer architecture
+- [X] T054 [P] [US4] [概览层] 在 docs/bounded-contexts.md 中添加领域上下文边界 Mermaid 图 | Add bounded context boundary Mermaid diagram showing all layers (User Interaction, Orchestration, Tool Execution, etc.)
+- [X] T055 [P] [US4] [概览层] 在 docs/domain-models.md 中添加实体关系总览 Mermaid 图 | Add entity relationship overview Mermaid diagram showing all 7 core entities and their relationships
 
 #### 模块层图表 (Module Layer Diagrams)
 
-- [ ] T056 [P] [US4] [模块层] 在 docs/entities/tool.md 中添加 Tool 类图 | Add Tool class Mermaid diagram showing Tool interface and key properties
-- [ ] T057 [P] [US4] [模块层] 在 docs/entities/message.md 中添加 Message 类型层次图 | Add Message type hierarchy Mermaid diagram showing UserMessage, AssistantMessage, ProgressMessage
-- [ ] T058 [P] [US4] [模块层] 在 docs/entities/agent.md 中添加 Agent 配置结构图 | Add Agent config structure Mermaid diagram showing AgentConfig properties and 5-tier loading
-- [ ] T059 [P] [US4] [模块层] 在 docs/entities/model-profile.md 中添加模型配置架构图 | Add ModelProfile/ModelManager architecture Mermaid diagram showing model pointers
-- [ ] T060 [P] [US4] [模块层] 在 docs/entities/permission.md 中添加权限系统架构图 | Add Permission system architecture Mermaid diagram showing permission check flow
-- [ ] T061 [P] [US4] [模块层] 在 docs/entities/context.md 中添加上下文管理架构图 | Add Context management architecture Mermaid diagram showing context items and caching
-- [ ] T062 [P] [US4] [模块层] 在 docs/entities/command.md 中添加命令系统架构图 | Add Command system architecture Mermaid diagram showing available commands
+- [x] T056 [P] [US4] [模块层] 在 docs/entities/tool.md 中添加 Tool 类图 | Add Tool class Mermaid diagram showing Tool interface and key properties
+- [x] T057 [P] [US4] [模块层] 在 docs/entities/message.md 中添加 Message 类型层次图 | Add Message type hierarchy Mermaid diagram showing UserMessage, AssistantMessage, ProgressMessage
+- [x] T058 [P] [US4] [模块层] 在 docs/entities/agent.md 中添加 Agent 配置结构图 | Add Agent config structure Mermaid diagram showing AgentConfig properties and 5-tier loading
+- [x] T059 [P] [US4] [模块层] 在 docs/entities/model-profile.md 中添加模型配置架构图 | Add ModelProfile/ModelManager architecture Mermaid diagram showing model pointers
+- [x] T060 [P] [US4] [模块层] 在 docs/entities/permission.md 中添加权限系统架构图 | Add Permission system architecture Mermaid diagram showing permission check flow
+- [x] T061 [P] [US4] [模块层] 在 docs/entities/context.md 中添加上下文管理架构图 | Add Context management architecture Mermaid diagram showing context items and caching
+- [x] T062 [P] [US4] [模块层] 在 docs/entities/command.md 中添加命令系统架构图 | Add Command system architecture Mermaid diagram showing available commands
 
 #### 细节层图表 (Detail Layer Diagrams)
 
-- [ ] T063 [P] [US4] [细节层] 在 docs/workflows/message-flow.md 中添加消息流转序列图 | Add message flow sequence Mermaid diagram showing UserMessage → AssistantMessage → ToolUseBlock → ToolResult
-- [ ] T064 [P] [US4] [细节层] 在 docs/workflows/agent-loading.md 中添加 Agent 加载详细流程图 | Add agent loading detailed flow Mermaid diagram showing 5-tier priority scanning
-- [ ] T065 [P] [US4] [细节层] 在 docs/workflows/permission-check.md 中添加权限检查决策树图 | Add permission check decision tree Mermaid diagram showing all permission check branches
-- [ ] T066 [P] [US4] [细节层] 在 docs/entities/message.md 中添加 Message 状态转换图 | Add Message state transition Mermaid diagram showing message lifecycle
-- [ ] T067 [P] [US4] [细节层] 在 docs/entities/permission.md 中添加权限状态转换图 | Add Permission state transition Mermaid diagram showing unauthorized → requested → authorized/rejected
+- [X] T063 [P] [US4] [细节层] 在 docs/workflows/message-flow.md 中添加消息流转序列图 | Add message flow sequence Mermaid diagram showing UserMessage → AssistantMessage → ToolUseBlock → ToolResult
+- [X] T064 [P] [US4] [细节层] 在 docs/workflows/agent-loading.md 中添加 Agent 加载详细流程图 | Add agent loading detailed flow Mermaid diagram showing 5-tier priority scanning
+- [X] T065 [P] [US4] [细节层] 在 docs/workflows/permission-check.md 中添加权限检查决策树图 | Add permission check decision tree Mermaid diagram showing all permission check branches
+- [X] T066 [P] [US4] [细节层] 在 docs/entities/message.md 中添加 Message 状态转换图 | Add Message state transition Mermaid diagram showing message lifecycle
+- [X] T067 [P] [US4] [细节层] 在 docs/entities/permission.md 中添加权限状态转换图 | Add Permission state transition Mermaid diagram showing unauthorized → requested → authorized/rejected
 
 #### 分形导航与集成
 
-- [ ] T068 [US4] 创建 Mermaid 分形导航文档 | Create Mermaid fractal navigation document in docs/ with links from overview to module to detail layer diagrams
-- [ ] T069 [US4] 在概览层图表中添加到模块层的链接 | Add links from overview layer diagrams to corresponding module layer diagrams
-- [ ] T070 [US4] 在模块层图表中添加到细节层的链接 | Add links from module layer diagrams to corresponding detail layer diagrams
-- [ ] T071 [US4] 在细节层图表中添加到源代码的链接 | Add links from detail layer diagrams to specific source code locations
-- [ ] T072 [US4] 创建 Mermaid 图表降级方案文档 | Create fallback documentation for environments that don't support Mermaid rendering
-- [ ] T073 [US4] 验证所有 Mermaid 图表语法正确性 | Verify all Mermaid diagrams have correct syntax and render properly
-- [ ] T074 [US4] 验证分形结构的完整性 | Verify fractal structure completeness: each overview diagram links to module diagrams, each module diagram links to detail diagrams
+- [X] T068 [US4] 创建 Mermaid 分形导航文档 | Create Mermaid fractal navigation document in docs/ with links from overview to module to detail layer diagrams
+- [X] T069 [US4] 在概览层图表中添加到模块层的链接 | Add links from overview layer diagrams to corresponding module layer diagrams
+- [X] T070 [US4] 在模块层图表中添加到细节层的链接 | Add links from module layer diagrams to corresponding detail layer diagrams
+- [X] T071 [US4] 在细节层图表中添加到源代码的链接 | Add links from detail layer diagrams to specific source code locations
+- [X] T072 [US4] 创建 Mermaid 图表降级方案文档 | Create fallback documentation for environments that don't support Mermaid rendering
+- [X] T073 [US4] 验证所有 Mermaid 图表语法正确性 | Verify all Mermaid diagrams have correct syntax and render properly
+- [X] T074 [US4] 验证分形结构的完整性 | Verify fractal structure completeness: each overview diagram links to module diagrams, each module diagram links to detail diagrams
 
 **Checkpoint**: 文档包含按分形三层结构组织的 Mermaid 图表(概览层、模块层、细节层),每层之间有导航链接
 
@@ -177,14 +177,14 @@
 
 ### Implementation for User Story 3
 
-- [ ] T075 [P] [US3] 完善 docs/overview.md 概览层文档 | Complete overview layer document with high-level architecture introduction
-- [ ] T076 [P] [US3] 在 docs/README.md 中添加导航链接 | Add navigation links to all layers in docs/README.md
-- [ ] T077 [P] [US3] 在所有实体文档中添加层次导航 | Add layer navigation links to all entity documents in docs/entities/
-- [ ] T078 [P] [US3] 在所有流程文档中添加层次导航 | Add layer navigation links to all workflow documents in docs/workflows/
-- [ ] T079 [US3] 创建从概览到模块的交叉引用链接 | Create cross-reference links from overview to module layer documents
-- [ ] T080 [US3] 创建从模块到细节(源代码)的交叉引用链接 | Create cross-reference links from module to detail layer (source code)
-- [ ] T081 [US3] 统一所有文档的格式、术语和导航结构 | Standardize format, terminology, and navigation structure across all documents
-- [ ] T082 [US3] 验证分形结构的一致性(文档和图表) | Verify fractal structure consistency across all documents and Mermaid diagrams
+- [X] T075 [P] [US3] 完善 docs/overview.md 概览层文档 | Complete overview layer document with high-level architecture introduction
+- [X] T076 [P] [US3] 在 docs/README.md 中添加导航链接 | Add navigation links to all layers in docs/README.md
+- [X] T077 [P] [US3] 在所有实体文档中添加层次导航 | Add layer navigation links to all entity documents in docs/entities/
+- [X] T078 [P] [US3] 在所有流程文档中添加层次导航 | Add layer navigation links to all workflow documents in docs/workflows/
+- [X] T079 [US3] 创建从概览到模块的交叉引用链接 | Create cross-reference links from overview to module layer documents
+- [X] T080 [US3] 创建从模块到细节(源代码)的交叉引用链接 | Create cross-reference links from module to detail layer (source code)
+- [X] T081 [US3] 统一所有文档的格式、术语和导航结构 | Standardize format, terminology, and navigation structure across all documents
+- [X] T082 [US3] 验证分形结构的一致性(文档和图表) | Verify fractal structure consistency across all documents and Mermaid diagrams
 
 **Checkpoint**: 文档和图表都采用分形层次化设计,支持从概览到细节的逐层深入
 
@@ -194,13 +194,13 @@
 
 **Purpose**: 完善和跨领域关注点
 
-- [ ] T083 [P] 运行注释覆盖率验证脚本 | Run coverage verification script from .specify/scripts/bash/check-coverage.sh
-- [ ] T084 验证所有文档链接有效性 | Verify all documentation links are valid and not broken
-- [ ] T085 [P] 创建注释和文档更新指南 | Create annotation and documentation update guide for future developers
-- [ ] T086 [P] 添加代码审查检查清单到 CLAUDE.md | Add code review checklist for Chinese annotations to CLAUDE.md
-- [ ] T087 运行 quickstart.md 验证测试 | Follow quickstart.md to validate documentation completeness
-- [ ] T088 格式验证: 确认所有任务遵循检查清单格式 | Format validation: Confirm all tasks follow checklist format (checkbox, ID, labels, file paths)
-- [ ] T089 最终文档完整性检查 | Final documentation completeness check ensuring all entities, relationships, and fractal diagrams are documented
+- [X] T083 [P] 运行注释覆盖率验证脚本 | Run coverage verification script from .specify/scripts/bash/check-coverage.sh
+- [X] T084 验证所有文档链接有效性 | Verify all documentation links are valid and not broken (fixed broken links in command.md, message.md)
+- [X] T085 [P] 创建注释和文档更新指南 | Create annotation and documentation update guide for future developers (docs/update-guide.md)
+- [X] T086 [P] 添加代码审查检查清单到 CLAUDE.md | Add code review checklist for Chinese annotations to CLAUDE.md
+- [X] T087 运行 quickstart.md 验证测试 | Follow quickstart.md to validate documentation completeness (all linked files verified)
+- [X] T088 格式验证: 确认所有任务遵循检查清单格式 | Format validation: Confirm all tasks follow checklist format (checkbox, ID, labels, file paths)
+- [X] T089 最终文档完整性检查 | Final documentation completeness check ensuring all entities, relationships, and fractal diagrams are documented
 
 ---
 

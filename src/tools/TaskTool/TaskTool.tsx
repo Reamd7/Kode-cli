@@ -53,18 +53,44 @@ const inputSchema = z.object({
     ),
 })
 
+/**
+ * 任务工具 - 用于启动和管理子代理任务
+ */
 export const TaskTool = {
+  /**
+   * 获取工具提示词
+   * @param safeMode - 是否启用安全模式
+   * @returns 工具提示词
+   */
   async prompt({ safeMode }) {
     // Ensure agent prompts remain compatible with Claude Code `.claude` agent packs
     return await getPrompt(safeMode)
   },
   name: TOOL_NAME,
+  /**
+   * 获取工具描述
+   * @returns 工具描述文本
+   */
   async description() {
     // Ensure metadata stays compatible with Claude Code `.claude` agent packs
     return "Launch a new task"
   },
   inputSchema,
-  
+
+  /**
+   * 执行任务工具调用
+   * @param description - 任务描述
+   * @param prompt - 任务提示词
+   * @param model_name - 可选的模型名称
+   * @param subagent_type - 子代理类型
+   * @param abortController - 中止控制器
+   * @param safeMode - 是否启用安全模式
+   * @param forkNumber - 分支编号
+   * @param messageLogName - 消息日志名称
+   * @param verbose - 是否启用详细输出
+   * @param readFileTimestamps - 文件读取时间戳
+   * @returns 异步生成器，产生进度或结果
+   */
   async *call(
     { description, prompt, model_name, subagent_type },
     {
@@ -329,12 +355,26 @@ export const TaskTool = {
     }
   },
 
+  /**
+   * 检查工具是否为只读
+   * @returns 是否为只读工具
+   */
   isReadOnly() {
     return true // for now...
   },
+  /**
+   * 检查工具是否支持并发执行
+   * @returns 是否支持并发执行
+   */
   isConcurrencySafe() {
     return true // Task tool supports concurrent execution in official implementation
   },
+  /**
+   * 验证输入参数
+   * @param input - 输入参数
+   * @param context - 上下文对象
+   * @returns 验证结果
+   */
   async validateInput(input, context) {
     if (!input.description || typeof input.description !== 'string') {
       return {
@@ -383,20 +423,47 @@ export const TaskTool = {
 
     return { result: true }
   },
+  /**
+   * 检查工具是否启用
+   * @returns 是否启用
+   */
   async isEnabled() {
     return true
   },
+  /**
+   * 获取面向用户的工具名称
+   * @param input - 输入参数
+   * @returns 工具名称
+   */
   userFacingName(input?: any) {
     // Return agent name with proper prefix
     const agentType = input?.subagent_type || 'general-purpose'
     return `agent-${agentType}`
   },
+  /**
+   * 检查工具是否需要权限
+   * @returns 是否需要权限
+   */
   needsPermissions() {
     return false
   },
+  /**
+   * 渲染助手结果
+   * @param data - 文本块数组
+   * @returns 渲染后的结果字符串
+   */
   renderResultForAssistant(data: TextBlock[]) {
     return data.map(block => block.type === 'text' ? block.text : '').join('\n')
   },
+  /**
+   * 渲染工具使用消息
+   * @param description - 任务描述
+   * @param prompt - 任务提示词
+   * @param model_name - 模型名称
+   * @param subagent_type - 子代理类型
+   * @param verbose - 是否启用详细输出
+   * @returns 渲染后的消息
+   */
   renderToolUseMessage({ description, prompt, model_name, subagent_type }, { verbose }) {
     if (!description || !prompt) return null
 
@@ -429,9 +496,18 @@ export const TaskTool = {
     // Simple display: agent type, model and description
     return `[${agentType}] ${actualModel}: ${description}`
   },
+  /**
+   * 渲染工具使用被拒绝消息
+   * @returns 被拒绝消息组件
+   */
   renderToolUseRejectedMessage() {
     return <FallbackToolUseRejectedMessage />
   },
+  /**
+   * 渲染工具结果消息
+   * @param content - 结果内容
+   * @returns 渲染后的消息组件
+   */
   renderToolResultMessage(content) {
     const theme = getTheme()
 
