@@ -1,3 +1,18 @@
+/**
+ * Binary Feedback Utilities 二元反馈工具函数
+ *
+ * 提供二元反馈相关的工具函数。
+ * 包括反馈配置、消息处理和事件记录。
+ *
+ * 主要功能:
+ * - 获取反馈配置
+ * - 比较消息内容
+ * - 处理用户选择
+ * - 记录反馈事件
+ *
+ * @module components/binary-feedback/utils
+ */
+
 import { TextBlock, ToolUseBlock } from '@anthropic-ai/sdk/resources/index.mjs'
 import { AssistantMessage, BinaryFeedbackResult } from '@query'
 import { MAIN_QUERY_TEMPERATURE } from '@services/claude'

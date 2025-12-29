@@ -1,3 +1,17 @@
+/**
+ * Highlighted Code 代码高亮组件
+ *
+ * 提供语法高亮的代码显示功能。
+ * 支持多种编程语言,回退到Markdown格式。
+ *
+ * 主要功能:
+ * - 语法高亮显示
+ * - 多语言支持
+ * - 错误处理和回退
+ *
+ * @module components/HighlightedCode
+ */
+
 import { highlight, supportsLanguage } from 'cli-highlight'
 import { Text } from 'ink'
 import React, { useMemo } from 'react'

@@ -1,3 +1,18 @@
+/**
+ * Option Map 选项映射类
+ *
+ * 为选项创建双向链表结构。
+ * 支持高效的前后导航和索引查找。
+ *
+ * 主要功能:
+ * - 创建选项的双向链表
+ * - 支持按值查找选项
+ * - 支持按索引查找选项
+ * - 维护前后指针关系
+ *
+ * @module components/CustomSelect/option-map
+ */
+
 import { type Option } from '@inkjs/ui'
 import { optionHeaderKey, type OptionHeader } from './select'
 

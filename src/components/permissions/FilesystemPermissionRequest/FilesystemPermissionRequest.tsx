@@ -1,3 +1,18 @@
+/**
+ * Filesystem Permission Request 文件系统权限请求组件
+ *
+ * 提供文件系统操作的通用权限请求界面。
+ * 支持多种文件系统工具的权限请求。
+ *
+ * 主要功能:
+ * - 识别工具类型
+ * - 显示工具特定的信息
+ * - 提供批准/拒绝选项
+ * - 支持"不再询问"选项
+ *
+ * @module components/permissions/FilesystemPermissionRequest
+ */
+
 import { Box, Text } from 'ink'
 import React, { useMemo } from 'react'
 import { Select } from '@components/CustomSelect/select'

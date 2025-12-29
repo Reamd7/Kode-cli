@@ -1,3 +1,18 @@
+/**
+ * Login 命令模块
+ *
+ * 提供用户登录功能,使用 OAuth 流程认证 Anthropic 账户。
+ * 支持账户切换,登录成功后清除当前对话。
+ *
+ * 主要功能:
+ * - 启动控制台 OAuth 流程
+ * - 验证 Anthropic 账户
+ * - 支持账户切换
+ * - 登录后重置对话状态
+ *
+ * @module commands/login
+ */
+
 import * as React from 'react'
 import type { Command } from '@commands'
 import { ConsoleOAuthFlow } from '@components/ConsoleOAuthFlow'

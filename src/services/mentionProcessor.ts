@@ -1,4 +1,20 @@
 /**
+ * Mention Processor 提及处理器服务模块
+ *
+ * 处理@agent和@file提及,通过系统提醒基础设施集成。
+ * 识别并解析提及内容,支持自然的事件驱动架构。
+ *
+ * 主要功能:
+ * - 解析@agent提及
+ * - 解析@file提及
+ * - 检查提及有效性
+ * - 发送提醒事件
+ * - 集成现有事件架构
+ *
+ * @module services/mentionProcessor
+ */
+
+/**
  * Mention Processor Service
  * Handles @agent and @file mentions through the system reminder infrastructure
  * Designed to integrate naturally with the existing event-driven architecture

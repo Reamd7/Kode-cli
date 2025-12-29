@@ -1,3 +1,18 @@
+/**
+ * Binary Feedback 二元反馈组件
+ *
+ * 提供两个助手响应之间的比较反馈功能。
+ * 允许用户选择更喜欢的响应或选择"无偏好"。
+ *
+ * 主要功能:
+ * - 显示两个响应选项
+ * - 收集用户偏好反馈
+ * - 记录反馈事件
+ * - 支持详细/简洁模式
+ *
+ * @module components/binary-feedback/BinaryFeedback
+ */
+
 import { default as React, useCallback } from 'react'
 import { useNotifyAfterTimeout } from '@hooks/useNotifyAfterTimeout'
 import { AssistantMessage, BinaryFeedbackResult } from '@query'

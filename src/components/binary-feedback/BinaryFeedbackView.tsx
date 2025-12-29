@@ -1,3 +1,18 @@
+/**
+ * Binary Feedback View 二元反馈视图组件
+ *
+ * 提供二元反馈的用户界面。
+ * 显示选项选择器和帮助链接。
+ *
+ * 主要功能:
+ * - 显示选择器界面
+ * - 提供帮助链接
+ * - 处理用户选择
+ * - 支持退出操作
+ *
+ * @module components/binary-feedback/BinaryFeedbackView
+ */
+
 import { Option, SelectProps } from '@inkjs/ui'
 import chalk from 'chalk'
 import { Box, Text, useInput } from 'ink'

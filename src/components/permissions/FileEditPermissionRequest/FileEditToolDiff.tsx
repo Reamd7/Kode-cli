@@ -1,3 +1,18 @@
+/**
+ * File Edit Tool Diff 文件编辑工具差异组件
+ *
+ * 显示文件编辑的差异视图。
+ * 比较旧内容和新内容的差异。
+ *
+ * 主要功能:
+ * - 读取文件内容
+ * - 生成差异补丁
+ * - 显示结构化差异
+ * - 支持详细/简洁模式
+ *
+ * @module components/permissions/FileEditPermissionRequest/FileEditToolDiff
+ */
+
 import * as React from 'react'
 import { existsSync, readFileSync } from 'fs'
 import { useMemo } from 'react'

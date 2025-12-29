@@ -1,3 +1,19 @@
+/**
+ * Logo 组件
+ *
+ * 显示应用欢迎信息和状态概览。
+ * 包含品牌标志、模型状态、MCP 连接状态和更新通知。
+ *
+ * 主要功能:
+ * - 显示 ASCII 品牌标志
+ * - 显示当前模型配置
+ * - 显示 MCP 服务器连接状态
+ * - 提供更新通知和更新命令
+ * - 显示工作目录和版本信息
+ *
+ * @module components/Logo
+ */
+
 import { Box, Text, Newline } from 'ink'
 import * as React from 'react'
 import { getTheme } from '@utils/theme'
@@ -18,7 +34,6 @@ const DEFAULT_UPDATE_COMMANDS = [
   'npm install -g @shareai-lab/kode@latest',
 ] as const
 
-/** Logo组件 - 显示应用欢迎信息和状态 */
 export function Logo({
   mcpClients,
   isDefaultModel = false,

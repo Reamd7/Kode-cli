@@ -1,4 +1,13 @@
+/**
+ * 模型能力类型定义
+ *
+ * 定义统一的模型 API 支持和参数映射的类型。
+ *
+ * @module types/modelCapabilities
+ */
+
 // Model capability type definitions for unified API support
+/** 模型能力接口 */
 export interface ModelCapabilities {
   // API architecture type
   apiArchitecture: {

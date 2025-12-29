@@ -1,3 +1,18 @@
+/**
+ * VCR (Video Cassette Recorder) 服务模块
+ *
+ * 提供API调用的录制和回放功能。
+ * 用于测试和调试,拦截真实API调用并返回缓存响应。
+ *
+ * 主要功能:
+ * - 录制API请求和响应
+ * - 缓存录制数据到fixtures目录
+ * - 回放录制数据
+ * - 仅在测试环境启用
+ *
+ * @module services/vcr
+ */
+
 import { createHash, type UUID } from 'crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { dirname } from 'path'

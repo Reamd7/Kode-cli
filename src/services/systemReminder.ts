@@ -1,3 +1,19 @@
+/**
+ * System Reminder 系统提醒服务模块
+ *
+ * 提供智能的系统提醒功能。
+ * 基于用户活动和使用模式发送上下文相关的提醒。
+ *
+ * 主要功能:
+ * - Todo任务空状态提醒
+ * - 安全性提醒
+ * - 性能提醒
+ * - 上下文缺失提醒
+ * - 会话级别提醒管理
+ *
+ * @module services/systemReminder
+ */
+
 import { getTodos, TodoItem } from '@utils/todoStorage'
 
 export interface ReminderMessage {

@@ -1,3 +1,18 @@
+/**
+ * Permission Request 权限请求组件
+ *
+ * 根据工具类型显示相应的权限请求界面。
+ * 支持文件编辑、文件写入、Bash命令等不同权限请求。
+ *
+ * 主要功能:
+ * - 识别工具类型
+ * - 分发到专门的权限请求组件
+ * - 处理用户授权决定
+ * - 保存权限设置
+ *
+ * @module components/permissions/PermissionRequest
+ */
+
 import { useInput } from 'ink'
 import * as React from 'react'
 import { Tool } from '@tool'

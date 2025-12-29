@@ -1,3 +1,19 @@
+/**
+ * Agents 命令模块
+ *
+ * 提供代理(Agent)管理功能,包括列出、创建、编辑和删除代理配置。
+ * 支持与 Claude Code 兼容的 5 层代理加载优先级系统,并提供交互式终端界面。
+ *
+ * 主要功能:
+ * - 列出所有可用的代理配置
+ * - 创建新的代理配置文件
+ * - 编辑现有代理的工具权限和系统提示
+ * - 删除代理配置文件
+ * - 支持用户级和项目级代理目录
+ *
+ * @module commands/agents
+ */
+
 import React, { useState, useEffect, useMemo, useCallback, useReducer, Fragment } from 'react'
 import { Box, Text, useInput } from 'ink'
 import InkTextInput from 'ink-text-input'

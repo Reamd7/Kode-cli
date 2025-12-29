@@ -1,3 +1,19 @@
+/**
+ * Init 命令模块
+ *
+ * 提供项目初始化功能,分析代码库并创建项目配置文件。
+ * 自动检测构建命令、代码风格指南和测试运行方式。
+ *
+ * 主要功能:
+ * - 分析代码库结构
+ * - 生成项目配置文件(.kode.json)
+ * - 检测构建、lint、测试命令
+ * - 提取代码风格指南
+ * - 标记项目入门完成
+ *
+ * @module commands/init
+ */
+
 import type { Command } from '@commands'
 import { markProjectOnboardingComplete } from '@components/ProjectOnboarding'
 import { PROJECT_FILE } from '@constants/product'

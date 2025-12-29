@@ -1,3 +1,18 @@
+/**
+ * useTerminalSize 终端大小Hook
+ *
+ * 提供终端窗口大小的功能。
+ * 监听终端大小变化并通知所有订阅者。
+ *
+ * 主要功能:
+ * - 获取终端列数和行数
+ * - 监听大小变化
+ * - 通知所有订阅组件
+ * - 全局状态管理
+ *
+ * @module hooks/useTerminalSize
+ */
+
 import { useEffect, useState } from 'react'
 
 // Global state to share across all hook instances

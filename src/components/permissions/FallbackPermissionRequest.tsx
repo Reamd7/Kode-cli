@@ -1,3 +1,18 @@
+/**
+ * Fallback Permission Request 回退权限请求组件
+ *
+ * 提供通用的权限请求界面。
+ * 用于没有专门权限请求组件的工具。
+ *
+ * 主要功能:
+ * - 显示工具使用详情
+ * - 提供批准/拒绝选项
+ * - 支持"不再询问"选项
+ * - 记录权限请求日志
+ *
+ * @module components/permissions/FallbackPermissionRequest
+ */
+
 import { Box, Text } from 'ink'
 import React, { useMemo } from 'react'
 import { Select } from '@components/CustomSelect/select'

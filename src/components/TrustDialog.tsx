@@ -1,3 +1,19 @@
+/**
+ * Trust Dialog 信任对话框组件
+ *
+ * 提供信任配置界面,让用户决定是否信任当前项目。
+ * 允许用户设置项目为受信任以启用特定功能。
+ *
+ * 主要功能:
+ * - 询问是否信任当前项目
+ * - 显示当前工作目录
+ * - 提供信任选项
+ * - 保存信任配置
+ * - 提供文档链接
+ *
+ * @module components/TrustDialog
+ */
+
 import React from 'react'
 import { Box, Text, useInput } from 'ink'
 import { getTheme } from '@utils/theme'

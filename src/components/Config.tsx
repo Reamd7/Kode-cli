@@ -1,3 +1,19 @@
+/**
+ * Config 配置组件
+ *
+ * 提供全局配置设置界面。
+ * 支持修改主题、模型配置、自动完成等设置项。
+ *
+ * 主要功能:
+ * - 显示当前配置值
+ * - 支持布尔值切换(如自动完成)
+ * - 支持枚举值选择(如主题)
+ * - 支持字符串和数值输入
+ * - 实时保存配置更改
+ *
+ * @module components/Config
+ */
+
 import { Box, Text, useInput } from 'ink'
 import * as React from 'react'
 import { useState } from 'react'

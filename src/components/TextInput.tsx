@@ -1,3 +1,19 @@
+/**
+ * Text Input 文本输入组件
+ *
+ * 提供多行文本输入功能,支持语法高亮和历史记录导航。
+ * 集成代码编辑器功能,支持自动缩进和智能补全。
+ *
+ * 主要功能:
+ * - 多行文本输入
+ * - 语法高亮显示
+ * - 上下箭头历史导航
+ * - 自动缩进和智能补全
+ * - 支持 Markdown 语法
+ *
+ * @module components/TextInput
+ */
+
 import React from 'react'
 import { Text, useInput } from 'ink'
 import chalk from 'chalk'

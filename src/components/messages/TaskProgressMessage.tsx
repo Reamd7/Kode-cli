@@ -1,3 +1,17 @@
+/**
+ * Task Progress Message 任务进度消息组件
+ *
+ * 显示任务执行的进度信息。
+ * 包括代理类型、状态和工具使用计数。
+ *
+ * 主要功能:
+ * - 显示代理类型
+ * - 显示当前状态
+ * - 显示工具使用数量
+ *
+ * @module components/messages/TaskProgressMessage
+ */
+
 import React from 'react'
 import { Box, Text } from 'ink'
 import { getTheme } from '@utils/theme'

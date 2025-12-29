@@ -1,3 +1,18 @@
+/**
+ * Clear 命令模块
+ *
+ * 提供清除对话历史和重置状态的功能。
+ * 清空消息缓存、上下文缓存和工作目录,释放上下文窗口空间。
+ *
+ * 主要功能:
+ * - 清空所有对话消息
+ * - 清除上下文和代码风格缓存
+ * - 重置工作目录到原始路径
+ * - 重置系统提醒和文件新鲜度会话
+ *
+ * @module commands/clear
+ */
+
 import { Command } from '@commands'
 import { getMessagesSetter } from '@messages'
 import { getContext } from '@context'

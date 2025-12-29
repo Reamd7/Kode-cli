@@ -1,3 +1,18 @@
+/**
+ * PR Comments 命令模块
+ *
+ * 提供 GitHub Pull Request 评论获取功能。
+ * 使用 GitHub CLI 获取 PR 的评论和审查评论,包括代码行上下文。
+ *
+ * 主要功能:
+ * - 获取 PR 级别评论
+ * - 获取代码审查评论
+ * - 显示评论的代码上下文
+ * - 保留评论线程的嵌套结构
+ *
+ * @module commands/pr_comments
+ */
+
 import { Command } from '@commands'
 
 export default {

@@ -1,3 +1,18 @@
+/**
+ * Spinner 加载动画组件
+ *
+ * 提供旋转加载动画效果,用于指示异步操作进行中。
+ * 显示动态字符和随机激励消息,提升用户体验。
+ *
+ * 主要功能:
+ * - 显示旋转加载动画
+ * - 显示随机的激励消息
+ * - 支持不同平台的字符集
+ * - 响应式动画效果
+ *
+ * @module components/Spinner
+ */
+
 import { Box, Text } from 'ink'
 import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'

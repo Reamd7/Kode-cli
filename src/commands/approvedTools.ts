@@ -1,3 +1,17 @@
+/**
+ * Approved Tools 命令模块
+ *
+ * 管理项目级别批准的工具列表,控制哪些工具可以被代理使用。
+ * 提供列出、添加和移除批准工具的功能。
+ *
+ * 主要功能:
+ * - list: 列出当前项目批准的所有工具
+ * - add: 将工具添加到批准列表
+ * - remove: 从批准列表中移除工具
+ *
+ * @module commands/approvedTools
+ */
+
 import {
   ProjectConfig,
   getCurrentProjectConfig as getCurrentProjectConfigDefault,

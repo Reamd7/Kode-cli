@@ -1,3 +1,18 @@
+/**
+ * Task Tool Message 任务工具消息组件
+ *
+ * 显示任务工具(代理执行)的消息。
+ * 加载并显示代理配置信息。
+ *
+ * 主要功能:
+ * - 加载代理配置
+ * - 缓存代理信息
+ * - 显示代理名称和描述
+ * - 支持粗体显示
+ *
+ * @module components/messages/TaskToolMessage
+ */
+
 import React, { useEffect, useState, useMemo } from 'react'
 import { Text } from 'ink'
 import { getAgentByType } from '@utils/agentLoader'

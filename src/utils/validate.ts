@@ -1,3 +1,12 @@
+/**
+ * 表单验证工具模块
+ *
+ * 提供表单字段验证功能,包括邮箱、地址、电话号码等字段的验证规则。
+ *
+ * @module utils/validate
+ */
+
+/** 表单数据类型 */
 export type FormData = {
   name: string
   email: string
@@ -10,10 +19,18 @@ export type FormData = {
   usLocation: boolean
 }
 
+/** 验证错误类型 */
 export type ValidationError = {
   message: string
 }
 
+/**
+ * 验证表单字段
+ *
+ * @param field - 要验证的字段名
+ * @param value - 字段值
+ * @returns 验证错误,验证通过返回 null
+ */
 export function validateField(
   field: keyof FormData,
   value: string,

@@ -1,3 +1,18 @@
+/**
+ * Onboarding 命令模块
+ *
+ * 提供用户入门流程,引导用户完成初始配置。
+ * 包括模型选择、主题设置等初始配置选项。
+ *
+ * 主要功能:
+ * - 启动入门流程界面
+ * - 设置默认主题为深色模式
+ * - 引导用户完成首次配置
+ * - 完成后清除对话状态
+ *
+ * @module commands/onboarding
+ */
+
 import * as React from 'react'
 import type { Command } from '@commands'
 import { Onboarding } from '@components/Onboarding'

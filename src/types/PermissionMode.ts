@@ -1,3 +1,12 @@
+/**
+ * Permission Mode 权限模式类型定义
+ *
+ * 定义系统的权限模式和上下文类型。
+ * 用于控制工具使用的权限级别。
+ *
+ * @module types/PermissionMode
+ */
+
 // Permission mode types retained for compatibility with earlier agent implementations
 export type PermissionMode =
   | 'default'

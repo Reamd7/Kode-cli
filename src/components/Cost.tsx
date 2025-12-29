@@ -1,3 +1,17 @@
+/**
+ * Cost 成本显示组件
+ *
+ * 显示API请求的成本和持续时间。
+ * 仅在调试模式下显示。
+ *
+ * 主要功能:
+ * - 显示美元成本
+ * - 显示持续时间
+ * - 调试模式控制
+ *
+ * @module components/Cost
+ */
+
 import * as React from 'react'
 import { Box, Text } from 'ink'
 

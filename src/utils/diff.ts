@@ -1,3 +1,17 @@
+/**
+ * Diff 差异工具函数模块
+ *
+ * 提供文件差异计算和补丁生成功能。
+ * 支持结构化补丁和文本差异显示。
+ *
+ * 主要功能:
+ * - 生成diff补丁
+ * - 计算文件哈希
+ * - 处理特殊字符替换
+ *
+ * @module utils/diff
+ */
+
 import { type Hunk, structuredPatch } from 'diff'
 
 const CONTEXT_LINES = 3

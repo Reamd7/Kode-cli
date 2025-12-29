@@ -1,3 +1,18 @@
+/**
+ * MCP Server Multiselect Dialog MCP服务器多选对话框组件
+ *
+ * 提供MCP服务器多选界面。
+ * 允许用户同时选择多个MCP服务器进行批准。
+ *
+ * 主要功能:
+ * - 显示可用的MCP服务器列表
+ * - 支持多选操作
+ * - 显示服务器配置复制信息
+ * - 保存选中的服务器配置
+ *
+ * @module components/MCPServerMultiselectDialog
+ */
+
 import React from 'react'
 import { Box, Text, useInput } from 'ink'
 import { getTheme } from '@utils/theme'

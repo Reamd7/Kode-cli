@@ -1,3 +1,18 @@
+/**
+ * Bash Permission Request Bash权限请求组件
+ *
+ * 提供Bash命令执行权限请求界面。
+ * 显示要执行的命令并请求用户批准。
+ *
+ * 主要功能:
+ * - 显示Bash命令
+ * - 提供批准/拒绝选项
+ * - 支持"不再询问"选项
+ * - 记录权限请求日志
+ *
+ * @module components/permissions/BashPermissionRequest
+ */
+
 import { Box, Text } from 'ink'
 import React, { useMemo } from 'react'
 import { UnaryEvent } from '@hooks/usePermissionRequestLogging'

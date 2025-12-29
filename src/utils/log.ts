@@ -1,3 +1,11 @@
+/**
+ * 日志记录模块
+ *
+ * 提供错误日志、消息日志的持久化存储和管理功能,支持日志文件的创建、读取、追加和覆盖。
+ *
+ * @module utils/log
+ */
+
 import {
   existsSync,
   mkdirSync,
@@ -13,11 +21,20 @@ import type { LogOption, SerializedMessage } from '@kode-types/logs'
 import { MACRO } from '@constants/macros'
 import { PRODUCT_COMMAND } from '@constants/product'
 
+/** 内存中的错误日志 */
 const IN_MEMORY_ERROR_LOG: Array<{ error: string; timestamp: string }> = []
+/** 内存中最大错误日志数量 */
 const MAX_IN_MEMORY_ERRORS = 100 // Limit to prevent memory issues
 
+/** 权限错误代码集合 */
 const PERMISSION_ERROR_CODES = new Set(['EACCES', 'EPERM', 'EROFS'])
 
+/**
+ * 检查错误是否为权限错误
+ *
+ * @param error - 要检查的错误对象
+ * @returns 是否为权限错误
+ */
 function isPermissionError(error: unknown): error is NodeJS.ErrnoException {
   return (
     typeof error === 'object' &&
@@ -27,6 +44,12 @@ function isPermissionError(error: unknown): error is NodeJS.ErrnoException {
   )
 }
 
+/**
+ * 安全创建目录
+ *
+ * @param dir - 要创建的目录路径
+ * @returns 是否创建成功
+ */
 function safeMkdir(dir: string): boolean {
   if (existsSync(dir)) return true
   try {
@@ -40,6 +63,14 @@ function safeMkdir(dir: string): boolean {
   }
 }
 
+/**
+ * 安全写入文件
+ *
+ * @param path - 文件路径
+ * @param data - 要写入的数据
+ * @param encoding - 文件编码
+ * @returns 是否写入成功
+ */
 function safeWriteFile(path: string, data: string, encoding: BufferEncoding = 'utf8'): boolean {
   try {
     writeFileSync(path, data, encoding)
@@ -52,14 +83,22 @@ function safeWriteFile(path: string, data: string, encoding: BufferEncoding = 'u
   }
 }
 
+/** 当前会话的唯一标识符 */
 export const SESSION_ID = randomUUID()
 
 const paths = envPaths(PRODUCT_COMMAND)
 
+/**
+ * 获取项目目录名称
+ *
+ * @param cwd - 当前工作目录
+ * @returns 规范化后的项目目录名
+ */
 function getProjectDir(cwd: string): string {
   return cwd.replace(/[^a-zA-Z0-9]/g, '-')
 }
 
+/** 缓存路径配置 */
 export const CACHE_PATHS = {
   errors: () => join(paths.cache, getProjectDir(process.cwd()), 'errors'),
   messages: () => join(paths.cache, getProjectDir(process.cwd()), 'messages'),
@@ -67,6 +106,12 @@ export const CACHE_PATHS = {
     join(paths.cache, getProjectDir(process.cwd()), `mcp-logs-${serverName}`),
 }
 
+/**
+ * 将日期转换为文件名格式
+ *
+ * @param date - 日期对象
+ * @returns 文件名格式的字符串
+ */
 export function dateToFilename(date: Date): string {
   return date.toISOString().replace(/[:.]/g, '-')
 }

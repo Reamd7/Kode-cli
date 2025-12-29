@@ -1,3 +1,18 @@
+/**
+ * File Freshness 文件新鲜度服务模块
+ *
+ * 跟踪文件访问和修改时间戳。
+ * 检测文件编辑冲突和会话文件状态。
+ *
+ * 主要功能:
+ * - 记录文件读取时间戳
+ * - 检测编辑冲突
+ * - 追踪会话文件
+ * - 监控Todo文件编辑
+ *
+ * @module services/fileFreshness
+ */
+
 import { statSync, existsSync, watchFile, unwatchFile } from 'fs'
 import {
   emitReminderEvent,

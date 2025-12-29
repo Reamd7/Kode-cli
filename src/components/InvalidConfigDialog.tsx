@@ -1,3 +1,18 @@
+/**
+ * Invalid Config Dialog 无效配置对话框组件
+ *
+ * 提供配置文件错误处理界面。
+ * 当配置文件解析失败时显示错误信息并提供修复选项。
+ *
+ * 主要功能:
+ * - 显示配置错误详情
+ * - 提供编辑配置选项
+ * - 提供重置配置选项
+ * - 支持退出或继续操作
+ *
+ * @module components/InvalidConfigDialog
+ */
+
 import React from 'react'
 import { Box, Newline, Text, useInput } from 'ink'
 import { getTheme } from '@utils/theme'

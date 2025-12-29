@@ -1,3 +1,19 @@
+/**
+ * FileWriteTool 文件写入工具
+ *
+ * 提供创建和写入文件的功能。
+ * 支持新建文件、更新现有文件、创建目录。
+ *
+ * 主要功能:
+ * - 创建新文件
+ * - 写入文件内容
+ * - 创建目录
+ * - 文件编码处理
+ * - 权限检查
+ *
+ * @module tools/FileWriteTool
+ */
+
 import { Hunk } from 'diff'
 import { existsSync, mkdirSync, readFileSync, statSync } from 'fs'
 import { Box, Text } from 'ink'

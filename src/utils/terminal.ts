@@ -1,7 +1,20 @@
+/**
+ * 终端控制工具模块
+ *
+ * 提供终端标题设置和清屏功能,支持智能标题更新。
+ *
+ * @module utils/terminal
+ */
+
 import { safeParseJSON } from './json'
 import { logError } from './log'
 import { queryQuick } from '@services/claude'
 
+/**
+ * 设置终端标题
+ *
+ * @param title - 要设置的标题
+ */
 export function setTerminalTitle(title: string): void {
   if (process.platform === 'win32') {
     process.title = title ? `✳ ${title}` : title
@@ -10,6 +23,13 @@ export function setTerminalTitle(title: string): void {
   }
 }
 
+/**
+ * 根据消息内容智能更新终端标题
+ *
+ * 分析消息是否表示新的对话主题,如果是则提取并设置标题。
+ *
+ * @param message - 用户消息
+ */
 export async function updateTerminalTitle(message: string): Promise<void> {
   try {
     const result = await queryQuick({
@@ -41,6 +61,11 @@ export async function updateTerminalTitle(message: string): Promise<void> {
   }
 }
 
+/**
+ * 清空终端屏幕
+ *
+ * @returns Promise,屏幕清空后 resolve
+ */
 export function clearTerminal(): Promise<void> {
   return new Promise(resolve => {
     process.stdout.write('\x1b[2J\x1b[3J\x1b[H', () => {

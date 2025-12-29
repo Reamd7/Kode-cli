@@ -1,3 +1,18 @@
+/**
+ * Tool Use Loader 工具使用加载器组件
+ *
+ * 提供工具执行时的加载动画。
+ * 显示工具使用的当前状态(正常、错误、未解决)。
+ *
+ * 主要功能:
+ * - 显示加载动画
+ * - 根据状态改变颜色
+ * - 支持闪烁动画
+ * - 响应式状态更新
+ *
+ * @module components/ToolUseLoader
+ */
+
 import { Box, Text } from 'ink'
 import React from 'react'
 import { useInterval } from '@hooks/useInterval'

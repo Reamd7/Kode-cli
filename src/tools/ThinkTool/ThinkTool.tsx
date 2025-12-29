@@ -1,3 +1,18 @@
+/**
+ * ThinkTool 思考工具
+ *
+ * 提供记录AI思考过程的功能。
+ * 用于记录内部推理步骤,不输出给用户。
+ *
+ * 主要功能:
+ * - 记录思考内容
+ * - 内部推理追踪
+ * - 支持Bedrock和Vertex
+ * - 集成消息响应组件
+ *
+ * @module tools/ThinkTool
+ */
+
 import { z } from 'zod'
 import React from 'react'
 import { Text } from 'ink'

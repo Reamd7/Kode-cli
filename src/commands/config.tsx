@@ -1,3 +1,12 @@
+/**
+ * Config 命令模块
+ *
+ * 提供配置面板访问功能。
+ * 打开全局配置设置界面。
+ *
+ * @module commands/config
+ */
+
 import { Command } from '@commands'
 import { Config } from '@components/Config'
 import * as React from 'react'

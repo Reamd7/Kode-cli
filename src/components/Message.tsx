@@ -1,3 +1,19 @@
+/**
+ * Message 消息组件
+ *
+ * 统一的消息渲染组件,根据消息类型分发到相应的子组件。
+ * 处理用户消息、助手消息、工具使用和工具结果消息。
+ *
+ * 主要功能:
+ * - 根据消息类型渲染对应组件
+ * - 处理文本、图片、文档等不同内容块
+ * - 处理工具使用和工具结果
+ * - 处理思考块
+ * - 错误处理和日志记录
+ *
+ * @module components/Message
+ */
+
 import { Box } from 'ink'
 import * as React from 'react'
 import type { AssistantMessage, Message, UserMessage } from '@query'

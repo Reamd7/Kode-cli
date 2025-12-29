@@ -1,3 +1,18 @@
+/**
+ * useApiKeyVerification API密钥验证Hook
+ *
+ * 提供API密钥验证功能。
+ * 检查密钥有效性并管理验证状态。
+ *
+ * 主要功能:
+ * - 验证API密钥
+ * - 管理验证状态
+ * - 支持重新验证
+ * - 错误处理
+ *
+ * @module hooks/useApiKeyVerification
+ */
+
 import { useCallback, useState } from 'react'
 import { verifyApiKey } from '@services/claude'
 

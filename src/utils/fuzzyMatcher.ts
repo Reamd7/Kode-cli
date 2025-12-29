@@ -1,34 +1,56 @@
 /**
+ * 模糊匹配算法模块
+ *
+ * 受输入法启发(搜狗/百度拼音)的多算法加权评分系统,专为命令行补全场景设计。
+ * 支持前缀匹配、子串匹配、缩写匹配、编辑距离和命令流行度加权。
+ *
+ * @module utils/fuzzyMatcher
+ */
+
+/**
  * Input Method Inspired Fuzzy Matching Algorithm
- * 
+ *
  * Multi-algorithm weighted scoring system inspired by:
  * - Sogou/Baidu Pinyin input method algorithms
  * - Double-pinyin abbreviation matching
  * - Terminal completion best practices (fzf, zsh, fish)
- * 
+ *
  * Designed specifically for command/terminal completion scenarios
  * where users type abbreviations like "nde" expecting "node"
  */
 
+/** 匹配结果接口 */
 export interface MatchResult {
   score: number
+  /** 贡献最大评分的算法名称 */
   algorithm: string  // Which algorithm contributed most to the score
+  /** 匹配置信度 (0-1) */
   confidence: number // 0-1 confidence level
 }
 
+/** 模糊匹配配置接口 */
 export interface FuzzyMatcherConfig {
   // Algorithm weights (must sum to 1.0)
+  /** 各算法权重配置 */
   weights: {
+    /** 前缀匹配权重 */
     prefix: number      // Direct prefix matching ("nod" → "node")
-    substring: number   // Substring matching ("ode" → "node") 
+    /** 子串匹配权重 */
+    substring: number   // Substring matching ("ode" → "node")
+    /** 缩写匹配权重 */
     abbreviation: number // Key chars matching ("nde" → "node")
+    /** 编辑距离权重 */
     editDistance: number // Typo tolerance ("noda" → "node")
+    /** 命令流行度权重 */
     popularity: number  // Common command boost
   }
-  
+
   // Scoring parameters
+  /** 最低评分阈值 */
   minScore: number           // Minimum score threshold
+  /** 最大编辑距离 */
   maxEditDistance: number    // Maximum edits allowed
+  /** 热门命令列表 */
   popularCommands: string[]  // Commands to boost
 }
 

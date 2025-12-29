@@ -1,3 +1,19 @@
+/**
+ * useUnifiedCompletion 统一自动完成Hook
+ *
+ * 提供统一的自动完成功能。
+ * 支持命令、代理、文件和ask类型的建议。
+ *
+ * 主要功能:
+ * - 命令自动完成
+ * - 代理自动完成
+ * - 文件路径自动完成
+ * - Ask功能自动完成
+ * - 智能匹配和评分
+ *
+ * @module hooks/useUnifiedCompletion
+ */
+
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { useInput } from 'ink'
 import { existsSync, statSync, readdirSync } from 'fs'

@@ -1,3 +1,18 @@
+/**
+ * Select 选择器组件
+ *
+ * 提供交互式下拉选择功能。
+ * 支持单选、分组选项和自定义主题。
+ *
+ * 主要功能:
+ * - 键盘导航(上下箭头)
+ * - 支持选项分组
+ * - 自定义主题样式
+ * - 搜索和过滤
+ *
+ * @module components/CustomSelect/select
+ */
+
 import { Box, Text } from 'ink'
 import React, { type ReactNode } from 'react'
 import { SelectOption } from './select-option'

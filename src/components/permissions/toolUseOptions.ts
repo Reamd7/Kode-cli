@@ -1,3 +1,18 @@
+/**
+ * Tool Use Options 工具使用选项工具函数
+ *
+ * 生成工具使用确认对话框的选项。
+ * 提供批准、拒绝和"不再询问"等选项。
+ *
+ * 主要功能:
+ * - 生成确认对话框选项
+ * - 处理"不再询问"选项
+ * - 检测不安全复合命令
+ * - 支持命令前缀选项
+ *
+ * @module components/permissions/toolUseOptions
+ */
+
 import { type Option } from '@inkjs/ui'
 import chalk from 'chalk'
 import {

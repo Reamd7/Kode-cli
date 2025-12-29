@@ -1,3 +1,19 @@
+/**
+ * TodoWriteTool 待办事项工具
+ *
+ * 提供管理任务列表的功能。
+ * 创建、更新和追踪待办事项。
+ *
+ * 主要功能:
+ * - 添加任务
+ * - 更新任务状态
+ * - 设置优先级
+ * - 任务追踪
+ * - 文件监控
+ *
+ * @module tools/TodoWriteTool
+ */
+
 import { Box, Text } from 'ink'
 import * as React from 'react'
 import { z } from 'zod'

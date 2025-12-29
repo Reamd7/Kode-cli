@@ -1,3 +1,18 @@
+/**
+ * Project Onboarding 项目入门组件
+ *
+ * 提供项目级别的入门流程,检测并配置项目环境。
+ * 检查项目配置文件、终端设置和版本更新。
+ *
+ * 主要功能:
+ * - 检查项目配置文件是否存在
+ * - 引导安装终端键绑定
+ * - 显示版本更新说明
+ * - 标记项目入门完成
+ *
+ * @module components/ProjectOnboarding
+ */
+
 import * as React from 'react'
 import { OrderedList } from '@inkjs/ui'
 import { Box, Text } from 'ink'

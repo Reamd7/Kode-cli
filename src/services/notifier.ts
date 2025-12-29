@@ -1,3 +1,18 @@
+/**
+ * Notifier 通知服务模块
+ *
+ * 提供跨平台的通知发送功能。
+ * 支持 iTerm2、终端铃声等通知方式。
+ *
+ * 主要功能:
+ * - 发送iTerm2通知
+ * - 发送终端铃声
+ * - 支持通知频道配置
+ * - 错误处理
+ *
+ * @module services/notifier
+ */
+
 import { getGlobalConfig } from '@utils/config'
 
 export type NotificationOptions = {

@@ -1,3 +1,18 @@
+/**
+ * useCancelRequest 取消请求Hook
+ *
+ * 提供Esc键取消请求的功能。
+ * 中止当前正在进行的API请求。
+ *
+ * 主要功能:
+ * - 监听Esc按键
+ * - 取消工具使用确认
+ * - 取消二元反馈
+ * - 触发取消回调
+ *
+ * @module hooks/useCancelRequest
+ */
+
 import { useInput } from 'ink'
 import { ToolUseConfirm } from '@components/permissions/PermissionRequest'
 import { BinaryFeedbackContext } from '@screens/REPL'

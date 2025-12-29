@@ -1,3 +1,17 @@
+/**
+ * Model Config 模型配置组件
+ *
+ * 提供模型配置设置界面。
+ * 允许用户配置主模型、任务模型等指针。
+ *
+ * 主要功能:
+ * - 显示模型指针配置
+ * - 支持添加新模型
+ * - 保存配置更改
+ *
+ * @module components/ModelConfig
+ */
+
 import { Box, Text, useInput } from 'ink'
 import * as React from 'react'
 import { useState, useCallback, useEffect, useRef } from 'react'

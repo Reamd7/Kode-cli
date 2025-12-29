@@ -1,3 +1,12 @@
+/**
+ * User Koding Input Message 用户Koding输入消息组件
+ *
+ * 显示用户的Koding代码输入。
+ * 提取并显示koding-input标签内容。
+ *
+ * @module components/messages/UserKodingInputMessage
+ */
+
 import { Box, Text } from 'ink'
 import * as React from 'react'
 import { extractTag } from '@utils/messages'

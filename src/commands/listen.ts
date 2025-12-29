@@ -1,3 +1,17 @@
+/**
+ * Listen 命令模块
+ *
+ * 提供语音识别功能(仅 macOS),将语音转换为文本输入。
+ * 使用系统自带的听写功能,支持免手动输入。
+ *
+ * 主要功能:
+ * - 通过 AppleScript 激活系统听写
+ * - 自动将语音转换为文本
+ * - 仅在 macOS 的 iTerm 或 Terminal 中可用
+ *
+ * @module commands/listen
+ */
+
 import { Command } from '@commands'
 import { logError } from '@utils/log'
 import { execFileNoThrow } from '@utils/execFileNoThrow'

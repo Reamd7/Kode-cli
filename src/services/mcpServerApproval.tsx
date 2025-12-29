@@ -1,3 +1,19 @@
+/**
+ * MCP Server Approval MCP服务器批准处理模块
+ *
+ * 处理MCP服务器的批准流程。
+ * 显示多选对话框供用户批量批准待处理的MCP服务器。
+ *
+ * 主要功能:
+ * - 检查待处理的MCP服务器
+ * - 显示多选对话框
+ * - 处理批准/拒绝决定
+ * - 保存服务器配置
+ * - 清除屏幕
+ *
+ * @module services/mcpServerApproval
+ */
+
 import React from 'react'
 import { render } from 'ink'
 import { MCPServerMultiselectDialog } from '@components/MCPServerMultiselectDialog'

@@ -1,3 +1,18 @@
+/**
+ * Custom Commands 自定义命令服务模块
+ *
+ * 处理自定义命令内容中的bash命令执行。
+ * 识别并执行自定义命令中的!`command`语法。
+ *
+ * 主要功能:
+ * - 解析bash命令模式
+ * - 执行shell命令
+ * - 捕获命令输出
+ * - 返回替换后的内容
+ *
+ * @module services/customCommands
+ */
+
 import { existsSync, readFileSync } from 'fs'
 import { join } from 'path'
 import { homedir } from 'os'

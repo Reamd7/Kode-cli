@@ -1,3 +1,17 @@
+/**
+ * Cost Threshold Dialog 组件
+ *
+ * 提供成本阈值提醒对话框。
+ * 当会话费用达到阈值时显示,提供监控成本的选项。
+ *
+ * 主要功能:
+ * - 显示当前会话费用
+ * - 提供成本监控指导
+ * - 支持设置成本阈值
+ *
+ * @module components/CostThresholdDialog
+ */
+
 import { Box, Text, useInput } from 'ink'
 import React from 'react'
 import { Select } from './CustomSelect/select'

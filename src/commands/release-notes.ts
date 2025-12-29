@@ -1,3 +1,17 @@
+/**
+ * Release Notes 命令模块
+ *
+ * 提供版本发布说明查看功能。
+ * 显示当前版本或指定版本的更新内容。
+ *
+ * 主要功能:
+ * - 显示当前版本的发布说明
+ * - 支持查看特定历史版本的说明
+ * - 格式化显示更新内容列表
+ *
+ * @module commands/release-notes
+ */
+
 import { MACRO } from '@constants/macros'
 import type { Command } from '@commands'
 import { RELEASE_NOTES } from '@constants/releaseNotes'

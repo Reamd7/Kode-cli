@@ -1,14 +1,18 @@
+/**
+ * Jupyter Notebook 类型定义
+ *
+ * 定义 Jupyter Notebook 读写工具使用的类型。
+ *
+ * @module types/notebook
+ */
+
 // Type definitions for Jupyter notebook functionality
 // Used by NotebookReadTool and NotebookEditTool
 
-/**
- * Valid notebook cell types
- */
+/** 有效的笔记本单元格类型 */
 export type NotebookCellType = 'code' | 'markdown'
 
-/**
- * Notebook output image structure
- */
+/** Notebook 输出图片结构 */
 export interface NotebookOutputImage {
   image_data: string
   media_type: 'image/png' | 'image/jpeg'

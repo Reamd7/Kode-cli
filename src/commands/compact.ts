@@ -1,3 +1,18 @@
+/**
+ * Compact 命令模块
+ *
+ * 提供对话历史压缩功能,生成结构化摘要以保留关键上下文。
+ * 使用 AI 总结对话内容,清除详细历史但保留技术背景、项目概况和待办事项。
+ *
+ * 主要功能:
+ * - 生成包含 7 个部分的结构化摘要(技术背景、项目概况、代码变更等)
+ * - 清除完整消息历史,仅保留摘要作为用户消息
+ * - 清除所有缓存和会话状态
+ * - 释放上下文窗口空间同时保留关键信息
+ *
+ * @module commands/compact
+ */
+
 import { Command } from '@commands'
 import { getContext } from '@context'
 import { getMessagesGetter, getMessagesSetter } from '@messages'

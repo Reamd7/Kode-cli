@@ -1,3 +1,18 @@
+/**
+ * Help 帮助组件
+ *
+ * 提供交互式帮助系统,使用渐进式披露模式展示命令信息。
+ * 分类显示内置命令和自定义命令,避免用户信息过载。
+ *
+ * 主要功能:
+ * - 分类显示命令列表
+ * - 渐进式披露信息
+ * - 提供命令使用说明
+ * - 支持按类型过滤命令
+ *
+ * @module components/Help
+ */
+
 import { Command } from '@commands'
 import { PRODUCT_COMMAND, PRODUCT_NAME } from '@constants/product'
 import {
@@ -10,17 +25,6 @@ import { Box, Text, useInput } from 'ink'
 import { getTheme } from '@utils/theme'
 import { PressEnterToContinue } from './PressEnterToContinue'
 import { MACRO } from '@constants/macros'
-
-/**
- * Help Component - Interactive help system with progressive disclosure
- *
- * This component provides a comprehensive help interface that progressively
- * reveals information to avoid overwhelming users. It categorizes commands
- * into built-in and custom types, providing clear guidance on usage.
- *
- * The progressive disclosure pattern (count-based) ensures users can absorb
- * information at their own pace while maintaining a responsive interface.
- */
 export function Help({
   commands,
   onClose,

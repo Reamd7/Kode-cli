@@ -1,3 +1,17 @@
+/**
+ * useInterval 定时器Hook
+ *
+ * 提供定时执行回调函数的功能。
+ * 在组件卸载时自动清理定时器。
+ *
+ * 主要功能:
+ * - 设置定时器
+ * - 响应延迟变化
+ * - 自动清理
+ *
+ * @module hooks/useInterval
+ */
+
 import { useEffect, useRef } from 'react'
 
 /**

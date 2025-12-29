@@ -1,3 +1,17 @@
+/**
+ * Assistant Thinking Message 助手思考消息组件
+ *
+ * 显示助手的思考过程内容。
+ * 支持Markdown格式的思考文本。
+ *
+ * 主要功能:
+ * - 渲染思考块内容
+ * - Markdown格式化
+ * - 缩进显示
+ *
+ * @module components/messages/AssistantThinkingMessage
+ */
+
 import React from 'react'
 import { Box, Text } from 'ink'
 import { getTheme } from '@utils/theme'

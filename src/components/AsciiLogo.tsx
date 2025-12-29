@@ -1,3 +1,12 @@
+/**
+ * ASCII Logo 组件
+ *
+ * 显示产品名称的 ASCII 艺术标志。
+ * 使用主题色渲染品牌标识。
+ *
+ * @module components/AsciiLogo
+ */
+
 import { Box, Text } from 'ink'
 import React from 'react'
 import { getTheme } from '@utils/theme'

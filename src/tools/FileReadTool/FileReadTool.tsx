@@ -1,3 +1,19 @@
+/**
+ * FileReadTool 文件读取工具
+ *
+ * 提供读取文件内容的功能。
+ * 支持文本文件、代码高亮、图片处理。
+ *
+ * 主要功能:
+ * - 读取文本文件
+ * - 代码语法高亮
+ * - 图片检测
+ * - 文件新鲜度跟踪
+ * - 权限检查
+ *
+ * @module tools/FileReadTool
+ */
+
 import { ImageBlockParam } from '@anthropic-ai/sdk/resources/index.mjs'
 import { statSync } from 'node:fs'
 import { Box, Text } from 'ink'

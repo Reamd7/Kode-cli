@@ -1,3 +1,17 @@
+/**
+ * Mode Indicator 模式指示器组件
+ *
+ * 显示当前的权限模式。
+ * 包括默认模式和各种自定义模式。
+ *
+ * 主要功能:
+ * - 显示模式图标和标签
+ * - 显示模式转换计数
+ * - 支持多种模式配置
+ *
+ * @module components/ModeIndicator
+ */
+
 import React from 'react'
 import { Box, Text } from 'ink'
 import { usePermissionContext } from '@context/PermissionContext'

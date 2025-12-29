@@ -1,3 +1,18 @@
+/**
+ * Model Selector 模型选择器组件
+ *
+ * 提供模型选择和管理功能。
+ * 支持搜索、过滤和选择模型配置。
+ *
+ * 主要功能:
+ * - 显示可用模型列表
+ * - 支持模型搜索
+ * - 显示模型详情
+ * - 支持卡片导航
+ *
+ * @module components/ModelSelector
+ */
+
 import React, { useState, useEffect, useCallback, useRef } from 'react'
 import { Box, Text, useInput, useStdout } from 'ink'
 import { getTheme } from '@utils/theme'

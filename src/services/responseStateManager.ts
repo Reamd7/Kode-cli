@@ -1,4 +1,19 @@
 /**
+ * Response State Manager 响应状态管理器模块
+ *
+ * 管理对话的previous_response_id以实现对话连续性和推理上下文重用。
+ * 支持GPT-5模型的对话链式功能。
+ *
+ * 主要功能:
+ * - 管理previous_response_id
+ * - 支持对话链式
+ * - 上下文重用
+ * - 定期清理过期状态
+ *
+ * @module services/responseStateManager
+ */
+
+/**
  * GPT-5 Responses API state management
  * Manages previous_response_id for conversation continuity and reasoning context reuse
  */

@@ -1,3 +1,18 @@
+/**
+ * Binary Feedback Option 二元反馈选项组件
+ *
+ * 显示单个助手响应作为可选择的反馈选项。
+ * 包含完整的消息内容和工具使用结果。
+ *
+ * 主要功能:
+ * - 显示助手响应内容
+ * - 显示工具使用差异
+ * - 支持调试模式
+ * - 显示详细输出
+ *
+ * @module components/binary-feedback/BinaryFeedbackOption
+ */
+
 import { FileEditTool } from '@tools/FileEditTool/FileEditTool'
 import { FileEditToolDiff } from '@components/permissions/FileEditPermissionRequest/FileEditToolDiff'
 import { Message } from '@components/Message'

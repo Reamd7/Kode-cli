@@ -1,3 +1,12 @@
+/**
+ * 消息处理和渲染模块
+ *
+ * 提供消息的序列化/反序列化、命令解析、工具执行和 UI 渲染功能。
+ * 处理用户消息、助手消息、进度消息等不同类型的消息格式转换。
+ *
+ * @module utils/messages
+ */
+
 import { randomUUID, UUID } from 'crypto'
 import { Box } from 'ink'
 import {
@@ -37,6 +46,7 @@ import { ToolUseBlock } from '@anthropic-ai/sdk/resources/index.mjs'
 // The functions executeBashCommands and resolveFileReferences are no longer
 // duplicated here but are imported when needed for custom command processing.
 
+/** 用户中断请求的消息 */
 export const INTERRUPT_MESSAGE = '[Request interrupted by user]'
 export const INTERRUPT_MESSAGE_FOR_TOOL_USE =
   '[Request interrupted by user for tool use]'

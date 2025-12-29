@@ -1,3 +1,17 @@
+/**
+ * Todo Item 待办事项组件
+ *
+ * 显示单个待办事项的详细信息。
+ * 包括状态图标、优先级图标和事项描述。
+ *
+ * 主要功能:
+ * - 显示待办事项状态(完成/进行中/待处理)
+ * - 显示优先级图标
+ * - 支持嵌套子项
+ *
+ * @module components/TodoItem
+ */
+
 import React from 'react'
 import { Box, Text } from 'ink'
 import type { TodoItem as TodoItemType } from '@utils/todoStorage'

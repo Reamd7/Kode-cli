@@ -1,3 +1,18 @@
+/**
+ * Terminal Setup 命令模块
+ *
+ * 提供终端键绑定安装功能,为 iTerm2 和 VS Code 终端配置 Shift+Enter 快捷键。
+ * 自动检测终端类型并安装相应的键绑定配置。
+ *
+ * 主要功能:
+ * - 为 iTerm2 安装 Shift+Enter 键绑定
+ * - 为 VS Code 集成终端安装键绑定
+ * - 标记键绑定已安装状态
+ * - 完成项目入门流程
+ *
+ * @module commands/terminalSetup
+ */
+
 import { Command } from '@commands'
 import { EOL, platform, homedir } from 'os'
 import { execFileNoThrow } from '@utils/execFileNoThrow'

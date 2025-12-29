@@ -1,5 +1,20 @@
 /**
- * 🔥 GPT-5 Connection Test Service
+ * GPT-5 Connection Test GPT-5连接测试服务模块
+ *
+ * 专门为GPT-5模型提供连接测试功能。
+ * 支持Responses API和Chat Completions API,并具有智能回退处理。
+ *
+ * 主要功能:
+ * - 测试GPT-5模型连接
+ * - 智能API选择
+ * - 响应时间测量
+ * - 详细的测试结果
+ *
+ * @module services/gpt5ConnectionTest
+ */
+
+/**
+ * 🔥 GPT-5 Connection Test Service 
  * 
  * Specialized connection testing for GPT-5 models that supports both
  * Responses API and Chat Completions API with proper fallback handling.

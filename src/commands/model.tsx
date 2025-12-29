@@ -1,3 +1,12 @@
+/**
+ * Model 命令模块
+ *
+ * 提供模型配置功能。
+ * 允许用户更改 AI 提供商和模型设置。
+ *
+ * @module commands/model
+ */
+
 import React from 'react'
 import { render } from 'ink'
 import { ModelConfig } from '@components/ModelConfig'

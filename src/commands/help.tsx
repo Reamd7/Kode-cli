@@ -1,3 +1,12 @@
+/**
+ * Help 命令模块
+ *
+ * 提供帮助信息显示功能。
+ * 显示所有可用命令及其使用说明。
+ *
+ * @module commands/help
+ */
+
 import { Command } from '@commands'
 import { Help } from '@components/Help'
 import * as React from 'react'

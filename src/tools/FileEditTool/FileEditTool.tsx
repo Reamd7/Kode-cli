@@ -1,3 +1,19 @@
+/**
+ * FileEditTool 文件编辑工具
+ *
+ * 提供编辑文件内容的功能。
+ * 使用old_string和new_string进行精确替换。
+ *
+ * 主要功能:
+ * - 精确文本替换
+ * - 显示编辑差异
+ * - 文件编码检测
+ * - 换行符处理
+ * - 权限检查
+ *
+ * @module tools/FileEditTool
+ */
+
 import { Hunk } from 'diff'
 import { existsSync, mkdirSync, readFileSync, statSync } from 'fs'
 import { Box, Text } from 'ink'

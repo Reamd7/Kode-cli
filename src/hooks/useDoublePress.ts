@@ -1,3 +1,18 @@
+/**
+ * useDoublePress 双击检测Hook
+ *
+ * 提供双击按键检测功能。
+ * 在指定时间内检测两次按键操作。
+ *
+ * 主要功能:
+ * - 检测双击操作
+ * - 可配置超时时间
+ * - 支持首次和双击回调
+ * - 防止三击触发
+ *
+ * @module hooks/useDoublePress
+ */
+
 // Creates a function that calls one function on the first call and another
 // function on the second call within a certain timeout
 

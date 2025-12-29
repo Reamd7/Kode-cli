@@ -1,3 +1,18 @@
+/**
+ * Model Capabilities 模型能力常量定义
+ *
+ * 定义不同AI模型的架构和能力参数。
+ * 包括API架构、参数配置、工具调用和流式传输支持。
+ *
+ * 主要功能:
+ * - GPT-5能力定义
+ * - Chat Completions能力定义
+ * - Responses API能力定义
+ * - 模型特定的参数映射
+ *
+ * @module constants/modelCapabilities
+ */
+
 import { ModelCapabilities } from '@kode-types/modelCapabilities'
 
 // GPT-5 standard capability definition

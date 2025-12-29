@@ -1,3 +1,18 @@
+/**
+ * lsTool 目录列表工具
+ *
+ * 提供列出目录内容的功能。
+ * 显示文件和子目录的详细信息。
+ *
+ * 主要功能:
+ * - 列出目录内容
+ * - 显示文件大小
+ * - 支持截断显示
+ * - 权限检查
+ *
+ * @module tools/lsTool
+ */
+
 import { readdirSync } from 'fs'
 import { Box, Text } from 'ink'
 import { basename, isAbsolute, join, relative, resolve, sep } from 'path'

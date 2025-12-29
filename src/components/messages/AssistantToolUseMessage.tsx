@@ -1,3 +1,19 @@
+/**
+ * Assistant Tool Use Message 助手工具使用消息组件
+ *
+ *显示助手调用工具的消息。
+ * 根据工具类型分发到相应的子组件。
+ *
+ * 主要功能:
+ * - 识别工具类型
+ * - 分发到专门的渲染组件
+ * - 处理 ThinkTool
+ * - 处理 TaskTool
+ * - 显示工具使用状态
+ *
+ * @module components/messages/AssistantToolUseMessage
+ */
+
 import { Box, Text } from 'ink'
 import React from 'react'
 import { logError } from '@utils/log'

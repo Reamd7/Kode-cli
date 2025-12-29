@@ -1,3 +1,18 @@
+/**
+ * Commands 命令工具函数模块
+ *
+ * 提供命令解析和前缀检测功能。
+ * 处理Shell命令分割和命令注入检测。
+ *
+ * 主要功能:
+ * - 命令分割
+ * - 命令前缀提取
+ * - 注入检测
+ * - 子命令处理
+ *
+ * @module utils/commands
+ */
+
 import { memoize } from 'lodash-es'
 import { API_ERROR_MESSAGE_PREFIX, queryQuick } from '@services/claude'
 import { type ControlOperator, parse, ParseEntry } from 'shell-quote'

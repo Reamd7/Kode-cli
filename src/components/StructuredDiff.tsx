@@ -1,3 +1,17 @@
+/**
+ * Structured Diff 结构化差异组件
+ *
+ * 显示文件编辑的结构化差异视图。
+ * 使用颜色标识添加、删除和修改的行。
+ *
+ * 主要功能:
+ * - 格式化差异输出
+ * - 颜色标识
+ * - 支持宽度和主题配置
+ *
+ * @module components/StructuredDiff
+ */
+
 import { Box, Text } from 'ink'
 import * as React from 'react'
 import { Hunk } from 'diff'

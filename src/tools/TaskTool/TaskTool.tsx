@@ -1,3 +1,19 @@
+/**
+ * TaskTool 任务工具
+ *
+ * 提供任务委派和多代理协作功能。
+ * 加载并执行指定类型的子代理处理复杂任务。
+ *
+ * 主要功能:
+ * - 任务委派
+ * - 代理类型管理
+ * - 消息传递
+ * - 结果收集
+ * - 进度显示
+ *
+ * @module tools/TaskTool
+ */
+
 import { TextBlock } from '@anthropic-ai/sdk/resources/index.mjs'
 import chalk from 'chalk'
 import { last, memoize } from 'lodash-es'

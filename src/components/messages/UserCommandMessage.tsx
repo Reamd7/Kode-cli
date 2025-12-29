@@ -1,3 +1,12 @@
+/**
+ * User Command Message 用户命令消息组件
+ *
+ * 显示用户执行的命令消息。
+ * 提取并显示命令和参数信息。
+ *
+ * @module components/messages/UserCommandMessage
+ */
+
 import { Box, Text } from 'ink'
 import * as React from 'react'
 import { getTheme } from '@utils/theme'

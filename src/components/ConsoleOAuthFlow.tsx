@@ -1,3 +1,20 @@
+/**
+ * Console OAuth Flow 组件
+ *
+ * 提供控制台 OAuth 认证流程界面。
+ * 引导用户完成浏览器登录并获取 API 密钥。
+ *
+ * 主要功能:
+ * - 生成 OAuth 认证 URL
+ * - 自动打开浏览器进行登录
+ * - 支持手动粘贴认证码
+ * - 处理认证成功和失败状态
+ * - 创建并存储 API 密钥
+ * - 发送系统通知
+ *
+ * @module components/ConsoleOAuthFlow
+ */
+
 import React, { useEffect, useState, useCallback } from 'react'
 import { Static, Box, Text, useInput } from 'ink'
 import TextInput from './TextInput'

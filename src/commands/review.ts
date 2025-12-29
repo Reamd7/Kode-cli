@@ -1,3 +1,18 @@
+/**
+ * Review 命令模块
+ *
+ * 提供 Pull Request 代码审查功能。
+ * 使用 GitHub CLI 获取 PR 信息和差异,然后进行 AI 辅助代码审查。
+ *
+ * 主要功能:
+ * - 列出开放的 PR
+ * - 获取 PR 详细信息和差异
+ * - 分析代码质量和风格
+ * - 提供改进建议和潜在问题
+ *
+ * @module commands/review
+ */
+
 import { Command } from '@commands'
 import { BashTool } from '@tools/BashTool/BashTool'
 

@@ -1,3 +1,19 @@
+/**
+ * useSelectState 选择器状态管理 Hook
+ *
+ * 管理选择器的焦点状态和选项映射。
+ * 处理选项导航、焦点移动和选择操作。
+ *
+ * 主要功能:
+ * - 维护选项索引映射
+ * - 管理当前焦点选项
+ * - 处理选项导航
+ * - 处理选项选择
+ * - 支持选项分组
+ *
+ * @module components/CustomSelect/use-select-state
+ */
+
 import { isDeepStrictEqual } from 'node:util'
 import {
   useReducer,

@@ -1,3 +1,18 @@
+/**
+ * useExitOnCtrlCD Ctrl+C/D退出Hook
+ *
+ * 提供Ctrl+C或Ctrl+D退出应用的功能。
+ * 检测双击操作以防止误触发。
+ *
+ * 主要功能:
+ * - 检测Ctrl+C双击
+ * - 检测Ctrl+D双击
+ * - 显示退出提示
+ * - 执行退出回调
+ *
+ * @module hooks/useExitOnCtrlCD
+ */
+
 import { useInput } from 'ink'
 import { useDoublePress } from './useDoublePress'
 import { useState } from 'react'

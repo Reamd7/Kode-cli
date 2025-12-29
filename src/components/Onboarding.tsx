@@ -1,3 +1,19 @@
+/**
+ * Onboarding 入门组件
+ *
+ * 提供用户首次使用时的入门流程。
+ * 引导用户完成主题选择、使用偏好、提供商配置和模型选择。
+ *
+ * 主要功能:
+ * - 引导选择界面主题
+ * - 收集使用偏好数据
+ * - 配置 API 提供商
+ * - 选择默认模型
+ * - 显示差异对比和说明
+ *
+ * @module components/Onboarding
+ */
+
 import React, { useState } from 'react'
 import { PRODUCT_NAME } from '@constants/product'
 import { Box, Newline, Text, useInput } from 'ink'

@@ -1,3 +1,12 @@
+/**
+ * Product 产品常量定义
+ *
+ * 定义产品和项目相关的常量。
+ * 包括产品名称、URL、配置文件路径等。
+ *
+ * @module constants/product
+ */
+
 export const PRODUCT_NAME = 'Kode'
 export const PRODUCT_URL = 'https://github.com/shareAI-lab/Anykode'
 export const PROJECT_FILE = 'AGENTS.md'

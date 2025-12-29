@@ -1,3 +1,20 @@
+/**
+ * Prompt Input 提示输入组件
+ *
+ * 提供主界面的用户输入区域。
+ * 支持多行输入、历史记录导航、自动完成和 token 警告。
+ *
+ * 主要功能:
+ * - 多行文本输入
+ * - 上下箭头历史导航
+ * - Tab键自动完成
+ * - Token 使用量警告
+ * - 支持命令执行
+ * - 集成代码编辑器
+ *
+ * @module components/PromptInput
+ */
+
 import { Box, Text, useInput } from 'ink'
 import { sample } from 'lodash-es'
 import * as React from 'react'

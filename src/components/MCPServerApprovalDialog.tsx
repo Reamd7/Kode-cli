@@ -1,3 +1,18 @@
+/**
+ * MCP Server Approval Dialog MCP服务器批准对话框组件
+ *
+ * 提供单个MCP服务器批准界面。
+ * 允许用户批准或拒绝特定MCP服务器的访问权限。
+ *
+ * 主要功能:
+ * - 显示服务器名称和描述
+ * - 显示服务器配置复制信息
+ * - 提供批准/拒绝选项
+ * - 保存批准决定到项目配置
+ *
+ * @module components/MCPServerApprovalDialog
+ */
+
 import React from 'react'
 import { Box, Text, useInput } from 'ink'
 import { getTheme } from '@utils/theme'

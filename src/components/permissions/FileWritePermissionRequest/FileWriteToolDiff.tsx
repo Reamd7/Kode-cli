@@ -1,3 +1,18 @@
+/**
+ * File Write Tool Diff 文件写入工具差异组件
+ *
+ * 显示文件写入的差异视图。
+ * 比较现有内容和新内容的差异。
+ *
+ * 主要功能:
+ * - 读取现有文件
+ * - 生成差异补丁
+ * - 显示结构化差异或高亮代码
+ * - 检测文件编码
+ *
+ * @module components/permissions/FileWritePermissionRequest/FileWriteToolDiff
+ */
+
 import * as React from 'react'
 import { existsSync, readFileSync } from 'fs'
 import { useMemo } from 'react'

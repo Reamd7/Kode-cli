@@ -1,3 +1,18 @@
+/**
+ * Card Navigator 组件
+ *
+ * 提供通用的多层级卡片导航系统。
+ * 自动处理 Esc 键以返回上一级卡片,支持复杂的嵌套界面导航。
+ *
+ * 主要功能:
+ * - 管理卡片堆栈
+ * - 自动处理 Esc 键返回
+ * - 提供导航上下文给子组件
+ * - 支持卡片推送、弹出和替换操作
+ *
+ * @module components/CardNavigator
+ */
+
 import React, { useState, useRef, ReactNode, createContext, useContext } from 'react'
 import { useInput } from 'ink'
 
@@ -30,10 +45,6 @@ interface CardNavigatorProps {
   children: ReactNode // Initial content
 }
 
-/**
- * Universal card navigator that handles multi-level navigation
- * Automatically intercepts Esc key to navigate back through card stack
- */
 export function CardNavigator({ onExit, children }: CardNavigatorProps) {
   const [cardStack, setCardStack] = useState<CardContent[]>([])
   const escapeHandledRef = useRef(false)

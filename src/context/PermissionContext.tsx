@@ -1,3 +1,19 @@
+/**
+ * Permission Context 权限上下文
+ *
+ * 提供全局权限管理上下文。
+ * 管理权限模式、允许的工具和模式切换。
+ *
+ * 主要功能:
+ * - 管理当前权限模式
+ * - 控制允许的工具列表
+ * - 支持模式循环切换
+ * - 检查工具是否允许
+ * - 提供权限配置
+ *
+ * @module context/PermissionContext
+ */
+
 import React, {
   createContext,
   useContext,

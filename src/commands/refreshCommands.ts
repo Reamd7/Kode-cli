@@ -1,17 +1,21 @@
+/**
+ * Refresh Commands 命令模块
+ *
+ * 提供自定义命令重新加载功能,从文件系统刷新自定义命令缓存。
+ * 无需重启应用即可更新自定义命令列表。
+ *
+ * 主要功能:
+ * - 清除自定义命令缓存
+ * - 强制重新扫描文件系统
+ * - 显示刷新后的命令统计
+ * - 提供项目级和用户级命令计数
+ *
+ * @module commands/refreshCommands
+ */
+
 import { Command } from '@commands'
 import { reloadCustomCommands } from '@services/customCommands'
 import { getCommands } from '@commands'
-
-/**
- * Refresh Commands - Reload custom commands from filesystem
- *
- * This command provides a runtime mechanism to refresh the custom commands
- * cache without restarting the application. It's particularly useful during
- * development or when users are actively creating/modifying custom commands.
- *
- * The command follows the standard local command pattern used throughout
- * the project and provides detailed feedback about the refresh operation.
- */
 const refreshCommands = {
   type: 'local',
   name: 'refresh-commands',

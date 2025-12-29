@@ -1,3 +1,19 @@
+/**
+ * Model Status Display 模型状态显示组件
+ *
+ * 显示当前模型配置和状态的详细信息。
+ * 展示所有模型指针及其对应的模型配置。
+ *
+ * 主要功能:
+ * - 显示主模型配置
+ * - 显示任务模型配置
+ * - 显示推理模型配置
+ * - 显示快速模型配置
+ * - 显示模型提供商信息
+ *
+ * @module components/ModelStatusDisplay
+ */
+
 import React from 'react'
 import { Text, Box } from 'ink'
 import { getModelManager } from '@utils/model'

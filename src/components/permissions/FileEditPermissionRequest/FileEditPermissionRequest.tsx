@@ -1,3 +1,18 @@
+/**
+ * File Edit Permission Request 文件编辑权限请求组件
+ *
+ * 提供文件编辑权限请求界面。
+ * 显示文件差异并请求用户批准编辑操作。
+ *
+ * 主要功能:
+ * - 显示文件编辑差异
+ * - 提供批准/拒绝选项
+ * - 支持"不再询问"选项
+ * - 显示文件路径和扩展名
+ *
+ * @module components/permissions/FileEditPermissionRequest
+ */
+
 import { Select } from '@components/CustomSelect/select'
 import chalk from 'chalk'
 import { Box, Text } from 'ink'

@@ -1,3 +1,18 @@
+/**
+ * Assistant Text Message 助手文本消息组件
+ *
+ * 显示助手的文本响应消息。
+ * 支持 Markdown 渲染、成本显示和错误处理。
+ *
+ * 主要功能:
+ * - 渲染 Markdown 格式文本
+ * - 处理错误消息
+ * - 显示 API 调用成本
+ * - 处理特殊消息类型
+ *
+ * @module components/messages/AssistantTextMessage
+ */
+
 import { TextBlockParam } from '@anthropic-ai/sdk/resources/index.mjs'
 import React from 'react'
 import { AssistantBashOutputMessage } from './AssistantBashOutputMessage'

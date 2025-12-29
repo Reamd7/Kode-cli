@@ -1,3 +1,19 @@
+/**
+ * BashTool Bash命令执行工具
+ *
+ * 提供在终端中执行Bash命令的功能。
+ * 支持命令执行、超时控制、输出格式化。
+ *
+ * 主要功能:
+ * - 执行Shell命令
+ * - 支持超时设置
+ * - 格式化命令输出
+ * - 权限检查
+ * - 持久化Shell会话
+ *
+ * @module tools/BashTool
+ */
+
 import { statSync } from 'fs'
 import { EOL } from 'os'
 import { isAbsolute, relative, resolve } from 'path'

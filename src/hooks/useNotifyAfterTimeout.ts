@@ -1,3 +1,18 @@
+/**
+ * useNotifyAfterTimeout 超时通知Hook
+ *
+ * 提供超时后发送通知的功能。
+ * 检测用户不活动并发送系统通知。
+ *
+ * 主要功能:
+ * - 跟踪用户交互
+ * - 检测不活动超时
+ * - 发送系统通知
+ * - 支持环境检测
+ *
+ * @module hooks/useNotifyAfterTimeout
+ */
+
 import { useEffect } from 'react'
 import { sendNotification } from '@services/notifier'
 import { memoize } from 'lodash-es'

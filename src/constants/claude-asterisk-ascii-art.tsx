@@ -1,3 +1,12 @@
+/**
+ * Claude Asterisk ASCII Art Claude星号ASCII艺术常量
+ *
+ * 定义Claude相关的ASCII艺术动画。
+ * 用于加载动画和品牌展示。
+ *
+ * @module constants/claude-asterisk-ascii-art
+ */
+
 export const largeAnimatedAray = [
   `                                                  
               .=#*=.      :==.                    

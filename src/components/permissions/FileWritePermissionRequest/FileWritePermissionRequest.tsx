@@ -1,3 +1,18 @@
+/**
+ * File Write Permission Request 文件写入权限请求组件
+ *
+ * 提供文件写入权限请求界面。
+ * 显示文件内容并请求用户批准写入操作。
+ *
+ * 主要功能:
+ * - 显示文件内容或差异
+ * - 提供批准/拒绝选项
+ * - 支持"不再询问"选项
+ * - 显示文件扩展名和编码
+ *
+ * @module components/permissions/FileWritePermissionRequest
+ */
+
 import { Box, Text } from 'ink'
 import React, { useMemo } from 'react'
 import { Select } from '@components/CustomSelect/select'

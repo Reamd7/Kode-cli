@@ -1,3 +1,12 @@
+/**
+ * OAuth OAuth配置常量定义
+ *
+ * 定义OAuth认证相关的配置。
+ * 包括重定向端口、作用域和URL配置。
+ *
+ * @module constants/oauth
+ */
+
 const BASE_CONFIG = {
   REDIRECT_PORT: 54545,
   MANUAL_REDIRECT_URL: '/oauth/code/callback',

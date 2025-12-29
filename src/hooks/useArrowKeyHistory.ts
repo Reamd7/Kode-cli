@@ -1,3 +1,18 @@
+/**
+ * useArrowKeyHistory 箭头键历史记录Hook
+ *
+ * 提供上下箭头导航历史记录的功能。
+ * 在输入框中浏览之前的历史输入。
+ *
+ * 主要功能:
+ * - 上箭头:浏览更早的历史
+ * - 下箭头:浏览更近的历史
+ * - 保存当前输入
+ * - Bash和Prompt模式支持
+ *
+ * @module hooks/useArrowKeyHistory
+ */
+
 import { useState } from 'react'
 import { getHistory } from '@history'
 

@@ -1,3 +1,19 @@
+/**
+ * Bug 反馈组件
+ *
+ * 提供用户反馈和错误报告提交界面。
+ * 收集用户描述、环境信息和对话记录,帮助改进产品。
+ *
+ * 主要功能:
+ * - 收集用户反馈描述
+ * - 捕获环境信息(平台、Git 状态、版本等)
+ * - 收集对话记录用于调试
+ * - 提供错误日志和环境诊断
+ * - 支持在浏览器中打开 GitHub Issues
+ *
+ * @module components/Bug
+ */
+
 import { Box, Text, useInput } from 'ink'
 import * as React from 'react'
 import { useState, useCallback, useEffect } from 'react'

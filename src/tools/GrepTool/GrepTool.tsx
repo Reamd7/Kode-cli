@@ -1,3 +1,19 @@
+/**
+ * GrepTool 文本搜索工具
+ *
+ * 提供在文件中搜索正则表达式模式的功能。
+ * 支持文件路径匹配、内容过滤和结果格式化。
+ *
+ * 主要功能:
+ * - 正则表达式搜索
+ * - 文件路径过滤
+ * - 内容行号显示
+ * - 权限检查
+ * - 成本追踪
+ *
+ * @module tools/GrepTool
+ */
+
 import { stat } from 'fs/promises'
 import { Box, Text } from 'ink'
 import React from 'react'

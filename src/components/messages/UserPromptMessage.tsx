@@ -1,3 +1,17 @@
+/**
+ * User Prompt Message 用户提示消息组件
+ *
+ * 显示用户的原始提示输入。
+ * 以简洁的格式展示用户的主要请求。
+ *
+ * 主要功能:
+ * - 显示用户提示文本
+ * - 处理终端宽度
+ * - 简洁的消息格式
+ *
+ * @module components/messages/UserPromptMessage
+ */
+
 import React from 'react'
 import { TextBlockParam } from '@anthropic-ai/sdk/resources/index.mjs'
 import { Box, Text } from 'ink'

@@ -1,3 +1,18 @@
+/**
+ * Select Option 选择器选项组件
+ *
+ * 显示选择器中的单个选项。
+ * 支持焦点状态、选中状态和自定义样式。
+ *
+ * 主要功能:
+ * - 显示选项文本
+ * - 显示焦点指示器
+ * - 显示选中状态
+ * - 支持小指针样式
+ *
+ * @module components/CustomSelect/select-option
+ */
+
 import figures from 'figures'
 import { Box, Text } from 'ink'
 import React, { type ReactNode } from 'react'

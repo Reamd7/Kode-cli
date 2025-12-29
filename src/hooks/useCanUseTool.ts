@@ -1,3 +1,18 @@
+/**
+ * useCanUseTool 工具使用权限检查Hook
+ *
+ * 提供工具使用权限检查功能。
+ * 验证工具是否有权限在当前上下文中使用。
+ *
+ * 主要功能:
+ * - 检查工具权限
+ * - 处理权限请求
+ * - 管理工具使用确认
+ * - 记录取消事件
+ *
+ * @module hooks/useCanUseTool
+ */
+
 import React, { useCallback } from 'react'
 import { hasPermissionsToUseTool } from '@permissions'
 import { BashTool, inputSchema } from '@tools/BashTool/BashTool'

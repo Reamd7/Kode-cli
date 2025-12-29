@@ -1,3 +1,19 @@
+/**
+ * useTextInput 文本输入Hook
+ *
+ * 提供文本输入功能,支持多行和快捷键。
+ * 包括历史导航、图片粘贴和自动完成。
+ *
+ * 主要功能:
+ * - 多行文本输入
+ * - 上下箭头历史导航
+ * - Tab键自动完成
+ * - 图片粘贴支持
+ * - 快捷键处理
+ *
+ * @module hooks/useTextInput
+ */
+
 import { useState } from 'react'
 import { type Key } from 'ink'
 import { useDoublePress } from './useDoublePress'

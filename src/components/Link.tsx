@@ -1,3 +1,17 @@
+/**
+ * Link 链接组件
+ *
+ * 提供可点击的超链接功能。
+ * 在支持的终端中显示可点击链接,在其他终端中显示 URL 文本。
+ *
+ * 主要功能:
+ * - 检测终端是否支持超链接
+ * - 渲染可点击链接或纯文本 URL
+ * - 支持自定义显示文本
+ *
+ * @module components/Link
+ */
+
 import InkLink from 'ink-link'
 import { Text } from 'ink'
 import React from 'react'

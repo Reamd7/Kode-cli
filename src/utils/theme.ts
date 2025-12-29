@@ -1,5 +1,14 @@
+/**
+ * 主题配置模块
+ *
+ * 提供亮色/暗色主题配置,支持 Daltonized 色盲友好主题。
+ *
+ * @module utils/theme
+ */
+
 import { getGlobalConfig } from './config'
 
+/** 主题配置接口 */
 export interface Theme {
   bashBorder: string
   kode: string

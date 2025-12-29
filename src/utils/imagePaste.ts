@@ -1,11 +1,27 @@
+/**
+ * 图片粘贴工具模块
+ *
+ * 提供从 macOS 剪贴板获取图片功能,支持截图复制。
+ *
+ * @module utils/imagePaste
+ */
+
 import { execSync } from 'child_process'
 import { readFileSync } from 'fs'
 
 const SCREENSHOT_PATH = '/tmp/claude_cli_latest_screenshot.png'
 
+/** 剪贴板无图片时的错误提示消息 */
 export const CLIPBOARD_ERROR_MESSAGE =
   'No image found in clipboard. Use Cmd + Ctrl + Shift + 4 to copy a screenshot to clipboard.'
 
+/**
+ * 从剪贴板获取图片
+ *
+ * 仅支持 macOS,通过 AppleScript 读取剪贴板中的 PNG 图片并转换为 base64。
+ *
+ * @returns 图片的 base64 字符串,剪贴板无图片时返回 null
+ */
 export function getImageFromClipboard(): string | null {
   if (process.platform !== 'darwin') {
     // only support image paste on macOS for now

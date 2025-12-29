@@ -1,3 +1,11 @@
+/**
+ * Ripgrep 搜索工具模块
+ *
+ * 提供 ripgrep (rg) 命令的路径解析和执行功能,支持使用内置或系统安装的 ripgrep。
+ *
+ * @module utils/ripgrep
+ */
+
 import { findActualExecutable } from 'spawn-rx'
 import { rgPath as vsCodeRgPath } from '@vscode/ripgrep'
 import { memoize } from 'lodash-es'
@@ -13,6 +21,13 @@ if (useBuiltinRipgrep) {
   d('Using builtin ripgrep because USE_BUILTIN_RIPGREP is set')
 }
 
+/**
+ * 获取 ripgrep 可执行文件路径
+ *
+ * 优先使用系统安装的 ripgrep,否则使用内置的 @vscode/ripgrep。
+ *
+ * @returns ripgrep 可执行文件的绝对路径
+ */
 const ripgrepPath = memoize(() => {
   const { cmd } = findActualExecutable('rg', [])
   d(`ripgrep initially resolved as: ${cmd}`)

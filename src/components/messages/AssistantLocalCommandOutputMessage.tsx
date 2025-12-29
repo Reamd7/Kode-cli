@@ -1,3 +1,12 @@
+/**
+ * Assistant Local Command Output Message 助手本地命令输出消息组件
+ *
+ * 显示助手执行本地命令的输出结果。
+ * 提取并格式化stdout和stderr。
+ *
+ * @module components/messages/AssistantLocalCommandOutputMessage
+ */
+
 import * as React from 'react'
 import { extractTag } from '@utils/messages'
 import { getTheme } from '@utils/theme'

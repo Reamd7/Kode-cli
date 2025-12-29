@@ -1,3 +1,17 @@
+/**
+ * User Text Message 用户文本消息组件
+ *
+ * 显示用户的文本输入消息。
+ * 根据消息类型分发到相应的子组件。
+ *
+ * 主要功能:
+ * - 识别消息类型(koding/bash/command/prompt)
+ * - 分发到专门的渲染组件
+ * - 过滤空消息
+ *
+ * @module components/messages/UserTextMessage
+ */
+
 import { TextBlockParam } from '@anthropic-ai/sdk/resources/index.mjs'
 import { UserBashInputMessage } from './UserBashInputMessage'
 import { UserKodingInputMessage } from './UserKodingInputMessage'

@@ -1,3 +1,11 @@
+/**
+ * 对话和消息类型定义
+ *
+ * 定义对话系统中使用的消息类型和结构,包括用户消息、助手消息和进度消息。
+ *
+ * @module types/conversation
+ */
+
 // Type definitions for conversation and message functionality
 // Used by debugLogger and other conversation-related utilities
 
@@ -6,13 +14,14 @@ import type { MessageParam } from '@anthropic-ai/sdk/resources/index.mjs'
 import type { Message as APIAssistantMessage } from '@anthropic-ai/sdk/resources/index.mjs'
 
 /**
- * Base message interface used throughout the conversation system
- * This is a union type that matches the Message type from query.ts
+ * 消息基础接口
+ *
+ * 对话系统中使用的消息联合类型,匹配 query.ts 中的 Message 类型。
  */
 export type Message = UserMessage | AssistantMessage | ProgressMessage
 
 /**
- * User message structure
+ * 用户消息结构
  */
 export interface UserMessage {
   message: MessageParam

@@ -1,3 +1,18 @@
+/**
+ * Context Visualization 命令模块
+ *
+ * 提供上下文窗口可视化功能,展示当前对话使用的 token 分布情况。
+ * 分析系统提示、工具定义、消息历史等各部分的 token 占用。
+ *
+ * 主要功能:
+ * - 显示核心系统提示的 token 使用量
+ * - 显示每个上下文部分的 token 统计
+ * - 显示工具定义的摘要和 token 估算
+ * - 提供表格化的 token 分布视图
+ *
+ * @module commands/ctx_viz
+ */
+
 import type { Command } from '@commands'
 import type { Tool } from '@tool'
 import Table from 'cli-table3'

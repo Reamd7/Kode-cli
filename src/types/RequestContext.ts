@@ -1,6 +1,15 @@
+/**
+ * 请求上下文类型定义
+ *
+ * 定义请求状态隔离和中止控制的类型。
+ *
+ * @module types/RequestContext
+ */
+
 // Request Context for perfect state isolation
 // Based on official Kode patterns
 
+/** 请求上下文接口 */
 export interface RequestContext {
   id: string
   abortController: AbortController

@@ -1,3 +1,19 @@
+/**
+ * GlobTool 文件匹配工具
+ *
+ * 提供使用glob模式匹配文件的功能。
+ * 支持复杂的文件模式匹配和过滤。
+ *
+ * 主要功能:
+ * - glob模式匹配
+ * - 目录递归搜索
+ * - 文件路径过滤
+ * - 权限检查
+ * - 成本追踪
+ *
+ * @module tools/GlobTool
+ */
+
 import { Box, Text } from 'ink'
 import React from 'react'
 import { z } from 'zod'

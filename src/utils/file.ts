@@ -1,3 +1,19 @@
+/**
+ * File Utilities 文件工具函数模块
+ *
+ * 提供文件系统操作的工具函数。
+ * 包括文件读写、路径处理、编码检测等。
+ *
+ * 主要功能:
+ * - 文件读写操作
+ * - 路径解析和转换
+ * - 文件编码检测
+ * - glob文件匹配
+ * - 文件缓存管理
+ *
+ * @module utils/file
+ */
+
 import {
   readFileSync,
   writeFileSync,

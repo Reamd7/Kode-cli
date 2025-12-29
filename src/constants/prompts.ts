@@ -1,3 +1,12 @@
+/**
+ * Prompts 提示词常量定义
+ *
+ * 定义系统提示词和相关的提示文本。
+ * 包括CLI前缀、系统提示和用户指南。
+ *
+ * @module constants/prompts
+ */
+
 import { env } from '@utils/env'
 import { getIsGit } from '@utils/git'
 import {

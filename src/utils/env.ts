@@ -1,8 +1,18 @@
+/**
+ * 环境变量检测模块
+ *
+ * 提供环境相关信息的检测和获取功能,包括 Docker 环境、网络连接状态、
+ * 操作系统平台等环境变量的统一管理。
+ *
+ * @module utils/env
+ */
+
 import { execFileNoThrow } from './execFileNoThrow'
 import { memoize } from 'lodash-es'
 import { join } from 'path'
 import { homedir } from 'os'
 import { CONFIG_BASE_DIR, CONFIG_FILE } from '@constants/product'
+
 // Base directory for all Any kode data files (except config.json for backwards compatibility)
 // Support both KODE_CONFIG_DIR and CLAUDE_CONFIG_DIR for compatibility
 export const CLAUDE_BASE_DIR =

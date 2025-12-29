@@ -1,11 +1,20 @@
+/**
+ * 日志相关类型定义
+ *
+ * 定义日志存储、日志选择和日志列表使用的类型。
+ *
+ * @module types/logs
+ */
+
 // Type definitions for log-related functionality
 // Used by log selector, log list, and log utilities
 
 import { UUID } from 'crypto'
 
 /**
- * Serialized message structure stored in log files
- * Based on how messages are serialized and deserialized in log.ts
+ * 序列化消息结构
+ *
+ * 存储在日志文件中的消息序列化格式。
  */
 export interface SerializedMessage {
   type: 'user' | 'assistant' | 'progress'

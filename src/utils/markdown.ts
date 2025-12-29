@@ -1,3 +1,11 @@
+/**
+ * Markdown 渲染工具模块
+ *
+ * 提供将 Markdown 文本转换为终端彩色格式的功能,支持代码高亮。
+ *
+ * @module utils/markdown
+ */
+
 import { marked, Token } from 'marked'
 import { stripSystemMessages } from './messages'
 import chalk from 'chalk'
@@ -5,6 +13,14 @@ import { EOL } from 'os'
 import { highlight, supportsLanguage } from 'cli-highlight'
 import { logError } from './log'
 
+/**
+ * 应用 Markdown 格式化
+ *
+ * 将 Markdown 文本解析并转换为终端彩色格式。
+ *
+ * @param content - Markdown 格式的文本
+ * @returns 格式化后的字符串
+ */
 export function applyMarkdown(content: string): string {
   return marked
     .lexer(stripSystemMessages(content))
@@ -13,6 +29,15 @@ export function applyMarkdown(content: string): string {
     .trim()
 }
 
+/**
+ * 格式化单个 Markdown token
+ *
+ * @param token - Markdown token
+ * @param listDepth - 列表深度
+ * @param orderedListNumber - 有序列表起始编号
+ * @param parent - 父级 token
+ * @returns 格式化后的字符串
+ */
 function format(
   token: Token,
   listDepth = 0,

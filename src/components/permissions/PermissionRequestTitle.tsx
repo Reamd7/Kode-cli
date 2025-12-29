@@ -1,3 +1,17 @@
+/**
+ * Permission Request Title 权限请求标题组件
+ *
+ * 显示权限请求的标题和风险等级。
+ * 根据风险分数使用不同的颜色方案。
+ *
+ * 主要功能:
+ * - 显示权限请求标题
+ * - 显示风险等级颜色
+ * - 提供风险分数分类
+ *
+ * @module components/permissions/PermissionRequestTitle
+ */
+
 import * as React from 'react'
 import { Box, Text } from 'ink'
 import { getTheme } from '@utils/theme'
