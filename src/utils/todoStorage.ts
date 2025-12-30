@@ -1,6 +1,15 @@
+/**
+ * Todo 存储管理模块
+ *
+ * 提供待办事项的持久化存储、查询和管理功能,支持按状态、优先级排序和过滤。
+ *
+ * @module utils/todoStorage
+ */
+
 import { setSessionState, getSessionState } from './sessionState'
 import { readAgentData, writeAgentData, resolveAgentId } from './agentStorage'
 
+/** Todo 项目类型 */
 export interface TodoItem {
   id: string
   content: string

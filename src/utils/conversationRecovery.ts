@@ -1,12 +1,21 @@
+/**
+ * 对话恢复模块
+ *
+ * 提供从日志文件加载和反序列化对话消息的功能。
+ *
+ * @module utils/conversationRecovery
+ */
+
 import fs from 'fs/promises'
 import { logError } from './log'
 import { Tool } from '@tool'
 
 /**
- * Load messages from a log file
- * @param logPath Path to the log file
- * @param tools Available tools for deserializing tool usage
- * @returns Array of deserialized messages
+ * 从日志文件加载消息
+ *
+ * @param logPath - 日志文件路径
+ * @param tools - 用于反序列化工具使用的可用工具
+ * @returns 反序列化后的消息数组
  */
 export async function loadMessagesFromLog(
   logPath: string,
@@ -23,10 +32,11 @@ export async function loadMessagesFromLog(
 }
 
 /**
- * Deserialize messages from a saved format, reconnecting any tool references
- * @param messages The serialized message array
- * @param tools Available tools to reconnect
- * @returns Deserialized messages with reconnected tool references
+ * 从保存格式反序列化消息,重新连接工具引用
+ *
+ * @param messages - 序列化的消息数组
+ * @param tools - 可用于重新连接的工具
+ * @returns 重新连接工具引用后的反序列化消息
  */
 export function deserializeMessages(messages: any[], tools: Tool[]): any[] {
   // Map of tool names to actual tool instances for reconnection

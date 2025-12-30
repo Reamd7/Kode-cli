@@ -1,9 +1,25 @@
+/**
+ * 思考(Thinking)功能配置模块
+ *
+ * 提供计算最大思考 Token 数和推理力度的功能。
+ *
+ * @module utils/thinking
+ */
+
 import { last } from 'lodash-es'
 import type { Message } from '@query'
 import { getLastAssistantMessageId } from './messages'
 import { ThinkTool } from '@tools/ThinkTool/ThinkTool'
 import { USE_BEDROCK, USE_VERTEX, getModelManager } from './model'
 
+/**
+ * 获取最大思考 Token 数
+ *
+ * 根据用户消息内容判断需要的思考 Token 数量。
+ *
+ * @param messages - 消息数组
+ * @returns 最大思考 Token 数
+ */
 export async function getMaxThinkingTokens(
   messages: Message[],
 ): Promise<number> {
@@ -54,6 +70,15 @@ export async function getMaxThinkingTokens(
   return 0
 }
 
+/**
+ * 获取推理力度
+ *
+ * 根据模型配置和思考 Token 数确定推理力度级别。
+ *
+ * @param modelProfile - 模型配置对象
+ * @param messages - 消息数组
+ * @returns 推理力度 ('low' | 'medium' | 'high'),不支持返回 null
+ */
 export async function getReasoningEffort(
   modelProfile: any,
   messages: Message[],

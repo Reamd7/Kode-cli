@@ -1,14 +1,24 @@
+/**
+ * 工具执行控制器模块
+ *
+ * 管理基于并发安全性和依赖关系的工具执行。
+ *
+ * @module utils/toolExecutionController
+ */
+
 import { ToolUseBlock } from '@anthropic-ai/sdk/resources/index.mjs'
 import type { Tool } from '@tool'
 
+/** 工具执行分组 */
 export interface ToolExecutionGroup {
   concurrent: ToolUseBlock[]
   sequential: ToolUseBlock[]
 }
 
 /**
- * Tool Execution Controller
- * Manages tool execution based on concurrency safety and dependencies
+ * 工具执行控制器
+ *
+ * 根据并发安全性和依赖关系管理工具执行。
  */
 export class ToolExecutionController {
   private tools: Tool[]
@@ -18,7 +28,10 @@ export class ToolExecutionController {
   }
 
   /**
-   * Group tools into concurrent and sequential execution groups
+   * 将工具分组为并发和顺序执行组
+   *
+   * @param toolUseMessages - 工具使用消息数组
+   * @returns 工具执行分组数组
    */
   groupToolsForExecution(
     toolUseMessages: ToolUseBlock[],
@@ -55,7 +68,10 @@ export class ToolExecutionController {
   }
 
   /**
-   * Check if all tools in a list can be executed concurrently
+   * 检查是否所有工具都可以并发执行
+   *
+   * @param toolUseMessages - 工具使用消息数组
+   * @returns 是否可以并发执行
    */
   canExecuteConcurrently(toolUseMessages: ToolUseBlock[]): boolean {
     return toolUseMessages.every(msg => {
@@ -65,7 +81,10 @@ export class ToolExecutionController {
   }
 
   /**
-   * Get tool concurrency safety status
+   * 获取工具并发安全状态
+   *
+   * @param toolName - 工具名称
+   * @returns 工具并发信息
    */
   getToolConcurrencyInfo(toolName: string): {
     found: boolean
@@ -86,7 +105,10 @@ export class ToolExecutionController {
   }
 
   /**
-   * Analyze tool execution plan and provide recommendations
+   * 分析工具执行计划并提供建议
+   *
+   * @param toolUseMessages - 工具使用消息数组
+   * @returns 执行计划分析结果
    */
   analyzeExecutionPlan(toolUseMessages: ToolUseBlock[]): {
     canOptimize: boolean
@@ -154,7 +176,10 @@ export class ToolExecutionController {
 }
 
 /**
- * Create a tool execution controller for the given tools
+ * 创建工具执行控制器
+ *
+ * @param tools - 工具数组
+ * @returns 工具执行控制器实例
  */
 export function createToolExecutionController(
   tools: Tool[],

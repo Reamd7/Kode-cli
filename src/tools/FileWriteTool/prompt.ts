@@ -1,3 +1,11 @@
+/**
+ * File Write 工具提示词配置
+ *
+ * 定义文件写入工具的系统提示词和描述。
+ *
+ * @module tools/FileWriteTool/prompt
+ */
+
 export const PROMPT = `Write a file to the local filesystem. Overwrites the existing file if there is one.
 
 Before using this tool:

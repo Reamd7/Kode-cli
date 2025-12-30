@@ -1,3 +1,11 @@
+/**
+ * File Read 工具提示词配置
+ *
+ * 定义文件读取工具的系统提示词、描述和常量。
+ *
+ * @module tools/FileReadTool/prompt
+ */
+
 import { NotebookReadTool } from '@tools/NotebookReadTool/NotebookReadTool'
 
 const MAX_LINES_TO_READ = 2000

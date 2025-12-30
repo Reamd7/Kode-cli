@@ -1,3 +1,11 @@
+/**
+ * 自动更新检查模块
+ *
+ * 提供检查和通知新版本的功能。
+ *
+ * @module utils/autoUpdater
+ */
+
 import { execFileNoThrow } from './execFileNoThrow'
 import { logError } from './log'
  
@@ -7,11 +15,16 @@ import { PRODUCT_NAME } from '@constants/product'
 import { getGlobalConfig, saveGlobalConfig, isAutoUpdaterDisabled } from './config'
 import { env } from './env'
 
+/** 版本配置类型 */
 export type VersionConfig = {
   minVersion: string
 }
 
-// Ensure current version meets minimum supported version; exit if too old
+/**
+ * 确保当前版本满足最低支持版本,版本过低则退出
+ *
+ * @returns Promise
+ */
 export async function assertMinVersion(): Promise<void> {
   try {
     const versionConfig: VersionConfig = { minVersion: '0.0.0' }
@@ -31,7 +44,11 @@ export async function assertMinVersion(): Promise<void> {
   }
 }
 
-// Get latest version from npm (via npm CLI or HTTP fallback)
+/**
+ * 从 npm 获取最新版本(通过 npm CLI 或 HTTP 回退)
+ *
+ * @returns 最新版本号,获取失败返回 null
+ */
 export async function getLatestVersion(): Promise<string | null> {
   // Prefer npm CLI (fast when available)
   try {
@@ -73,7 +90,11 @@ export async function getLatestVersion(): Promise<string | null> {
   }
 }
 
-// Suggest manual update commands; prefer Bun first, then npm
+/**
+ * 建议手动更新命令,优先使用 Bun,然后 npm
+ *
+ * @returns 更新命令数组
+ */
 export async function getUpdateCommandSuggestions(): Promise<string[]> {
   return [
     `bun add -g ${MACRO.PACKAGE_URL}@latest`,
@@ -81,7 +102,11 @@ export async function getUpdateCommandSuggestions(): Promise<string[]> {
   ]
 }
 
-// Optional: background notifier that prints a simple banner
+/**
+ * 检查并通知更新(后台运行)
+ *
+ * @returns Promise
+ */
 export async function checkAndNotifyUpdate(): Promise<void> {
   try {
     if (process.env.NODE_ENV === 'test') return

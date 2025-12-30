@@ -1,9 +1,18 @@
+/**
+ * Bash 工具结果消息组件
+ *
+ * 显示 Bash 命令的执行结果,包括标准输出和标准错误。
+ *
+ * @module tools/BashTool/BashToolResultMessage
+ */
+
 import { Box, Text } from 'ink'
 import { OutputLine } from './OutputLine'
 import React from 'react'
 import { getTheme } from '@utils/theme'
 import { Out as BashOut } from './BashTool'
 
+/** 属性类型 */
 type Props = {
   content: Omit<BashOut, 'interrupted'>
   verbose: boolean

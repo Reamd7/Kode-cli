@@ -1,3 +1,11 @@
+/**
+ * 持久化 Shell 会话模块
+ *
+ * 提供跨命令保持 Shell 状态的功能,支持命令队列和超时控制。
+ *
+ * @module utils/PersistentShell
+ */
+
 import * as fs from 'fs'
 import { homedir } from 'os'
 import { existsSync } from 'fs'
@@ -8,6 +16,7 @@ import { logError } from './log'
 import * as os from 'os'
 import { PRODUCT_COMMAND } from '@constants/product'
 
+/** 命令执行结果类型 */
 type ExecResult = {
   stdout: string
   stderr: string

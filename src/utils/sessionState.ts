@@ -1,4 +1,13 @@
+/**
+ * 会话状态管理模块
+ *
+ * 提供全局会话状态的存储和访问功能。
+ *
+ * @module utils/sessionState
+ */
+
  
+/** 会话状态类型 */
 type SessionState = {
   modelErrors: Record<string, unknown>
   currentError: string | null

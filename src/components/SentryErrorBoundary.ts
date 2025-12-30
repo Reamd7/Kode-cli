@@ -1,3 +1,20 @@
+/**
+ * Sentry 错误边界组件
+ *
+ * 捕获子组件树中的错误并报告到 Sentry。
+ * 显示友好的错误信息而不是崩溃。
+ *
+ * @module components/SentryErrorBoundary
+ */
+
+/**
+ * Sentry 错误边界组件
+ *
+ * 捕获子组件树中的错误并报告到 Sentry,显示友好的错误信息而不是崩溃。
+ *
+ * @module components/SentryErrorBoundary
+ */
+
 import * as React from 'react'
 import { captureException } from '@services/sentry'
 

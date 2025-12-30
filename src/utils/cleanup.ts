@@ -1,3 +1,11 @@
+/**
+ * 清理工具模块
+ *
+ * 提供清理过期日志文件的功能。
+ *
+ * @module utils/cleanup
+ */
+
 import { promises as fs } from 'fs'
 import { join } from 'path'
 import { logError } from './log'
@@ -5,11 +13,18 @@ import { CACHE_PATHS } from './log'
 
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000
 
+/** 清理结果类型 */
 export type CleanupResult = {
   messages: number
   errors: number
 }
 
+/**
+ * 将文件名转换为日期对象
+ *
+ * @param filename - 日志文件名
+ * @returns 日期对象
+ */
 export function convertFileNameToDate(filename: string): Date {
   const isoStr = filename
     .split('.')[0]!
@@ -17,6 +32,11 @@ export function convertFileNameToDate(filename: string): Date {
   return new Date(isoStr)
 }
 
+/**
+ * 清理 30 天前的旧消息和错误日志文件
+ *
+ * @returns 删除的消息和错误日志数量
+ */
 export async function cleanupOldMessageFiles(): Promise<CleanupResult> {
   const messagePath = CACHE_PATHS.messages()
   const errorPath = CACHE_PATHS.errors()
@@ -64,6 +84,11 @@ export async function cleanupOldMessageFiles(): Promise<CleanupResult> {
   return deletedCounts
 }
 
+/**
+ * 在后台清理旧消息文件
+ *
+ * 使用 setImmediate 异步执行清理,不阻塞主进程。
+ */
 export function cleanupOldMessageFilesInBackground(): void {
   const immediate = setImmediate(cleanupOldMessageFiles)
 

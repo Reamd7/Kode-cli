@@ -1,3 +1,11 @@
+/**
+ * 恢复对话屏幕组件
+ *
+ * 提供从历史日志恢复对话的功能。
+ *
+ * @module screens/ResumeConversation
+ */
+
 import React from 'react'
 import { render } from 'ink'
 import { REPL } from './REPL'
@@ -17,6 +25,7 @@ type Props = {
   verbose: boolean | undefined
 }
 
+/** ResumeConversation 组件 - 从历史日志恢复对话 */
 export function ResumeConversation({
   context,
   commands,

@@ -13,6 +13,14 @@
  */
 
 import { MACRO } from '@constants/macros'
+/**
+ * Release Notes 命令模块
+ *
+ * 显示版本发布说明。
+ *
+ * @module commands/release-notes
+ */
+
 import type { Command } from '@commands'
 import { RELEASE_NOTES } from '@constants/releaseNotes'
 

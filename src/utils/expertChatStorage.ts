@@ -1,3 +1,11 @@
+/**
+ * 专家聊天会话存储模块
+ *
+ * 提供专家聊天会话的持久化存储功能,存储符合 OpenAI 格式的消息历史。
+ *
+ * @module utils/expertChatStorage
+ */
+
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { join } from 'path'
 import { homedir } from 'os'
@@ -8,6 +16,7 @@ import { randomUUID } from 'crypto'
  * 存储符合OpenAI格式的messages历史
  */
 
+/** 聊天消息接口 */
 export interface ChatMessage {
   role: 'user' | 'assistant'
   content: string
@@ -23,6 +32,8 @@ export interface ExpertChatSession {
 
 /**
  * 获取专家聊天存储目录
+ *
+ * @returns 专家聊天存储目录的绝对路径
  */
 function getExpertChatDirectory(): string {
   const configDir =
@@ -37,7 +48,12 @@ function getExpertChatDirectory(): string {
 }
 
 /**
- * 获取会话文件路径 - 使用 sessionId.json 格式
+ * 获取会话文件路径
+ *
+ * 文件名格式: sessionId.json
+ *
+ * @param sessionId - 会话 ID
+ * @returns 会话文件的绝对路径
  */
 function getSessionFilePath(sessionId: string): string {
   return join(getExpertChatDirectory(), `${sessionId}.json`)
@@ -45,6 +61,9 @@ function getSessionFilePath(sessionId: string): string {
 
 /**
  * 创建新的专家聊天会话
+ *
+ * @param expertModel - 专家模型名称
+ * @returns 创建的会话对象
  */
 export function createExpertChatSession(
   expertModel: string,
@@ -64,6 +83,9 @@ export function createExpertChatSession(
 
 /**
  * 加载现有专家聊天会话
+ *
+ * @param sessionId - 会话 ID
+ * @returns 会话对象,不存在返回 null
  */
 export function loadExpertChatSession(
   sessionId: string,
@@ -85,6 +107,8 @@ export function loadExpertChatSession(
 
 /**
  * 保存专家聊天会话
+ *
+ * @param session - 要保存的会话对象
  */
 export function saveExpertChatSession(session: ExpertChatSession): void {
   const filePath = getSessionFilePath(session.sessionId)
@@ -103,6 +127,11 @@ export function saveExpertChatSession(session: ExpertChatSession): void {
 
 /**
  * 添加消息到会话
+ *
+ * @param sessionId - 会话 ID
+ * @param role - 消息角色 ('user' | 'assistant')
+ * @param content - 消息内容
+ * @returns 更新后的会话对象,会话不存在返回 null
  */
 export function addMessageToSession(
   sessionId: string,
@@ -121,7 +150,10 @@ export function addMessageToSession(
 }
 
 /**
- * 获取会话的消息历史 - 返回OpenAI格式
+ * 获取会话的消息历史
+ *
+ * @param sessionId - 会话 ID
+ * @returns OpenAI 格式的消息数组
  */
 export function getSessionMessages(sessionId: string): ChatMessage[] {
   const session = loadExpertChatSession(sessionId)
@@ -129,7 +161,9 @@ export function getSessionMessages(sessionId: string): ChatMessage[] {
 }
 
 /**
- * 生成新的会话ID
+ * 生成新的会话 ID
+ *
+ * @returns 5 位随机字符串
  */
 export function generateSessionId(): string {
   return randomUUID().slice(0, 5)

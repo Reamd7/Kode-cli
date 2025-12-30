@@ -1,3 +1,11 @@
+/**
+ * 日志列表屏幕组件
+ *
+ * 显示和选择消息或错误日志的界面。
+ *
+ * @module screens/LogList
+ */
+
 import React, { useEffect, useState } from 'react'
 import { CACHE_PATHS } from '@utils/log'
 import { LogSelector } from '@components/LogSelector'
@@ -10,6 +18,7 @@ type Props = LogListProps & {
   logNumber?: number
 }
 
+/** LogList 组件 - 显示并选择日志 */
 export function LogList({ context, type, logNumber }: Props): React.ReactNode {
   const [logs, setLogs] = useState<LogOption[]>([])
   const [didSelectLog, setDidSelectLog] = useState(false)

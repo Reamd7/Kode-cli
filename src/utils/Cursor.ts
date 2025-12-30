@@ -1,12 +1,23 @@
+/**
+ * 终端光标控制模块
+ *
+ * 提供终端中文本光标位置的精确计算和渲染功能。
+ *
+ * @module utils/Cursor
+ */
+
 import wrapAnsi from 'wrap-ansi'
 import { debug as debugLogger } from './debugLogger'
 
+/** 文本换行结果类型 */
 type WrappedText = string[]
+/** 光标位置类型 */
 type Position = {
   line: number
   column: number
 }
 
+/** 光标类 */
 export class Cursor {
   readonly offset: number
   constructor(

@@ -1,3 +1,11 @@
+/**
+ * CLI 应用入口点
+ *
+ * Kode CLI 的主入口文件,初始化所有服务和启动 REPL。
+ *
+ * @module entrypoints/cli
+ */
+
 #!/usr/bin/env -S node --no-warnings=ExperimentalWarning --enable-source-maps
 import '@utils/sanitizeAnthropicEnv'
 import { fileURLToPath } from 'node:url'

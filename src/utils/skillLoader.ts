@@ -20,11 +20,14 @@ export interface SkillConfig {
   instructions: string      // Skill instructions (markdown body)
   allowedTools?: string[]   // Optional: restrict available tools
   location: 'user' | 'project'
-  dirPath: string          // Full path to skill directory
+  dirPath: string          // 技能目录的完整路径
 }
 
 /**
- * Parse allowed-tools field from frontmatter
+ * 解析 frontmatter 中的 allowed-tools 字段
+ *
+ * @param tools - 工具配置(数组或逗号分隔字符串)
+ * @returns 工具名称数组,无效输入返回 undefined
  */
 function parseAllowedTools(tools: any): string[] | undefined {
   if (!tools) return undefined
@@ -40,8 +43,13 @@ function parseAllowedTools(tools: any): string[] | undefined {
 }
 
 /**
- * Scan a directory for skill configurations
- * Skills are directories containing SKILL.md
+ * 扫描目录中的技能配置
+ *
+ * 技能是包含 SKILL.md 的目录。
+ *
+ * @param basePath - 要扫描的基础路径
+ * @param location - 位置类型 ('user' | 'project')
+ * @returns 找到的技能配置数组
  */
 async function scanSkillDirectory(basePath: string, location: 'user' | 'project'): Promise<SkillConfig[]> {
   if (!existsSync(basePath)) {

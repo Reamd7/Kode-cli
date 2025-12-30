@@ -1,7 +1,21 @@
+/**
+ * Bash 工具辅助函数模块
+ *
+ * 提供 Bash 工具的输出格式化和处理功能。
+ *
+ * @module tools/BashTool/utils
+ */
+
 import { queryQuick } from '@services/claude'
 import { extractTag } from '@utils/messages'
 import { MAX_OUTPUT_LENGTH } from './prompt'
 
+/**
+ * 格式化 Bash 输出
+ *
+ * @param content - 原始输出内容
+ * @returns 格式化后的输出对象,包含总行数和截断后的内容
+ */
 export function formatOutput(content: string): {
   totalLines: number
   truncatedContent: string

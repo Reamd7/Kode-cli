@@ -1,23 +1,31 @@
+/**
+ * 文件恢复核心模块
+ *
+ * 提供在上下文压缩后选择和读取重要文件以恢复开发上下文的功能。
+ *
+ * @module utils/fileRecoveryCore
+ */
+
 import { readTextContent } from './file'
 import { fileFreshnessService } from '@services/fileFreshness'
 
 /**
- * File recovery configuration for auto-compact feature
- * These limits ensure recovered files don't overwhelm the compressed context
+ * 自动压缩功能的文件恢复配置
+ * 这些限制确保恢复的文件不会淹没压缩后的上下文
  */
 const MAX_FILES_TO_RECOVER = 5
 const MAX_TOKENS_PER_FILE = 10_000
 const MAX_TOTAL_FILE_TOKENS = 50_000
 
 /**
- * Selects and reads recently accessed files for context recovery
+ * 选择并读取最近访问的文件用于上下文恢复
  *
- * During auto-compact, this function preserves development context by:
- * - Selecting files based on recent access patterns
- * - Enforcing token budgets to prevent context bloat
- * - Truncating large files while preserving essential content
+ * 在自动压缩期间,此函数通过以下方式保留开发上下文:
+ * - 基于最近访问模式选择文件
+ * - 强制 token 预算以防止上下文膨胀
+ * - 截断大文件同时保留必要内容
  *
- * @returns Array of file data with content, token counts, and truncation flags
+ * @returns 包含路径、内容、token 数和截断标志的文件数据数组
  */
 export async function selectAndReadFiles(): Promise<
   Array<{

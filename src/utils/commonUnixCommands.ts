@@ -1,20 +1,27 @@
 /**
- * Common Unix Commands Database
- * 
- * A curated list of 500+ most frequently used Unix/Linux commands
- * for developers and system administrators.
- * 
- * Categories:
- * - File & Directory Operations
- * - Text Processing
- * - Process Management
- * - Network Tools
- * - Development Tools
- * - System Administration
- * - Package Management
- * - Version Control
+ * 常用 Unix 命令数据库
+ *
+ * 包含 500+ 个最常用的 Unix/Linux 命令,供开发者和系统管理员使用。
+ *
+ * @module utils/commonUnixCommands
  */
 
+/**
+ * 常用 Unix 命令数据库
+ * 
+ * 精选的 500+ 个最常用的 Unix/Linux 命令列表,
+ * 供开发者和系统管理员使用。
+ * 
+ * 分类:
+ * - 文件和目录操作
+ * - 文本处理
+ * - 进程管理
+ * - 网络工具
+ * - 开发工具
+ * - 系统管理
+ * - 包管理
+ * - 版本控制
+ */
 export const COMMON_UNIX_COMMANDS = [
   // File & Directory Operations (50+)
   'ls', 'cd', 'pwd', 'mkdir', 'rmdir', 'rm', 'cp', 'mv', 'touch', 'cat',

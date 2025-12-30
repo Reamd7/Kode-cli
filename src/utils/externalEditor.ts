@@ -1,8 +1,17 @@
+/**
+ * 外部编辑器工具模块
+ *
+ * 提供启动外部编辑器(如 VS Code, vim, nano)进行文本编辑的功能。
+ *
+ * @module utils/externalEditor
+ */
+
 import { spawn, spawnSync } from 'child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
+/** 编辑器命令类型 */
 type EditorCommand = {
   command: string
   args: string[]
@@ -12,12 +21,25 @@ type EditorCommand = {
 
 const isWindows = process.platform === 'win32'
 
+/**
+ * 检查命令是否可用
+ *
+ * @param command - 要检查的命令
+ * @returns 命令是否可用
+ */
 function isCommandAvailable(command: string): boolean {
   const checker = isWindows ? 'where' : 'which'
   const result = spawnSync(checker, [command], { stdio: 'ignore' })
   return result.status === 0
 }
 
+/**
+ * 解析编辑器命令
+ *
+ * 根据 $VISUAL、$EDITOR 环境变量或可用的编辑器返回编辑器命令。
+ *
+ * @returns 编辑器命令配置,无可用编辑器返回 null
+ */
 function resolveEditorCommand(): EditorCommand | null {
   const envEditor = process.env.VISUAL || process.env.EDITOR
   if (envEditor?.trim()) {
@@ -72,6 +94,11 @@ function resolveEditorCommand(): EditorCommand | null {
   return candidates.find(candidate => isCommandAvailable(candidate.command)) ?? null
 }
 
+/**
+ * 恢复 stdin 状态
+ *
+ * @param previouslyRaw - 之前是否为 raw 模式
+ */
 function restoreStdinState(previouslyRaw: boolean): void {
   if (!process.stdin.isTTY) return
   process.stdin.resume()
@@ -80,14 +107,29 @@ function restoreStdinState(previouslyRaw: boolean): void {
   }
 }
 
+/**
+ * 标准化换行符
+ *
+ * @param text - 原始文本
+ * @returns 标准化后的文本
+ */
 function normalizeNewlines(text: string): string {
   return text.replace(/\r\n/g, '\n')
 }
 
+/** 外部编辑器执行结果类型 */
 export type ExternalEditorResult =
   | { text: string; editorLabel: string }
   | { text: null; editorLabel?: string; error: Error }
 
+/**
+ * 启动外部编辑器
+ *
+ * 创建临时文件并启动外部编辑器进行编辑,等待编辑完成后返回内容。
+ *
+ * @param initialText - 初始文本内容
+ * @returns 编辑后的文本或错误信息
+ */
 export async function launchExternalEditor(
   initialText: string,
 ): Promise<ExternalEditorResult> {

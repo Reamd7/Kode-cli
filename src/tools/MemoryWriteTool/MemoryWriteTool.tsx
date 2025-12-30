@@ -1,3 +1,11 @@
+/**
+ * Memory Write 工具模块
+ *
+ * 提供写入对话记忆到持久化存储的功能。
+ *
+ * @module tools/MemoryWriteTool/MemoryWriteTool
+ */
+
 import { mkdirSync, writeFileSync } from 'fs'
 import { Box, Text } from 'ink'
 import { dirname, join } from 'path'

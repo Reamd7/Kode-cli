@@ -1,9 +1,24 @@
+/**
+ * Bash 工具输出行组件
+ *
+ * 渲染 Bash 命令输出的单行内容。
+ *
+ * @module tools/BashTool/OutputLine
+ */
+
 import { Box, Text } from 'ink'
 import * as React from 'react'
 import { getTheme } from '@utils/theme'
 import { MAX_RENDERED_LINES } from './prompt'
 import chalk from 'chalk'
 
+/**
+ * 渲染截断的输出内容
+ *
+ * @param content - 输出内容
+ * @param totalLines - 总行数
+ * @returns 渲染后的文本
+ */
 function renderTruncatedContent(content: string, totalLines: number): string {
   const allLines = content.split('\n')
   if (allLines.length <= MAX_RENDERED_LINES) {

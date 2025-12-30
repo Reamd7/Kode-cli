@@ -1,3 +1,11 @@
+/**
+ * MCP 工具模块
+ *
+ * 实现 MCP (Model Context Protocol) 工具,连接外部 MCP 服务器。
+ *
+ * @module tools/MCPTool/MCPTool
+ */
+
 import { Box, Text } from 'ink'
 import * as React from 'react'
 import { z } from 'zod'

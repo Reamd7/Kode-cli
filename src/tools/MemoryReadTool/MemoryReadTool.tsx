@@ -1,3 +1,11 @@
+/**
+ * Memory Read 工具模块
+ *
+ * 提供读取存储的对话记忆的功能。
+ *
+ * @module tools/MemoryReadTool/MemoryReadTool
+ */
+
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync } from 'fs'
 import { Box, Text } from 'ink'
 import { join } from 'path'

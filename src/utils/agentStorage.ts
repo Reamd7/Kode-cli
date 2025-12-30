@@ -17,7 +17,9 @@ function getConfigDirectory(): string {
 }
 
 /**
- * Get the current session ID
+ * 获取当前会话 ID
+ *
+ * @returns 会话 ID
  */
 function getSessionId(): string {
   // This should be set when the session starts
@@ -25,9 +27,13 @@ function getSessionId(): string {
 }
 
 /**
- * Generate agent-specific file path
- * Pattern: ${sessionId}-agent-${agentId}.json
- * Stored in ~/.kode/ directory
+ * 生成 Agent 专属文件路径
+ *
+ * 文件名模式: ${sessionId}-agent-${agentId}.json
+ * 存储位置: ~/.kode/ 目录
+ *
+ * @param agentId - Agent ID
+ * @returns Agent 文件的绝对路径
  */
 export function getAgentFilePath(agentId: string): string {
   const sessionId = getSessionId()
@@ -43,7 +49,10 @@ export function getAgentFilePath(agentId: string): string {
 }
 
 /**
- * Read agent-specific data from storage
+ * 从存储中读取 Agent 专属数据
+ *
+ * @param agentId - Agent ID
+ * @returns 解析后的数据,文件不存在返回 null
  */
 export function readAgentData<T = any>(agentId: string): T | null {
   const filePath = getAgentFilePath(agentId)
@@ -62,7 +71,10 @@ export function readAgentData<T = any>(agentId: string): T | null {
 }
 
 /**
- * Write agent-specific data to storage
+ * 将 Agent 专属数据写入存储
+ *
+ * @param agentId - Agent ID
+ * @param data - 要写入的数据
  */
 export function writeAgentData<T = any>(agentId: string, data: T): void {
   const filePath = getAgentFilePath(agentId)
@@ -76,21 +88,28 @@ export function writeAgentData<T = any>(agentId: string, data: T): void {
 }
 
 /**
- * Get default agent ID if none is provided
+ * 获取默认 Agent ID
+ *
+ * @returns 默认 Agent ID ('default')
  */
 export function getDefaultAgentId(): string {
   return 'default'
 }
 
 /**
- * Resolve agent ID from context
+ * 从上下文解析 Agent ID
+ *
+ * @param agentId - 可选的 Agent ID
+ * @returns 解析后的 Agent ID
  */
 export function resolveAgentId(agentId?: string): string {
   return agentId || getDefaultAgentId()
 }
 
 /**
- * Generate a new unique Agent ID
+ * 生成新的唯一 Agent ID
+ *
+ * @returns 随机生成的 UUID
  */
 export function generateAgentId(): string {
   return randomUUID()

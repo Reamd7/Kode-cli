@@ -1,3 +1,11 @@
+/**
+ * 自动上下文压缩核心模块
+ *
+ * 提供自动压缩对话上下文以避免超出模型限制的功能。
+ *
+ * @module utils/autoCompactCore
+ */
+
 import { Message } from '@query'
 import { countTokens } from './tokens'
 import { getMessagesGetter, getMessagesSetter } from '@messages'
@@ -12,14 +20,17 @@ import { addLineNumbers } from './file'
 import { getModelManager } from './model'
 
 /**
- * Threshold ratio for triggering automatic context compression
- * When context usage exceeds 92% of the model's limit, auto-compact activates
+ * 触发自动上下文压缩的阈值比例
+ * 当上下文使用超过模型限制的 92% 时,自动压缩激活
  */
 const AUTO_COMPACT_THRESHOLD_RATIO = 0.92
 
 /**
- * Retrieves the context length for the main model that should execute compression
- * Uses ModelManager to get the current model's context length
+ * 获取执行压缩的主模型的上下文长度
+ *
+ * 使用 ModelManager 获取当前模型的上下文长度。
+ *
+ * @returns 模型的上下文 token 限制
  */
 async function getCompressionModelContextLimit(): Promise<number> {
   try {

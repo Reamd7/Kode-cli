@@ -1,3 +1,11 @@
+/**
+ * Grep 工具提示词配置
+ *
+ * 定义 Grep 工具的系统提示词和描述。
+ *
+ * @module tools/GrepTool/prompt
+ */
+
 export const TOOL_NAME_FOR_PROMPT = 'GrepTool'
 
 export const DESCRIPTION = `

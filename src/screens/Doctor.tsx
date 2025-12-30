@@ -1,3 +1,11 @@
+/**
+ * 系统健康检查屏幕组件
+ *
+ * 显示系统安装检查和健康状态的界面。
+ *
+ * @module screens/Doctor
+ */
+
 import React, { useEffect, useState } from 'react'
 import { Box, Text, useInput } from 'ink'
 import { getTheme } from '@utils/theme'
@@ -11,6 +19,7 @@ type Props = {
 
 // Interactive options removed; simplified status-only doctor
 
+/** Doctor 组件 - 显示系统健康检查状态 */
 export function Doctor({ onDone, doctorMode = false }: Props): React.ReactNode {
   // Fully remove auto-update configuration; only show a quick health check
   const [checked, setChecked] = useState(false)

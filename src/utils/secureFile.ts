@@ -1,10 +1,19 @@
+/**
+ * 安全文件系统操作模块
+ *
+ * 提供带有验证和错误处理的安全文件操作服务。
+ *
+ * @module utils/secureFile
+ */
+
 import { existsSync, readFileSync, writeFileSync, mkdirSync, statSync, unlinkSync, renameSync } from 'node:fs'
 import { join, dirname, normalize, resolve, extname, relative, isAbsolute } from 'node:path'
 import { homedir } from 'node:os'
 
 /**
  * 安全文件系统操作服务
- * 解决文件系统操作中缺少适当验证和错误处理的问题
+ *
+ * 解决文件系统操作中缺少适当验证和错误处理的问题。
  */
 export class SecureFileService {
   private static instance: SecureFileService

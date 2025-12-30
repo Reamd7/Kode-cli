@@ -1,3 +1,11 @@
+/**
+ * 非交互式查询模块
+ *
+ * 提供向 AI 发送单个提示并获取响应的功能,用于非交互式场景。
+ *
+ * @module utils/ask
+ */
+
 import { last } from 'lodash-es'
 import { Command } from '@commands'
 import { getSystemPrompt } from '@constants/prompts'
@@ -11,6 +19,7 @@ import { setCwd } from './state'
 import { getMessagesPath, overwriteLog } from './log'
 import { createUserMessage } from './messages'
 
+/** ask 函数参数类型 */
 type Props = {
   commands: Command[]
   safeMode?: boolean
@@ -22,9 +31,14 @@ type Props = {
   verbose?: boolean
 }
 
-// Sends a single prompt to the Anthropic Messages API and returns the response.
-// Assumes that claude is being used non-interactively -- will not
-// ask the user for permissions or further input.
+/**
+ * 向 AI 发送单个提示并返回响应
+ *
+ * 非交互式模式,不会请求权限或进一步输入。
+ *
+ * @param props - ask 函数参数
+ * @returns 包含结果文本、总成本和消息历史文件路径的对象
+ */
 export async function ask({
   commands,
   safeMode,

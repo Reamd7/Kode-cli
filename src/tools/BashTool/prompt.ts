@@ -1,3 +1,11 @@
+/**
+ * Bash 工具提示词配置
+ *
+ * 定义 Bash 工具的系统提示词、描述和常量。
+ *
+ * @module tools/BashTool/prompt
+ */
+
 import { PRODUCT_NAME, PRODUCT_URL } from '@constants/product'
 import { TOOL_NAME as TASK_TOOL_NAME } from '@tools/TaskTool/constants'
 import { FileReadTool } from '@tools/FileReadTool/FileReadTool'

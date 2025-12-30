@@ -1,3 +1,11 @@
+/**
+ * MCP 客户端服务模块
+ *
+ * 实现 MCP (Model Context Protocol) 客户端,与 MCP 服务器通信。
+ *
+ * @module services/mcpClient
+ */
+
 import { zipObject } from 'lodash-es'
 import {
   getCurrentProjectConfig,
